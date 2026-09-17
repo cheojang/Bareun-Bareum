@@ -1,0 +1,46 @@
+{
+  "packageId": "com.sori_care.twa",
+  "host": "sori-care.com",
+  "name": "바른발음 — 아이 발음 홈케어",
+  "launcherName": "바른발음",
+  "display": "fullscreen",
+  "orientation": "default",
+  "themeColor": "#FDFAF5",
+  "themeColorDark": "#FDFAF5",
+  "navigationColor": "#FDFAF5",
+  "navigationColorDark": "#FDFAF5",
+  "navigationDividerColor": "#FDFAF5",
+  "navigationDividerColorDark": "#FDFAF5",
+  "backgroundColor": "#FDFAF5",
+  "enableNotifications": true,
+  "startUrl": "/dashboard",
+  "iconUrl": "https://sori-care.com/icons/icon-512.png",
+  "maskableIconUrl": "https://sori-care.com/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://sori-care.com/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": true
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://sori-care.com/",
+  "minSdkVersion": 21,
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}
