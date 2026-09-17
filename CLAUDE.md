@@ -38,7 +38,7 @@ AI 기반 아동 조음 홈케어 SaaS. 부모가 발음 오류를 입력 → AI
 - [ ] 단어 이미지 생성: `npm run generate:word-images` (Vertex Imagen, 서비스계정 키 필요, ~3000개·GCP 크레딧)
 - [ ] **TTS pre-warm (예정)** — 단어·예문을 Google Cloud TTS로 미리 생성해 Supabase `tts-cache` 버킷에 채우기. ① bareun-baleum 프로젝트에서 TTS API 키 발급(크레딧 적용) 또는 서비스계정 호출 ② Supabase service role 키 필요 ③ 기본 보이스 ko-KR-Neural2-A, ~8000개·~160MB·~$3. DB 저장 불필요(오디오=Storage, DB=문장텍스트). AI 즉석 문장(3단계)은 제외
 - [ ] GCP 서비스계정 키(`gcp-key.json`) 사용 후 콘솔에서 교체/삭제 (채팅 노출됨)
-- [ ] /subscribe 환불·청약철회 정책 고지 확인 (결제 오픈 전)
+- [x] ~~/subscribe 환불·청약철회 정책 고지 확인~~ — ✅ 2026-09-17 구글 플레이 기준으로 재작성(환불 주체=구글)
 
 ## 핵심 설정
 

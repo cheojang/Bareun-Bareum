@@ -2,7 +2,7 @@
 
 **프로젝트:** 바른발음 (SORI) — AI 기반 아동 조음 홈케어 SaaS
 **GitHub:** cheojang/SORI
-**브랜치:** claude/speech-therapy-saas-design-Jns4A
+**브랜치:** main (직접 커밋)
 **최종 점검:** 2026-05-25 (전수 감사 후 재작성)
 
 ---
@@ -23,6 +23,29 @@
 
 **언어 종속(새로 구축 필요):** 단어 DB, 오류 패턴 목록(AI-LOGIC), 조음 단면도, 훈련 팁 — 전부 일본어 전용으로 신규.
 **언어 무관(재사용):** 임상 분류 체계(대치·탈락·첨가·왜곡), 4단계 훈련법, 청각폭격, 최소대립쌍, 50회 반복 운동학습, 적응형 난이도, 전체 UX 구조.
+
+---
+
+## 🚀 구글 플레이 출시 준비 (2026-09-17)
+
+**결제 전략 전환:** PG(KCP·한국결제네트웍스) 계약이 인감증명서·등기·카드사 심사 2주 등 외부 행정에 묶여, **구글 플레이 정기결제(Play Billing)를 먼저 오픈**하기로 결정. 웹은 결제창 없이 플레이 스토어 링크만 노출. 포트원/KCP 코드는 `portone-kcp-backup` 브랜치에 보존 후 main에서 제거.
+
+**완료:**
+- Play Billing 전체 구현 — `lib/google-play.ts`(공식 SDK), `google-play-activate.ts`(소유자 검증: purchaseToken @unique 최초 등록 방식 — 웹 결제 흐름엔 obfuscatedAccountId가 없음), `api/billing/google-play/verify`, `cron/google-play-sync`(매일 상태 동기화), 해지 API 연동
+- DB: `Subscription.playPurchaseToken` 컬럼 + unique 인덱스 적용(Supabase 직접, 2026-09-17)
+- 보안 긴급 수정: 프로덕션에 `ALLOW_DEV_LOGIN=1`이 켜져 **비밀번호 없이 임의 이메일 로그인이 가능**했던 취약점 → 프로덕션에서 dev provider 미등록으로 차단. admin2/admin3 관리자 권한 제거(약한 공용 비밀번호). 검증 완료.
+- Gemini: 모델 체인을 `GEMINI_MODELS` env로 교체 가능 + `gemini-flash-latest` 최후 안전망 + 실패 모델 건너뛰기(서킷 브레이커). 2.5 계열 종료 대비.
+- `twa-manifest.json` 저장소에 추가 (`playBilling` 활성)
+- 제출 키트 작성: 데이터 보안 양식 답변(코드 기준), 콘텐츠 등급, 스토어 설명, 그래픽 이미지 1024×500, 스크린샷 4장
+
+**남은 것 (사장님 작업):**
+1. Vercel env 삭제: `ALLOW_DEV_LOGIN`, `NEXT_PUBLIC_ALLOW_DEV_LOGIN`
+2. Play Console: 구독 상품 `premium_monthly` 생성 → API 액세스 서비스계정 JSON 발급
+3. Vercel env 추가: `NEXT_PUBLIC_GOOGLE_PLAY_PRODUCT_ID`, `GOOGLE_PLAY_PACKAGE_NAME`, `GOOGLE_PLAY_SERVICE_ACCOUNT_KEY` → Redeploy
+4. `twa-manifest.json`의 signingKey를 실제 keystore로 맞춰 `bubblewrap update && build` → 지문이 assetlinks(`A1:67:A3:6F…`)와 일치하는지 확인
+5. 내부 테스트 트랙 업로드 → 라이선스 테스터로 결제 검증 → 프로덕션 승격
+
+**리스크:** 대상 연령층 — 아이 놀이 모드·게임·마스코트 때문에 "혼합 대상(성인+13세 미만)" 신고 권고. 광고 SDK 없음이라 Families 정책 부담은 낮음.
 
 ---
 
