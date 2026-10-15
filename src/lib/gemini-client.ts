@@ -18,6 +18,7 @@
 
 import { GoogleGenAI } from '@google/genai';
 import { existsSync, readFileSync } from 'node:fs';
+import { describeChangedSound } from './jamo-analysis';
 
 /**
  * 프롬프트 인젝션 방어 — 사용자 입력에서 개행/특수문자 제거 및 길이 제한.
@@ -297,13 +298,23 @@ function buildUserPrompt(
   const safeChildPron = sanitizePromptInput(childPronunciation, 30);
   const safeErrorType = sanitizePromptInput(errorType, 50);
   const safeErrorCategory = sanitizePromptInput(errorCategory, 30);
+  // 패턴 이름(예: "기음화")만 주면 모델이 어떤 소리인지 모른 채 교과서 예시(ㄱ→ㅋ)를
+  // 지어내 원인·훈련법을 엉뚱한 자음 기준으로 쓴 사례가 있었다(숫자→툿자).
+  // 로컬 엔진이 찾은 실제 변화를 함께 넘기고, 그 소리 기준으로만 쓰게 못박는다.
+  const changedSound = describeChangedSound(safeTarget, safeChildPron);
+  const changedLine = changedSound
+    ? `- 바뀐 소리: ${changedSound} (자모 분해로 확인한 첫 번째 차이 — 다른 차이가 더 있으면 단어를 직접 비교해 함께 반영)\n`
+    : '';
+  const focusRule = changedSound
+    ? `\npatternName·rootCause·trainingStep1~4는 반드시 위 "바뀐 소리"의 목표 소리를 기준으로 작성하세요. 오류 패턴 이름만 보고 다른 자음을 가정하거나 예로 들지 마세요. patternName 끝에는 (목표 소리→아이 소리)를 괄호로 붙이세요.`
+    : '';
   return `오류 정보:
 - 목표 단어: ${safeTarget}
 - 아이 발음: ${safeChildPron}
-- 오류 패턴: ${safeErrorType} (${safeErrorCategory})
+${changedLine}- 오류 패턴: ${safeErrorType} (${safeErrorCategory})
 - 아이 나이: ${childAge}세
 
-아래 JSON 형식으로 응답하세요. 모든 값은 한국어로만 작성합니다.
+아래 JSON 형식으로 응답하세요. 모든 값은 한국어로만 작성합니다.${focusRule}
 trainingStep1~4는 단계 제목 없이 훈련 내용(2~4문장)만 작성하세요. 소품 활용·멀티센서리 피드백·부모 신호를 반드시 포함하세요.
 
 {

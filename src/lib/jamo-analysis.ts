@@ -113,37 +113,60 @@ function getDetailedSubstitutionPattern(
   const h = CONSONANT_INFO[heard];
   if (!t || !h) return null;
 
-  // 같은 조음 위치, 예사소리 → 경음
-  if (t.place === h.place && !t.tense && h.tense && !h.aspirated) {
-    return { name: '경음화', description: '' };
+  // ① 조음 방법이 바뀐 경우를 가장 먼저 본다.
+  //    ㅅ→ㅌ는 혀 위치(치조음)가 같고 ㅌ이 거센소리라 예전엔 '기음화'로 먼저 걸렸는데,
+  //    핵심 오류는 "바람 소리 → 막히는 소리"(파열음화)다. 방법 변화가 세기 변화보다 우선.
+  if (t.manner !== h.manner) {
+    // 마찰음·파찰음 → 파열음 (ㅅ→ㄷ/ㅌ/ㄸ, ㅈ→ㄷ 등)
+    if ((t.manner === '마찰음' || t.manner === '파찰음') && h.manner === '파열음') {
+      return { name: '파열음화', description: `바람이 새어 나오는 소리(${target})를 혀로 막았다 터뜨리는 소리(${heard})로 발음하고 있어요.` };
+    }
+    // 마찰음 → 파찰음 (ㅅ→ㅈ/ㅊ 등)
+    if (t.manner === '마찰음' && h.manner === '파찰음') {
+      return { name: '파찰음화', description: `바람 소리(${target})를 혀를 붙였다 떼는 소리(${heard})로 발음하고 있어요.` };
+    }
+    // 파찰음 → 마찰음 (ㅈ→ㅆ 등)
+    if (t.manner === '파찰음' && h.manner === '마찰음') {
+      return { name: '마찰음화', description: `혀를 붙였다 떼는 소리(${target})를 바람 소리(${heard})로 발음하고 있어요.` };
+    }
+    // 파열음 → 마찰음 (ㄷ→ㅆ 등)
+    if (t.manner === '파열음' && h.manner === '마찰음') {
+      return { name: '마찰음화', description: `막히는 소리(${target})를 바람 소리(${heard})로 발음하고 있어요.` };
+    }
+    // 파열음 → 비음
+    if (t.manner === '파열음' && h.manner === '비음') {
+      return { name: '비음화', description: `막히는 소리(${target})를 코 소리(${heard})로 발음하고 있어요.` };
+    }
+    // 비음 → 파열음
+    if (t.manner === '비음' && h.manner === '파열음') {
+      return { name: '탈비음화', description: `코 소리(${target})를 막히는 소리(${heard})로 발음하고 있어요.` };
+    }
+    // 유음 관련
+    if (t.manner === '유음') {
+      return { name: '유음대치', description: `혀를 굴리는 소리(${target})를 다른 소리(${heard})로 바꾸고 있어요.` };
+    }
   }
-  // 같은 조음 위치, 예사소리 → 기음
-  if (t.place === h.place && !t.aspirated && h.aspirated) {
-    return { name: '기음화', description: '' };
-  }
+
+  // ② 같은 방법 안에서 혀 위치가 바뀐 경우
   // 연구개음 → 치조음 (ㄱ→ㄷ 등)
   if (t.place === '연구개음' && h.place === '치조음') {
-    return { name: '치조음화', description: `혀가 뒤에서 앞쪽으로 이동해 ${target} 대신 ${heard}를 발음하고 있어요.` };
+    return { name: '치조음화', description: `혀가 뒤에서 앞쪽으로 이동해 ${target} 대신 ${heard} 소리를 내고 있어요.` };
   }
   // 치조음 → 연구개음 (ㄷ→ㄱ 등)
   if (t.place === '치조음' && h.place === '연구개음') {
-    return { name: '연구개음화', description: `혀가 앞에서 뒤쪽으로 이동해 ${target} 대신 ${heard}를 발음하고 있어요.` };
+    return { name: '연구개음화', description: `혀가 앞에서 뒤쪽으로 이동해 ${target} 대신 ${heard} 소리를 내고 있어요.` };
   }
-  // 마찰음 → 파열음
-  if (t.manner === '마찰음' && h.manner === '파열음') {
-    return { name: '파열음화', description: `바람 소리(${target})를 막히는 소리(${heard})로 발음하고 있어요.` };
-  }
-  // 파열음 → 비음
-  if (t.manner === '파열음' && h.manner === '비음') {
-    return { name: '비음화', description: `막히는 소리(${target})를 코 소리(${heard})로 발음하고 있어요.` };
-  }
-  // 비음 → 파열음
-  if (t.manner === '비음' && h.manner === '파열음') {
-    return { name: '탈비음화', description: `코 소리(${target})를 막히는 소리(${heard})로 발음하고 있어요.` };
-  }
-  // 유음 관련
-  if (t.manner === '유음' && h.manner !== '유음') {
-    return { name: '유음대치', description: `혀를 굴리는 소리(${target})를 다른 소리(${heard})로 바꾸고 있어요.` };
+
+  // ③ 위치·방법이 모두 같고 소리의 세기만 바뀐 경우
+  if (t.place === h.place && t.manner === h.manner) {
+    // 예사소리 → 된소리
+    if (!t.tense && h.tense) {
+      return { name: '경음화', description: `${target} 소리를 힘을 주어 된소리(${heard})로 내고 있어요.` };
+    }
+    // 예사소리 → 거센소리
+    if (!t.aspirated && h.aspirated) {
+      return { name: '기음화', description: `${target} 소리에 숨을 세게 실어 거센소리(${heard})로 내고 있어요.` };
+    }
   }
 
   return null;
@@ -219,8 +242,21 @@ const ERROR_PATTERNS: Record<string, Record<string, ErrorPattern>> = {
     'ㄷ': {
       name: '마찰음의 파열음화',
       category: '대치',
-      description: '',
-      parentHint: ''
+      description: '바람이 새어 나오는 소리(ㅅ)를 혀로 막았다 터뜨리는 소리(ㄷ)로 바꾸고 있어요.',
+      parentHint: '혀끝이 윗잇몸에 딱 붙어 바람길을 막고 있어요. 혀를 살짝 띄운 채 "스—" 바람을 길게 내보게 해주세요.'
+    },
+    // ㅌ은 ㅅ과 혀 위치(치조음)가 같아 예전엔 '기음화'로 잘못 분류됐다 (숫자→툿자 등)
+    'ㅌ': {
+      name: '마찰음의 파열음화',
+      category: '대치',
+      description: '바람이 새어 나오는 소리(ㅅ)를 혀로 막았다 세게 터뜨리는 소리(ㅌ)로 바꾸고 있어요.',
+      parentHint: '바람은 세게 내보내는데 혀끝이 윗잇몸을 막아버려요. 혀를 살짝 띄운 채 "스—" 바람을 길게 내보게 해주세요.'
+    },
+    'ㄸ': {
+      name: '마찰음의 파열음화',
+      category: '대치',
+      description: '바람이 새어 나오는 소리(ㅅ)를 혀로 막았다 힘주어 터뜨리는 소리(ㄸ)로 바꾸고 있어요.',
+      parentHint: '혀끝이 윗잇몸을 세게 막고 있어요. 힘을 빼고 혀를 살짝 띄운 채 "스—" 바람을 길게 내보게 해주세요.'
     },
     'ㄲ': {
       name: '마찰음의 경음화',
@@ -448,7 +484,7 @@ const ERROR_PATTERNS: Record<string, Record<string, ErrorPattern>> = {
 export const ERROR_CATEGORY_INFO = {
   '대치': {
     label: '음소가 다른 음소로 바뀌었어요',
-    example: '사과 → 따과 (ㅅ이 ㄷ으로 바뀜)',
+    example: '사과 → 다과 (ㅅ이 ㄷ으로 바뀜)',
   },
   '동화': {
     label: '이웃한 음소의 영향을 받았어요',
@@ -467,6 +503,19 @@ export const ERROR_CATEGORY_INFO = {
     example: '일반적인 패턴으로 분류되지 않는 개인적인 발음 특성',
   },
 };
+
+/**
+ * 화면 표시용 패턴명에 실제로 바뀐 자음을 붙인다. 예) 마찰음의 파열음화 (ㅅ→ㅌ)
+ * "기음화"처럼 이름만 있으면 어떤 소리 얘기인지 알 수 없고, AI도 교과서 예시(ㄱ→ㅋ)를
+ * 지어내는 일이 있었다. 이미 자모가 들어 있는 이름은 그대로 두고,
+ * 괄호로 끝나는 이름은 괄호 안에 덧붙인다. 예) 양순동화 (파열음→비음, ㅂ→ㅁ)
+ * ⚠️ errorType(=DB 조회 키)은 건드리지 않고 errorPattern(표시용)에만 쓴다.
+ */
+function withJamoLabel(name: string, target: string, heard: string): string {
+  if (/[ㄱ-ㅎ]/.test(name)) return name;
+  const pair = `${target}→${heard}`;
+  return name.endsWith(')') ? `${name.slice(0, -1)}, ${pair})` : `${name} (${pair})`;
+}
 
 /**
  * 오류 분석 - 대치 오류 탐지
@@ -536,7 +585,7 @@ export function analyzeSubstitutionError(targetWord: string, childWord: string) 
         return {
           errorType: patternObj.name,
           errorCategory: patternObj.category,
-          errorPattern: patternObj.name,
+          errorPattern: withJamoLabel(patternObj.name, tCho, cCho),
           affectedSyllable: i,
           targetJamo: tCho,
           childJamo: cCho,
@@ -553,7 +602,7 @@ export function analyzeSubstitutionError(targetWord: string, childWord: string) 
         return {
           errorType: detailedPattern.name,
           errorCategory: '대치' as const,
-          errorPattern: detailedPattern.name,
+          errorPattern: withJamoLabel(detailedPattern.name, tCho, cCho),
           affectedSyllable: i,
           targetJamo: tCho,
           childJamo: cCho,
@@ -724,6 +773,33 @@ export function analyzeError(targetWord: string, childWord: string) {
     isUnknownPattern: true,
     note: '로컬 엔진으로 판정 불가. Gemini API 호출 필요'
   };
+}
+
+/**
+ * AI 프롬프트용 — 실제로 어느 글자의 어떤 소리가 무엇으로 바뀌었는지 한 줄로 설명.
+ * 예) 1번째 글자 '숫'→'툿': 첫소리 ㅅ → ㅌ
+ * 음절 단위 탈락/첨가처럼 특정 자모를 짚을 수 없으면 null.
+ */
+export function describeChangedSound(targetWord: string, childWord: string): string | null {
+  const a = analyzeError(targetWord, childWord) as Record<string, unknown>;
+  const t = a.targetJamo as string | undefined;
+  const c = a.childJamo as string | undefined;
+  const idx = a.affectedSyllable as number | undefined;
+  if (!t || !c || typeof idx !== 'number') return null;
+
+  const errorType = String(a.errorType ?? '');
+  const errorPattern = String(a.errorPattern ?? '');
+  const pos =
+    errorType === '모음 오류' ? '모음'
+    : errorType === '종성탈락' || errorPattern.startsWith('종성') ? '받침'
+    : '첫소리';
+
+  const tChar = [...targetWord][idx] ?? '';
+  const cChar = [...childWord][idx] ?? '';
+  const where = `${idx + 1}번째 글자 '${tChar}'→'${cChar}'`;
+  if (t === '(없음)') return `${where}: 없던 ${pos} ${c} 소리가 생김`;
+  if (c === '(없음)') return `${where}: ${pos} ${t} 소리가 빠짐`;
+  return `${where}: ${pos} ${t} → ${c}`;
 }
 
 /**
