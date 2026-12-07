@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { Camera, UserRound } from "lucide-react";
 
 interface Props {
   childId: string;
@@ -134,23 +135,24 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
       <button
         onClick={() => setShowPicker(true)}
         disabled={saving}
-        className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 hover:opacity-80 transition-opacity"
-        style={{ backgroundColor: "#FFD4B8" }}
+        className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-apricot-soft hover:opacity-80 transition-opacity"
         title="사진 등록"
       >
         {preview ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={preview} alt="아이 사진" className="w-full h-full object-cover" />
         ) : (
-          <span className="text-2xl flex items-center justify-center w-full h-full">👶</span>
+          <span className="flex items-center justify-center w-full h-full text-apricot-strong">
+            <UserRound className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+          </span>
         )}
         {saving ? (
-          <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+          <div className="absolute inset-0 bg-ink/40 flex items-center justify-center">
             <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
           </div>
         ) : (
-          <div className="absolute bottom-0 inset-x-0 h-4 bg-black/30 flex items-center justify-center">
-            <span className="text-white text-[8px] font-bold">사진</span>
+          <div className="absolute bottom-0 inset-x-0 h-4 bg-ink/50 flex items-center justify-center">
+            <span className="text-white text-xs leading-none font-bold">사진</span>
           </div>
         )}
       </button>
@@ -165,23 +167,23 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
       {preview && !saving && (
         <button
           onClick={handleRemove}
-          className="text-[10px] text-ink-subtle hover:text-danger transition-colors"
+          className="text-xs text-ink-subtle hover:text-danger transition-colors"
         >
           삭제
         </button>
       )}
       {error && (
-        <p className="text-[10px] text-danger text-center max-w-[60px]">{error}</p>
+        <p className="text-xs text-danger text-center max-w-[60px]">{error}</p>
       )}
 
       {/* 아바타 선택 모달 */}
       {showPicker && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/40"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40"
           onClick={() => setShowPicker(false)}
         >
           <div
-            className="bg-white rounded-t-2xl w-full max-w-sm p-5 pb-8"
+            className="bg-surface-raised rounded-t-[var(--radius-xl)] shadow-[var(--shadow-float)] w-full max-w-sm p-5 pb-8"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-center font-bold text-ink text-base mb-4">
@@ -199,8 +201,8 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
                   <div
                     className={`w-14 h-14 rounded-full overflow-hidden ring-2 transition-all ${
                       preview === p.path
-                        ? "ring-[#FF9B7B] scale-105"
-                        : "ring-transparent group-hover:ring-[#FFD4B8]"
+                        ? "ring-apricot scale-105"
+                        : "ring-transparent group-hover:ring-apricot/40"
                     }`}
                   >
                     <Image
@@ -211,7 +213,7 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <span className="text-[10px] text-ink-muted">{p.label}</span>
+                  <span className="text-xs text-ink-muted">{p.label}</span>
                 </button>
               ))}
             </div>
@@ -222,9 +224,10 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
                 setShowPicker(false);
                 inputRef.current?.click();
               }}
-              className="w-full py-2.5 rounded-xl border border-line text-sm text-ink-muted hover:bg-[#FFF5F0] transition-colors"
+              className="w-full h-11 flex items-center justify-center gap-2 rounded-[var(--radius-md)] border border-line-strong bg-surface-raised text-sm font-bold text-ink hover:bg-surface-sunken transition-colors"
             >
-              📷 직접 사진 업로드
+              <Camera className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+              직접 사진 업로드
             </button>
           </div>
         </div>

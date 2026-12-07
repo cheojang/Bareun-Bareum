@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Check, Smartphone } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 
@@ -62,10 +63,16 @@ export function AppInstallCard() {
   return (
     <BubbleCard>
       <div className="flex items-center gap-3 mb-1">
-        <span className="text-2xl">📲</span>
+        <Smartphone className="w-6 h-6 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
         <div>
           <p className="font-bold text-ink">
-            앱으로 설치 {state === "installed" && <span className="text-leaf">✓ 설치됨</span>}
+            앱으로 설치{" "}
+            {state === "installed" && (
+              <span className="inline-flex items-center gap-0.5 text-leaf">
+                <Check className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+                설치됨
+              </span>
+            )}
           </p>
           <p className="text-xs text-ink-muted">홈 화면에서 바로 열고, 알림도 받아요</p>
         </div>
@@ -84,13 +91,13 @@ export function AppInstallCard() {
       )}
 
       {state === "ios" && (
-        <div className="mt-3 p-3 bg-apricot-soft rounded-2xl">
+        <div className="mt-3 p-3 bg-surface-sunken rounded-[var(--radius-md)]">
           <p className="text-xs text-ink-muted leading-relaxed">
             <span className="font-bold text-ink">1.</span> Safari 하단의{" "}
             <span className="font-bold text-ink">공유 버튼 (□↑)</span>을 누르고
             <br />
             <span className="font-bold text-ink">2.</span>{" "}
-            <span className="font-bold text-ink">&ldquo;홈 화면에 추가&rdquo;</span>를 선택하면 끝!
+            <span className="font-bold text-ink">&ldquo;홈 화면에 추가&rdquo;</span>를 선택하면 돼요
             <br />
             <span className="text-ink-muted">추가된 앱에서 알림도 켤 수 있어요 (iOS 16.4+)</span>
           </p>
@@ -98,7 +105,7 @@ export function AppInstallCard() {
       )}
 
       {state === "manual" && (
-        <div className="mt-3 p-3 bg-apricot-soft rounded-2xl">
+        <div className="mt-3 p-3 bg-surface-sunken rounded-[var(--radius-md)]">
           <p className="text-xs text-ink-muted leading-relaxed">
             브라우저 메뉴(⋮ 또는 ⋯)에서{" "}
             <span className="font-bold text-ink">&ldquo;홈 화면에 추가&rdquo;</span> 또는{" "}

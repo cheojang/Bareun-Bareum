@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { CircleAlert, House, RotateCcw } from 'lucide-react';
 import { BubbleCard } from '@/components/ui/BubbleCard';
 import { BubbleButton } from '@/components/ui/BubbleButton';
 
@@ -16,13 +17,15 @@ export default function DashboardError({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FFF5EE] to-[#F5F3FF] px-5 py-12 flex flex-col items-center justify-center">
+    <div className="min-h-screen bg-surface px-5 py-12 flex flex-col items-center justify-center">
       <div className="max-w-md w-full space-y-6">
 
         {/* 에러 메시지 */}
-        <BubbleCard className="bg-white border-2 border-apricot text-center space-y-3">
-          <div className="text-6xl">🛑</div>
-          <h1 className="text-2xl font-black text-ink">앗, 문제가 생겼어요!</h1>
+        <BubbleCard className="text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-danger-soft flex items-center justify-center mx-auto">
+            <CircleAlert className="w-6 h-6 text-danger" strokeWidth={1.75} aria-hidden />
+          </div>
+          <h1 className="text-2xl font-black text-ink">앗, 문제가 생겼어요</h1>
           <p className="text-sm text-ink-muted leading-relaxed">
             대시보드를 불러오는 중에 예상치 못한 오류가 발생했습니다.
           </p>
@@ -30,9 +33,9 @@ export default function DashboardError({
 
         {/* 상세 에러 (개발 환경에서만) */}
         {process.env.NODE_ENV === 'development' && (
-          <BubbleCard className="bg-apricot-soft border-2 border-apricot">
-            <p className="text-xs font-bold text-ink-muted mb-2">🔧 개발자 정보:</p>
-            <pre className="text-[10px] text-red-600 overflow-auto bg-white rounded p-2">
+          <BubbleCard>
+            <p className="text-xs font-bold text-ink-muted mb-2">개발자 정보:</p>
+            <pre className="text-xs text-danger overflow-auto bg-surface-sunken rounded-[var(--radius-sm)] p-2">
               {error.message}
             </pre>
           </BubbleCard>
@@ -46,7 +49,8 @@ export default function DashboardError({
             onClick={() => reset()}
             className="w-full text-base"
           >
-            🔄 다시 시도해보기
+            <RotateCcw className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+            다시 시도해 보기
           </BubbleButton>
           <BubbleButton
             variant="white"
@@ -54,18 +58,19 @@ export default function DashboardError({
             onClick={() => window.location.href = '/'}
             className="w-full text-base"
           >
-            🏠 처음으로 돌아가기
+            <House className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+            처음으로 돌아가기
           </BubbleButton>
         </div>
 
         {/* 도움말 */}
-        <BubbleCard className="bg-leaf-soft border-2 border-line">
-          <p className="text-sm font-bold text-leaf mb-2">✨ 이렇게 시도해보세요:</p>
-          <ul className="text-xs text-leaf space-y-1.5">
-            <li>✓ 페이지를 새로고침(F5) 해보세요</li>
-            <li>✓ 브라우저 캐시를 지우고 다시 접속해보세요</li>
-            <li>✓ 잠시 후 다시 시도해보세요</li>
-            <li>✓ 인터넷 연결 상태를 확인해보세요</li>
+        <BubbleCard color="lavender">
+          <p className="text-sm font-bold text-ink mb-2">이렇게 시도해 보세요:</p>
+          <ul className="text-xs text-ink-muted space-y-1.5 list-disc pl-5">
+            <li>페이지를 새로고침(F5) 해 보세요</li>
+            <li>브라우저 캐시를 지우고 다시 접속해 보세요</li>
+            <li>잠시 후 다시 시도해 보세요</li>
+            <li>인터넷 연결 상태를 확인해 보세요</li>
           </ul>
         </BubbleCard>
       </div>

@@ -25,23 +25,20 @@ export function MascotLoader({
       <div className="relative" style={{ width: 220, height: 150 }}>
         {/* 반짝이는 배경 점들 */}
         <span
-          className="absolute left-3 top-4 text-lg"
+          aria-hidden
+          className="absolute left-4 top-5 w-2.5 h-2.5 rounded-full bg-apricot"
           style={{ animation: "mascot-twinkle 2.2s ease-in-out infinite" }}
-        >
-          ✨
-        </span>
+        />
         <span
-          className="absolute right-4 top-8 text-base"
+          aria-hidden
+          className="absolute right-5 top-9 w-2 h-2 rounded-full bg-sky"
           style={{ animation: "mascot-twinkle 2.6s ease-in-out infinite 0.4s" }}
-        >
-          ⭐
-        </span>
+        />
         <span
-          className="absolute right-8 bottom-10 text-sm"
+          aria-hidden
+          className="absolute right-9 bottom-11 w-1.5 h-1.5 rounded-full bg-apricot"
           style={{ animation: "mascot-twinkle 2.4s ease-in-out infinite 0.9s" }}
-        >
-          ✨
-        </span>
+        />
 
         {/* 빙글빙글 도는 점선 링 — 중앙 고정 */}
         <div className="absolute inset-0 flex items-center justify-center">
@@ -50,8 +47,8 @@ export function MascotLoader({
             style={{
               width: 120,
               height: 120,
-              border: "4px dashed #FFD9C0",
-              borderTopColor: "#FFB38A",
+              border: "4px dashed color-mix(in srgb, var(--apricot) 35%, var(--surface))",
+              borderTopColor: "var(--apricot)",
             }}
           />
         </div>
@@ -71,7 +68,7 @@ export function MascotLoader({
             height: 12,
             marginLeft: -35,
             borderRadius: "50%",
-            background: "#5A8CB4",
+            background: "var(--sky-strong)",
           }}
         />
       </div>

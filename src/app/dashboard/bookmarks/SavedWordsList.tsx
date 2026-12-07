@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { Trash2 } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { ResetSavedWordsButton } from "./ResetSavedWordsButton";
 
@@ -97,9 +98,16 @@ export function SavedWordsList({
               <button
                 onClick={deleteSelected}
                 disabled={deleting}
-                className="text-xs font-semibold text-[#E05050] leading-none disabled:opacity-40"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-danger leading-none disabled:opacity-40"
               >
-                {deleting ? "삭제 중..." : "🗑 선택 삭제"}
+                {deleting ? (
+                  "삭제 중..."
+                ) : (
+                  <>
+                    <Trash2 className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+                    선택 삭제
+                  </>
+                )}
               </button>
               <button
                 onClick={() => setSelected(new Set())}
@@ -126,11 +134,11 @@ export function SavedWordsList({
         {groups.map((group, gi) => (
           <div key={group.dateLabel}>
             <div className={`flex items-center gap-3 ${gi > 0 ? "mt-1" : ""} py-2`}>
-              <div className="h-[1px] flex-1 bg-surface-sunken" />
-              <span className="text-[11px] font-black text-ink-subtle tracking-wider">
+              <div className="h-[1px] flex-1 bg-line" />
+              <span className="text-xs font-bold text-ink-muted">
                 {group.dateLabel}
               </span>
-              <div className="h-[1px] flex-1 bg-surface-sunken" />
+              <div className="h-[1px] flex-1 bg-line" />
             </div>
             {group.words.map((sw, wi) => {
               const isLast = gi === groups.length - 1 && wi === group.words.length - 1;
@@ -146,7 +154,7 @@ export function SavedWordsList({
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggle(sw.word)}
-                    className="w-5 h-5 rounded-md accent-[#FFB38A] flex-shrink-0 cursor-pointer"
+                    className="w-5 h-5 rounded-md accent-apricot flex-shrink-0 cursor-pointer"
                   />
                   <span className="text-base font-black text-ink flex-1 truncate">
                     {sw.word}
@@ -163,11 +171,11 @@ export function SavedWordsList({
         <button
           onClick={practiceSelected}
           disabled={selected.size === 0}
-          className="w-full py-3.5 rounded-2xl text-sm font-black shadow-sm transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed bg-apricot text-on-apricot"
+          className="w-full h-[52px] rounded-[var(--radius-md)] text-base font-bold transition-all active:scale-[0.98] bg-apricot text-on-apricot disabled:bg-surface-sunken disabled:text-ink-subtle disabled:cursor-not-allowed"
         >
           {selected.size === 0
             ? "연습할 단어를 선택해주세요"
-            : `선택한 ${selected.size}개 단어 연습하기 🎮`}
+            : `선택한 ${selected.size}개 단어 연습하기`}
         </button>
       </div>
     </section>

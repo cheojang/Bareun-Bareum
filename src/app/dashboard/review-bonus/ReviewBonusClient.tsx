@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { BubbleButton } from "@/components/ui/BubbleButton";
+import { SoriMascot } from "@/components/ui/SoriMascot";
+import { CalendarDays, Camera, Check, CircleAlert, Clock, Info, Settings, X } from "lucide-react";
 
 interface ReviewBonus {
   id: string;
@@ -101,10 +103,10 @@ function ChannelSelector({
           type="button"
           onClick={() => onChange(v)}
           disabled={disabled}
-          className={`py-2.5 px-3 rounded-xl text-sm font-semibold border-2 transition-all ${
+          className={`h-11 px-3 rounded-[var(--radius-md)] text-sm font-semibold border transition-colors ${
             value === v
               ? "border-apricot bg-apricot-soft text-apricot-strong"
-              : "border-line bg-white text-ink-muted hover:border-apricot"
+              : "border-line-strong bg-surface-raised text-ink hover:border-apricot"
           } disabled:opacity-50`}
         >
           {label}
@@ -147,10 +149,7 @@ function BulkEntryCard({
   }
 
   return (
-    <div
-      className="rounded-2xl p-4 space-y-3"
-      style={{ backgroundColor: "#FAFAF8", border: "1.5px solid #F0E8E0" }}
-    >
+    <div className="rounded-[var(--radius-lg)] p-4 space-y-3 bg-surface-sunken">
       <div className="flex items-center justify-between">
         <span className="text-sm font-bold text-ink">후기 {index + 1}</span>
         {canRemove && (
@@ -174,12 +173,12 @@ function BulkEntryCard({
       <div className="space-y-2">
         {/* 캡처본 — 필수 */}
         {entry.screenshot ? (
-          <div className="relative rounded-xl overflow-hidden border-2 border-[#A8D8CF]">
+          <div className="relative rounded-[var(--radius-md)] overflow-hidden border border-line">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={entry.screenshot}
               alt="캡처본"
-              className="w-full max-h-32 object-contain bg-[#F8F8F8]"
+              className="w-full max-h-32 object-contain bg-surface-sunken"
             />
             <button
               type="button"
@@ -188,18 +187,19 @@ function BulkEntryCard({
                 onUpdate(entry.id, "screenshotName", "");
               }}
               disabled={disabled}
-              className="absolute top-1 right-1 bg-black/50 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-black/70"
+              aria-label="캡처본 지우기"
+              className="absolute top-1 right-1 bg-ink/60 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-ink/80"
             >
-              ✕
+              <X className="w-5 h-5" strokeWidth={1.75} aria-hidden />
             </button>
           </div>
         ) : (
           <label
-            className={`flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-dashed border-apricot bg-white cursor-pointer hover:bg-apricot-soft transition-colors text-xs font-semibold text-ink-muted ${
+            className={`flex items-center justify-center gap-2 h-[52px] rounded-[var(--radius-md)] border border-dashed border-line-strong bg-surface-raised cursor-pointer hover:bg-apricot-soft transition-colors text-xs font-semibold text-ink-muted ${
               disabled ? "opacity-40 pointer-events-none" : ""
             }`}
           >
-            <span>📷</span>
+            <Camera className="w-5 h-5" strokeWidth={1.75} aria-hidden />
             <span>캡처본 이미지 선택 <span className="text-apricot-strong">(필수)</span></span>
             <input
               type="file"
@@ -219,7 +219,7 @@ function BulkEntryCard({
           onChange={(e) => onUpdate(entry.id, "url", e.target.value)}
           placeholder="(선택) 자세한 확인을 위해 URL을 입력해주세요"
           disabled={disabled}
-          className="w-full px-4 py-2.5 rounded-xl border-2 border-line bg-white text-ink text-sm focus:outline-none focus:border-apricot transition-colors disabled:opacity-50"
+          className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink transition-colors disabled:opacity-50"
         />
       </div>
     </div>
@@ -338,7 +338,7 @@ export function ReviewBonusClient({
       const data = await res.json();
 
       if (res.ok) {
-        setMessage({ type: "success", text: data.message ?? "제출 완료! 심사 후 자동으로 연장돼요 🕐" });
+        setMessage({ type: "success", text: data.message ?? "제출 완료! 심사 후 자동으로 연장돼요" });
         setUrl(""); setChannel(""); setScreenshot(null); setScreenshotName("");
       } else {
         setMessage({ type: "error", text: data.error ?? "오류가 발생했어요" });
@@ -415,7 +415,7 @@ export function ReviewBonusClient({
       const data = await res.json();
 
       if (res.ok) {
-        setMessage({ type: "success", text: data.message ?? "제출 완료! 심사 후 자동으로 연장돼요 🕐" });
+        setMessage({ type: "success", text: data.message ?? "제출 완료! 심사 후 자동으로 연장돼요" });
         setBulkEntries([makeBulkEntry(1)]);
       } else {
         setMessage({ type: "error", text: data.error ?? "오류가 발생했어요" });
@@ -439,8 +439,8 @@ export function ReviewBonusClient({
   if (migrationNeeded) {
     return (
       <div className="px-5 pt-6 max-w-lg mx-auto">
-        <div className="bg-apricot-soft border border-apricot rounded-2xl p-5 text-center">
-          <p className="text-2xl mb-2">⚙️</p>
+        <div className="bg-surface-sunken rounded-[var(--radius-lg)] p-5 text-center">
+          <Settings className="w-6 h-6 text-ink-muted mx-auto mb-2" strokeWidth={1.75} aria-hidden />
           <p className="font-bold text-ink">DB 마이그레이션이 필요해요</p>
           <p className="text-sm text-ink-muted mt-1">
             관리자가 /api/migrate-review-bonus를 실행한 후 이용해주세요.
@@ -455,17 +455,14 @@ export function ReviewBonusClient({
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-10">
       {/* 헤더 */}
       <div>
-        <h2 className="text-2xl font-black text-ink">후기 인증 혜택 ✍️</h2>
+        <h2 className="text-2xl font-black text-ink">후기 인증 혜택</h2>
         <p className="text-sm text-ink-muted mt-1">
           후기 인증으로 무료 이용 기간이 총 3번, 최대 3개월 연장돼요 (첫 1개월은 인증 2번 필요)
         </p>
       </div>
 
       {/* 진행 현황 */}
-      <div
-        className="rounded-2xl p-5 space-y-3"
-        style={{ backgroundColor: "#FFF5EE", border: "1.5px solid #F0E8E0" }}
-      >
+      <div className="rounded-[var(--radius-lg)] p-5 space-y-3 bg-surface-raised border border-line">
         <div className="flex items-center justify-between">
           <span className="font-bold text-ink">연장 현황</span>
           <span className="text-sm font-semibold text-apricot-strong">
@@ -478,7 +475,7 @@ export function ReviewBonusClient({
             className="h-3 rounded-full transition-all duration-500"
             style={{
               width: `${(Math.max(0, bonusCount - 1) / 3) * 100}%`,
-              backgroundColor: bonusCount >= 4 ? "#A8D8CF" : "#FFB38A",
+              backgroundColor: bonusCount >= 4 ? "var(--leaf)" : "var(--apricot)",
             }}
           />
         </div>
@@ -493,17 +490,17 @@ export function ReviewBonusClient({
         </p>
 
         {pendingCount > 0 && (
-          <div className="bg-[#FEF3C7] rounded-xl px-4 py-2.5 flex items-center gap-2">
-            <span>🕐</span>
-            <p className="text-xs font-semibold text-apricot-strong">
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-2.5 flex items-center gap-2">
+            <Clock className="w-5 h-5 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            <p className="text-xs font-semibold text-ink">
               심사중인 후기 {pendingCount}건 — 약 2일 내에 자동 승인돼요
             </p>
           </div>
         )}
 
         {daysLeft > 0 && (
-          <div className="bg-white rounded-xl px-4 py-3 flex items-center gap-2">
-            <span className="text-lg">🗓️</span>
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 flex items-center gap-2">
+            <CalendarDays className="w-5 h-5 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
             <div>
               <p className="text-xs text-ink-muted">남은 무료 이용 기간</p>
               <p className="font-bold text-ink">
@@ -518,11 +515,8 @@ export function ReviewBonusClient({
       </div>
 
       {/* 이용 규정 */}
-      <div
-        className="rounded-2xl p-4 space-y-1.5"
-        style={{ backgroundColor: "#F0FAF8", border: "1.5px solid #A8D8CF" }}
-      >
-        <p className="text-sm font-bold text-ink">📋 이용 규정</p>
+      <div className="rounded-[var(--radius-lg)] p-4 space-y-1.5 bg-sky-soft">
+        <p className="text-sm font-bold text-ink">이용 규정</p>
         <ul className="text-xs text-ink-muted space-y-1 list-disc list-inside">
           <li>블로그, SNS(인스타그램 등), 커뮤니티, 구글 플레이스토어에 후기 작성</li>
           <li>후기 내용은 100자 이상이어야 해요</li>
@@ -539,14 +533,18 @@ export function ReviewBonusClient({
           {/* 메시지 */}
           {message && (
             <div
-              className={`rounded-xl px-4 py-3 text-sm font-semibold ${
+              className={`flex items-center gap-2 rounded-[var(--radius-md)] px-4 py-3 text-sm font-semibold ${
                 message.type === "success"
-                  ? "bg-leaf-soft text-[#2D8E7E]"
-                  : "bg-[#FFF0F0] text-danger"
+                  ? "bg-leaf-soft text-leaf"
+                  : "bg-danger-soft text-danger"
               }`}
             >
-              {message.type === "success" ? "✅ " : "❌ "}
-              {message.text}
+              {message.type === "success" ? (
+                <Check className="w-5 h-5 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+              ) : (
+                <CircleAlert className="w-5 h-5 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+              )}
+              <span>{message.text}</span>
             </div>
           )}
 
@@ -556,10 +554,10 @@ export function ReviewBonusClient({
               <button
                 type="button"
                 onClick={() => { setBulkMode(false); setMessage(null); }}
-                className={`flex-1 py-2 rounded-xl text-sm font-bold border-2 transition-all ${
+                className={`flex-1 h-11 rounded-[var(--radius-md)] text-sm font-bold border transition-colors ${
                   !bulkMode
                     ? "border-apricot bg-apricot-soft text-apricot-strong"
-                    : "border-line bg-white text-ink-muted"
+                    : "border-line-strong bg-surface-raised text-ink-muted"
                 }`}
               >
                 개별 제출
@@ -567,10 +565,10 @@ export function ReviewBonusClient({
               <button
                 type="button"
                 onClick={() => { setBulkMode(true); setMessage(null); }}
-                className={`flex-1 py-2 rounded-xl text-sm font-bold border-2 transition-all ${
+                className={`flex-1 h-11 rounded-[var(--radius-md)] text-sm font-bold border transition-colors ${
                   bulkMode
                     ? "border-apricot bg-apricot-soft text-apricot-strong"
-                    : "border-line bg-white text-ink-muted"
+                    : "border-line-strong bg-surface-raised text-ink-muted"
                 }`}
               >
                 {remainingSlots > 1 ? `한꺼번에 제출 (최대 ${remainingSlots}개)` : "후기 제출"}
@@ -581,10 +579,7 @@ export function ReviewBonusClient({
           {/* 개별 제출 폼 */}
           {!bulkMode && canSubmit && (
             <form onSubmit={handleSubmit}>
-              <div
-                className="rounded-2xl p-5 space-y-4"
-                style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #F0E8E0" }}
-              >
+              <div className="rounded-[var(--radius-lg)] p-5 space-y-4 bg-surface-raised border border-line">
                 <p className="font-bold text-ink">후기 인증 제출</p>
 
                 <div>
@@ -598,22 +593,23 @@ export function ReviewBonusClient({
                       후기 캡처본 <span className="text-apricot-strong">(필수)</span>
                     </p>
                     {screenshot ? (
-                      <div className="relative rounded-xl overflow-hidden border-2 border-[#A8D8CF]">
+                      <div className="relative rounded-[var(--radius-md)] overflow-hidden border border-line">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={screenshot} alt="캡처본" className="w-full max-h-48 object-contain bg-[#F8F8F8]" />
+                        <img src={screenshot} alt="캡처본" className="w-full max-h-48 object-contain bg-surface-sunken" />
                         <button
                           type="button"
                           onClick={() => { setScreenshot(null); setScreenshotName(""); }}
-                          className="absolute top-2 right-2 bg-black/50 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-black/70"
+                          aria-label="캡처본 지우기"
+                          className="absolute top-2 right-2 bg-ink/60 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-ink/80"
                         >
-                          ✕
+                          <X className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                         </button>
                       </div>
                     ) : (
-                      <label className="flex flex-col items-center justify-center gap-2 py-6 rounded-xl border-2 border-dashed border-apricot bg-[#FFF9F5] cursor-pointer hover:bg-apricot-soft transition-colors">
-                        <span className="text-2xl">📷</span>
+                      <label className="flex flex-col items-center justify-center gap-2 py-6 rounded-[var(--radius-md)] border border-dashed border-line-strong bg-surface-raised cursor-pointer hover:bg-apricot-soft transition-colors">
+                        <Camera className="w-6 h-6 text-ink-muted" strokeWidth={1.75} aria-hidden />
                         <span className="text-xs font-semibold text-ink-muted">캡처본 이미지 선택</span>
-                        <span className="text-[11px] text-ink-subtle">JPEG / PNG / WebP · 최대 5MB</span>
+                        <span className="text-xs text-ink-subtle">JPEG / PNG / WebP · 최대 5MB</span>
                         <input
                           type="file"
                           accept="image/jpeg,image/png,image/webp"
@@ -632,7 +628,7 @@ export function ReviewBonusClient({
                       value={url}
                       onChange={(e) => setUrl(e.target.value)}
                       placeholder="(선택) 자세한 확인을 위해 URL을 입력해주세요"
-                      className="w-full px-4 py-3 rounded-xl border-2 border-line bg-white text-ink text-sm focus:outline-none focus:border-apricot transition-colors disabled:opacity-50"
+                      className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink transition-colors disabled:opacity-50"
                       disabled={loading}
                     />
                     <p className="text-xs text-ink-subtle mt-1">URL을 함께 제출하면 심사가 더 빨라져요</p>
@@ -647,8 +643,8 @@ export function ReviewBonusClient({
                 >
                   {uploadingImage ? "이미지 업로드 중..." : loading ? "제출 중..." : "후기 제출하기"}
                 </BubbleButton>
-                <p className="text-[11px] text-center text-ink-subtle">
-                  제출 후 심사는 약 2일 정도 걸려요. 승인되면 자동으로 연장돼요 🕐
+                <p className="text-xs text-center text-ink-subtle">
+                  제출 후 심사는 약 2일 정도 걸려요. 승인되면 자동으로 연장돼요
                 </p>
               </div>
             </form>
@@ -674,7 +670,7 @@ export function ReviewBonusClient({
                   type="button"
                   onClick={addBulkEntry}
                   disabled={loading}
-                  className="w-full py-3 rounded-xl border-2 border-dashed border-apricot text-sm font-bold text-apricot-strong hover:bg-apricot-soft transition-colors disabled:opacity-50"
+                  className="w-full h-11 rounded-[var(--radius-md)] border border-dashed border-line-strong text-sm font-bold text-apricot-strong hover:bg-apricot-soft transition-colors disabled:opacity-50"
                 >
                   + 후기 추가 ({bulkEntries.length}/{remainingSlots})
                 </button>
@@ -691,18 +687,17 @@ export function ReviewBonusClient({
                   : loading
                   ? "확인 중..."
                   : bulkEntries.length > 1
-                  ? `${bulkEntries.length}개 한꺼번에 제출하기 🎉`
+                  ? `${bulkEntries.length}개 한꺼번에 제출하기`
                   : "후기 제출하기"}
               </BubbleButton>
             </form>
           )}
         </div>
       ) : (
-        <div
-          className="rounded-2xl p-5 text-center"
-          style={{ backgroundColor: "#F0FAF8", border: "1.5px solid #A8D8CF" }}
-        >
-          <p className="text-2xl mb-2">🎉</p>
+        <div className="rounded-[var(--radius-lg)] p-5 text-center bg-leaf-soft">
+          <div className="flex justify-center mb-2">
+            <SoriMascot size={96} />
+          </div>
           <p className="font-bold text-ink">모든 혜택을 받으셨어요!</p>
           <p className="text-sm text-ink-muted mt-1">최대 3개월 연장을 모두 사용하셨어요</p>
         </div>
@@ -716,18 +711,17 @@ export function ReviewBonusClient({
             {submissions.map((sub) => (
               <div
                 key={sub.id}
-                className="rounded-xl px-4 py-3 flex items-start gap-3"
-                style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #F0E8E0" }}
+                className="rounded-[var(--radius-lg)] px-4 py-3 flex items-start gap-3 bg-surface-raised border border-line"
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
                     <span
                       className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                         sub.status === "approved"
-                          ? "bg-leaf-soft text-[#2D8E7E]"
+                          ? "bg-leaf-soft text-leaf"
                           : sub.status === "pending"
-                            ? "bg-[#FEF3C7] text-apricot-strong"
-                            : "bg-[#FFF0F0] text-danger"
+                            ? "bg-apricot-soft text-apricot-strong"
+                            : "bg-danger-soft text-danger"
                       }`}
                     >
                       {sub.status === "approved" ? "승인됨" : sub.status === "pending" ? "심사중" : "거절됨"}
@@ -737,7 +731,7 @@ export function ReviewBonusClient({
                     </span>
                   </div>
                   <p className="text-xs text-ink-muted truncate">
-                    {sub.url ?? (sub.screenshotUrl ? "📷 캡처본 제출" : "")}
+                    {sub.url ?? (sub.screenshotUrl ? "캡처본 제출" : "")}
                   </p>
                   {sub.status === "rejected" && sub.rejectReason && (
                     <p className="text-xs text-danger mt-0.5">{sub.rejectReason}</p>
@@ -754,10 +748,12 @@ export function ReviewBonusClient({
 
       {/* 거절 안내 팝업 — 미확인 거절 건이 있을 때 1회 노출 */}
       {rejectPopup && rejectPopup.length > 0 && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-black/40">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-xl">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center px-6 bg-ink/40">
+          <div className="bg-surface-raised rounded-[var(--radius-xl)] p-6 max-w-sm w-full space-y-4 shadow-[var(--shadow-float)]">
             <div className="text-center">
-              <p className="text-4xl mb-2">🙏</p>
+              <div className="w-12 h-12 rounded-full bg-sky-soft flex items-center justify-center mx-auto mb-2">
+                <Info className="w-6 h-6 text-sky-strong" strokeWidth={1.75} aria-hidden />
+              </div>
               <p className="font-black text-ink text-lg">후기 심사 안내</p>
             </div>
             <p className="text-sm text-ink-muted leading-relaxed">
@@ -771,7 +767,7 @@ export function ReviewBonusClient({
             <button
               type="button"
               onClick={dismissRejectPopup}
-              className="w-full py-3 rounded-2xl font-black text-on-apricot bg-apricot transition-all active:scale-95"
+              className="w-full h-[52px] rounded-[var(--radius-md)] font-bold text-on-apricot bg-apricot transition-transform active:scale-[0.98]"
             >
               확인했어요
             </button>

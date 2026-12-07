@@ -4,6 +4,8 @@ import { useState } from "react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { PastelBadge } from "@/components/ui/PastelBadge";
+import { SoriMascot } from "@/components/ui/SoriMascot";
+import { Check, RotateCcw } from "lucide-react";
 
 interface ReviewItem {
   id: string;
@@ -27,9 +29,9 @@ interface ReviewSectionProps {
 
 const STEP_LABELS = ["1단계", "2단계", "3단계", "4단계"];
 const STEP_COLORS = [
-  "text-[#7C6FCD]",
-  "text-[#0284C7]",
-  "text-[#059669]",
+  "text-apricot-strong",
+  "text-apricot-strong",
+  "text-apricot-strong",
   "text-apricot-strong",
 ];
 
@@ -131,20 +133,22 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
       {/* 섹션 헤더 */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <p className="text-sm font-bold text-ink">🔔 오늘 복습할 단어</p>
+          <p className="text-sm font-bold text-ink">오늘 복습할 단어</p>
           {doneCount < items.length && (
-            <span className="text-[10px] font-bold px-1.5 py-0.5 bg-danger-soft text-danger rounded-full">
+            <span className="text-xs font-bold px-2 py-0.5 bg-danger-soft text-danger rounded-full">
               {items.length - doneCount}개 남음
             </span>
           )}
         </div>
-        <p className="text-[10px] text-ink-muted">망각 곡선 복습</p>
+        <p className="text-xs text-ink-muted">망각 곡선 복습</p>
       </div>
 
       {/* 전체 완료 상태 */}
       {allDone ? (
         <BubbleCard color="mint" className="text-center py-4">
-          <div className="text-3xl mb-1">🎉</div>
+          <div className="flex justify-center mb-2">
+            <SoriMascot size={96} />
+          </div>
           <p className="text-sm font-bold text-ink">오늘 복습 완료!</p>
           <p className="text-xs text-ink-muted mt-0.5">{childName}이(가) 열심히 했어요</p>
         </BubbleCard>
@@ -163,10 +167,14 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                 {result ? (
                   /* 평가 완료 */
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{result.quality >= 3 ? "✅" : "💪"}</span>
+                    {result.quality >= 3 ? (
+                      <Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />
+                    ) : (
+                      <RotateCcw className="w-5 h-5 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
+                    )}
                     <div className="flex-1">
                       <p className="text-sm font-bold text-ink">{item.targetWord}</p>
-                      <p className="text-[11px] text-ink-muted mt-0.5 leading-relaxed">
+                      <p className="text-xs text-ink-muted mt-0.5 leading-relaxed">
                         {result.message}
                       </p>
                     </div>
@@ -175,26 +183,25 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                   /* 🎓 졸업 시험 (일반화 프로브) — 처음 보는 같은-소리 단어로 전이 확인 */
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-base">🎓</span>
                       <p className="text-sm font-black text-ink">졸업 시험</p>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 bg-sky-soft text-sky-strong rounded-full">
+                      <span className="text-xs font-bold px-2 py-0.5 bg-sky-soft text-sky-strong rounded-full">
                         {probe.phoneme} 소리
                       </span>
                     </div>
-                    <p className="text-[11px] text-ink-muted leading-relaxed">
+                    <p className="text-xs text-ink-muted leading-relaxed">
                       &lsquo;{item.targetWord}&rsquo;를 잘하게 됐어요! 이번엔 <b>처음 보는 단어</b>도 잘 말하는지 확인해요.
                       아이에게 아래 단어를 하나씩 말하게 해주세요.
                     </p>
                     <div className="space-y-1.5">
                       {probe.words.map((w, wi) => (
-                        <div key={w} className="flex items-center gap-2 bg-[#FAF8F5] rounded-xl px-3 py-2">
+                        <div key={w} className="flex items-center gap-2 bg-surface-sunken rounded-[var(--radius-md)] px-3 py-2">
                           <span className="text-base font-black text-ink flex-1">{w}</span>
                           <button
                             onClick={() => markProbeWord(item.id, wi, true)}
                             className={`text-xs font-bold px-2.5 py-1 rounded-full border-2 transition ${
                               probe.results[wi] === true
-                                ? "bg-leaf border-[#5EC9B8] text-white"
-                                : "bg-white border-line text-ink-muted"
+                                ? "bg-leaf border-leaf text-white"
+                                : "bg-surface-raised border-line-strong text-ink-muted"
                             }`}
                           >
                             잘함
@@ -203,8 +210,8 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                             onClick={() => markProbeWord(item.id, wi, false)}
                             className={`text-xs font-bold px-2.5 py-1 rounded-full border-2 transition ${
                               probe.results[wi] === false
-                                ? "bg-[#F9A8D4] border-[#F472B6] text-white"
-                                : "bg-white border-line text-ink-muted"
+                                ? "bg-apricot border-apricot text-on-apricot"
+                                : "bg-surface-raised border-line-strong text-ink-muted"
                             }`}
                           >
                             어려움
@@ -223,7 +230,7 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                         ? "..."
                         : probe.results.some((r) => r === null)
                         ? "단어를 모두 평가해주세요"
-                        : "🎓 졸업 시험 결과 확인"}
+                        : "졸업 시험 결과 확인"}
                     </BubbleButton>
                   </div>
                 ) : (
@@ -245,15 +252,15 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
 
                     {/* 4단계 훈련법 요약 */}
                     {hasSteps && (
-                      <div className="bg-[#FAF8F5] rounded-xl px-3 py-2 space-y-1">
-                        <p className="text-[10px] font-black text-ink-muted mb-1">📋 훈련 가이드</p>
+                      <div className="bg-surface-sunken rounded-[var(--radius-md)] px-3 py-2 space-y-1">
+                        <p className="text-xs font-bold text-ink-muted mb-1">훈련 가이드</p>
                         {steps.map((step, i) =>
                           step ? (
                             <div key={i} className="flex gap-1.5 items-start">
-                              <span className={`text-[10px] font-black flex-shrink-0 mt-0.5 ${STEP_COLORS[i]}`}>
+                              <span className={`text-xs font-bold flex-shrink-0 ${STEP_COLORS[i]}`}>
                                 {STEP_LABELS[i]}
                               </span>
-                              <p className="text-[11px] text-[#5C5047] leading-snug">
+                              <p className="text-xs text-ink-muted leading-snug">
                                 {truncate(step.replace(/^【[^】]*】\s*/, ""), 50)}
                               </p>
                             </div>
@@ -271,7 +278,14 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                         onClick={() => handleReview(item.id, 5)}
                         className="flex-1 text-xs"
                       >
-                        {isLoading ? "..." : "✅ 잘 했어요"}
+                        {isLoading ? (
+                          "..."
+                        ) : (
+                          <>
+                            <Check className="w-5 h-5 text-leaf" strokeWidth={1.75} aria-hidden />
+                            잘 했어요
+                          </>
+                        )}
                       </BubbleButton>
                       <BubbleButton
                         variant="white"
@@ -280,7 +294,7 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                         onClick={() => handleReview(item.id, 1)}
                         className="flex-1 text-xs"
                       >
-                        {isLoading ? "..." : "💪 아직 어려워요"}
+                        {isLoading ? "..." : "아직 어려워요"}
                       </BubbleButton>
                     </div>
                   </div>

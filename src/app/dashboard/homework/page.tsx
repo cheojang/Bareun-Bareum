@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Check, CircleAlert, Stethoscope } from "lucide-react";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 type HomeworkItem = {
   id: string;
@@ -90,7 +92,7 @@ export default function ParentHomeworkPage() {
         <select
           value={selectedChildId}
           onChange={(e) => setSelectedChildId(e.target.value)}
-          className="w-full rounded-xl border border-line px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40 font-semibold text-ink"
+          className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] font-semibold text-ink"
         >
           {children.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
@@ -100,12 +102,9 @@ export default function ParentHomeworkPage() {
 
       {/* 치료사 없을 때: 센터 연결 안내 */}
       {selectedChild && !selectedChild.therapist && homeworks.length === 0 && !loading && (
-        <div
-          className="rounded-2xl p-5 space-y-4"
-          style={{ background: "#FFF5EE", border: "1.5px solid #FFE4D8" }}
-        >
+        <div className="rounded-[var(--radius-lg)] p-5 space-y-4 bg-surface-sunken">
           <div className="text-center space-y-1">
-            <p className="text-3xl">🏥</p>
+            <Stethoscope className="w-6 h-6 text-ink-muted mx-auto" strokeWidth={1.75} aria-hidden />
             <p className="font-bold text-ink">아직 치료사와 연결되지 않았어요</p>
             <p className="text-xs text-ink-muted">
               언어치료센터에서 받은 초대코드를 입력하면 치료사가 숙제를 배정해드려요
@@ -117,18 +116,23 @@ export default function ParentHomeworkPage() {
               value={inviteCode}
               onChange={(e) => setInviteCode(e.target.value)}
               placeholder="초대코드 입력..."
-              className="flex-1 rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
+              className="flex-1 min-w-0 h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink"
             />
             <button
               onClick={joinCenter}
               disabled={joining || !inviteCode.trim()}
-              className="rounded-xl bg-apricot text-on-apricot font-bold px-4 py-2 text-sm disabled:opacity-50"
+              className="h-[52px] rounded-[var(--radius-md)] bg-apricot text-on-apricot font-bold px-5 text-base whitespace-nowrap disabled:bg-surface-sunken disabled:text-ink-subtle"
             >
               {joining ? "연결 중..." : "연결하기"}
             </button>
           </div>
           {joinMsg && (
-            <p className={`text-xs font-semibold text-center ${joinMsg.includes("연결") ? "text-green-600" : "text-red-500"}`}>
+            <p className={`flex items-center justify-center gap-1.5 text-xs font-semibold text-center ${joinMsg.includes("연결") ? "text-leaf" : "text-danger"}`}>
+              {joinMsg.includes("연결") ? (
+                <Check className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+              ) : (
+                <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+              )}
               {joinMsg}
             </p>
           )}
@@ -149,16 +153,14 @@ export default function ParentHomeworkPage() {
                 return (
                   <div
                     key={hw.id}
-                    className="rounded-2xl p-4 space-y-2.5"
-                    style={{
-                      background: "white",
-                      border: `1.5px solid ${isOverdue ? "#FCA5A5" : "#F0E8E0"}`,
-                    }}
+                    className={`rounded-[var(--radius-lg)] p-4 space-y-2.5 bg-surface-raised border ${
+                      isOverdue ? "border-danger" : "border-line"
+                    }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-1.5 flex-1">
                         {hw.targetPhoneme && (
-                          <span className="inline-block text-xs bg-apricot-soft text-apricot-strong font-bold px-2 py-0.5 rounded-full">
+                          <span className="inline-block text-xs bg-sky-soft text-sky-strong font-bold px-2.5 py-0.5 rounded-full">
                             목표 음소: {hw.targetPhoneme}
                           </span>
                         )}
@@ -166,7 +168,7 @@ export default function ParentHomeworkPage() {
                           {hw.targetWords.map((w) => (
                             <span
                               key={w}
-                              className="text-sm font-bold text-ink bg-[#F5EDE5] px-2.5 py-1 rounded-xl"
+                              className="text-sm font-bold text-ink bg-surface-sunken px-2.5 py-1 rounded-[var(--radius-sm)]"
                             >
                               {w}
                             </span>
@@ -175,16 +177,17 @@ export default function ParentHomeworkPage() {
                         {hw.description && (
                           <p className="text-xs text-ink-muted">{hw.description}</p>
                         )}
-                        <p className={`text-xs font-semibold ${isOverdue ? "text-red-500" : "text-ink-subtle"}`}>
+                        <p className={`text-xs font-semibold ${isOverdue ? "text-danger" : "text-ink-subtle"}`}>
                           {isOverdue ? "기한 초과 · " : ""}마감: {new Date(hw.dueDate).toLocaleDateString("ko-KR", { month: "long", day: "numeric" })}
                         </p>
                         <p className="text-xs text-ink-subtle">배정: {hw.therapistName} 치료사</p>
                       </div>
                       <button
                         onClick={() => markDone(hw.id)}
-                        className="shrink-0 rounded-xl bg-apricot text-on-apricot font-bold px-3 py-2 text-xs"
+                        className="shrink-0 inline-flex items-center gap-1 h-11 rounded-[var(--radius-md)] bg-apricot text-on-apricot font-bold px-3 text-sm"
                       >
-                        완료 ✓
+                        완료
+                        <Check className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                       </button>
                     </div>
                   </div>
@@ -196,12 +199,11 @@ export default function ParentHomeworkPage() {
           {/* 완료된 숙제 */}
           {done.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-bold text-ink text-sm text-ink-muted">완료됨 ({done.length})</h2>
+              <h2 className="font-bold text-sm text-ink-muted">완료됨 ({done.length})</h2>
               {done.map((hw) => (
                 <div
                   key={hw.id}
-                  className="rounded-2xl p-4 opacity-60"
-                  style={{ background: "#F0FAF8", border: "1.5px solid #D1FAE5" }}
+                  className="rounded-[var(--radius-lg)] p-4 opacity-60 bg-leaf-soft"
                 >
                   <div className="flex flex-wrap gap-1.5">
                     {hw.targetWords.map((w) => (
@@ -219,10 +221,12 @@ export default function ParentHomeworkPage() {
           )}
 
           {homeworks.length === 0 && selectedChild?.therapist && (
-            <div className="text-center py-12">
-              <p className="text-3xl mb-2">📋</p>
-              <p className="font-bold text-ink">아직 숙제가 없어요</p>
-              <p className="text-xs text-ink-muted mt-1">{selectedChild.therapist.name} 치료사가 곧 배정할 거예요</p>
+            <div className="grid grid-cols-[72px_1fr] gap-4 items-center p-5 border border-dashed border-line-strong rounded-[var(--radius-lg)]">
+              <SoriMascot size={72} />
+              <div>
+                <p className="text-base font-bold text-ink">아직 숙제가 없어요</p>
+                <p className="text-sm text-ink-muted mt-1">{selectedChild.therapist.name} 치료사가 곧 배정할 거예요</p>
+              </div>
             </div>
           )}
         </>

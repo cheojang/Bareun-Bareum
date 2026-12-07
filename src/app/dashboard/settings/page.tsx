@@ -3,6 +3,7 @@ import { PREMIUM_MONTHLY_PRICE_LABEL } from "@/lib/billing";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/admin-auth";
 import Link from "next/link";
+import { Check, Gift, ShieldCheck, UserRound } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { PastelBadge } from "@/components/ui/PastelBadge";
@@ -48,11 +49,11 @@ export default async function SettingsPage() {
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-8">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-black text-ink">설정 ⚙️</h2>
+        <h2 className="text-2xl font-black text-ink">설정</h2>
         <div className="text-right">
           <p className="text-xs font-semibold text-ink-muted">v{process.env.NEXT_PUBLIC_APP_VERSION}</p>
           {process.env.NEXT_PUBLIC_BUILD_TIME && (
-            <p className="text-[11px] text-ink-subtle">
+            <p className="text-xs text-ink-subtle">
               {new Date(process.env.NEXT_PUBLIC_BUILD_TIME).toLocaleString("ko-KR", {
                 timeZone: "Asia/Seoul",
                 year: "numeric", month: "2-digit", day: "2-digit",
@@ -71,8 +72,8 @@ export default async function SettingsPage() {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={session.user.image} alt="프로필" className="w-14 h-14 rounded-full" />
           ) : (
-            <div className="w-14 h-14 rounded-full bg-apricot-soft flex items-center justify-center text-2xl">
-              👤
+            <div className="w-14 h-14 rounded-full bg-apricot-soft flex items-center justify-center text-apricot-strong">
+              <UserRound className="w-6 h-6" strokeWidth={1.75} aria-hidden />
             </div>
           )}
           <div>
@@ -87,7 +88,7 @@ export default async function SettingsPage() {
         <div className="mb-3">
           <p className="text-xs text-ink-muted mb-0.5">현재 이용 중인 플랜</p>
           <p className="font-bold text-ink">
-            {isPremium ? "✨ 프리미엄 등급" : trialActive ? "🎁 프리미엄 체험 중" : "무료 등급"}
+            {isPremium ? "프리미엄 등급" : trialActive ? "프리미엄 체험 중" : "무료 등급"}
           </p>
           {isPremium && subscription?.currentPeriodEnd && (
             <p className="text-xs text-leaf font-semibold mt-0.5">
@@ -104,12 +105,17 @@ export default async function SettingsPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 mb-3">
-          <div className={`rounded-2xl p-3.5 ${!isPremium && !trialActive ? "bg-white border-2 border-apricot" : "bg-white/50 border-2 border-transparent"}`}>
+          <div className={`rounded-[var(--radius-lg)] p-3.5 ${!isPremium && !trialActive ? "bg-surface-raised border-2 border-apricot" : "bg-surface-raised/50 border-2 border-transparent"}`}>
             <div className="flex items-center justify-between mb-1.5">
               <p className="font-bold text-ink text-sm">무료</p>
-              {!isPremium && !trialActive && <span className="text-[10px] font-bold text-[#FF9B6A]">내 등급 ✓</span>}
+              {!isPremium && !trialActive && (
+                <span className="inline-flex items-center gap-0.5 text-xs font-bold text-apricot-strong">
+                  내 등급
+                  <Check className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+                </span>
+              )}
             </div>
-            <ul className="space-y-0.5 text-[11px] text-ink-muted leading-relaxed">
+            <ul className="space-y-0.5 text-xs text-ink-muted leading-relaxed">
               <li>AI 조음 분석 월 10회</li>
               <li>단계별 반복 연습</li>
               <li>종합 진단 보고서</li>
@@ -117,18 +123,28 @@ export default async function SettingsPage() {
             <p className="text-xs font-bold text-ink-muted mt-2">0원</p>
           </div>
 
-          <div className={`rounded-2xl p-3.5 ${isPremium || trialActive ? "bg-white border-2 border-[#5EC9B8]" : "bg-white/50 border-2 border-transparent"}`}>
+          <div className={`rounded-[var(--radius-lg)] p-3.5 ${isPremium || trialActive ? "bg-surface-raised border-2 border-leaf" : "bg-surface-raised/50 border-2 border-transparent"}`}>
             <div className="flex items-center justify-between mb-1.5">
               <p className="font-bold text-ink text-sm">프리미엄</p>
-              {isPremium && <span className="text-[10px] font-bold text-leaf">내 등급 ✓</span>}
-              {trialActive && <span className="text-[10px] font-bold text-leaf">체험 중 ✓</span>}
+              {isPremium && (
+                <span className="inline-flex items-center gap-0.5 text-xs font-bold text-leaf">
+                  내 등급
+                  <Check className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+                </span>
+              )}
+              {trialActive && (
+                <span className="inline-flex items-center gap-0.5 text-xs font-bold text-leaf">
+                  체험 중
+                  <Check className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+                </span>
+              )}
             </div>
-            <ul className="space-y-0.5 text-[11px] text-ink-muted leading-relaxed">
+            <ul className="space-y-0.5 text-xs text-ink-muted leading-relaxed">
               <li className="font-semibold text-ink">AI 조음 분석 무제한</li>
               <li>단계별 반복 연습</li>
               <li>종합 진단 보고서</li>
             </ul>
-            <p className="text-xs font-bold text-[#FF9B6A] mt-2">월 {PREMIUM_MONTHLY_PRICE_LABEL}</p>
+            <p className="text-xs font-bold text-apricot-strong mt-2">월 {PREMIUM_MONTHLY_PRICE_LABEL}</p>
           </div>
         </div>
 
@@ -149,17 +165,17 @@ export default async function SettingsPage() {
       </BubbleCard>
 
       {/* 후기 인증 */}
-      <BubbleCard color="mint">
+      <BubbleCard>
         <div className="flex items-center gap-3">
-          <span className="text-3xl flex-shrink-0">🎁</span>
+          <Gift className="w-6 h-6 text-apricot-strong flex-shrink-0" strokeWidth={1.75} aria-hidden />
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-ink">후기 쓰면 최대 3개월 무료 연장!</p>
+            <p className="font-bold text-ink">후기 쓰면 최대 3개월 무료 연장</p>
             <p className="text-xs text-ink-muted mt-0.5 leading-relaxed">
               블로그·SNS·커뮤니티에 후기 남기고 캡처본 제출 → 2번 홍보 시 1개월, 3번 시 2개월, 4번 시 3개월
             </p>
           </div>
           <Link href="/dashboard/review-bonus" className="flex-shrink-0">
-            <BubbleButton variant="peach" size="sm">참여하기 →</BubbleButton>
+            <BubbleButton variant="white" size="sm">참여하기 →</BubbleButton>
           </Link>
         </div>
       </BubbleCard>
@@ -171,7 +187,7 @@ export default async function SettingsPage() {
         </div>
         <div className="space-y-3">
           {children.map((child: { id: string; name: string; mascotLevel: number; totalWords: number; image?: string | null }) => (
-            <div key={child.id} className="flex items-center gap-3 p-3 bg-apricot-soft rounded-2xl">
+            <div key={child.id} className="flex items-center gap-3 p-3 bg-surface-sunken rounded-[var(--radius-md)]">
               <ChildImageUpload childId={child.id} currentImage={child.image} />
               <div className="flex-1">
                 <p className="font-semibold text-ink">{child.name}</p>
@@ -196,7 +212,7 @@ export default async function SettingsPage() {
         <BubbleCard>
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="text-2xl">🛡️</span>
+              <ShieldCheck className="w-6 h-6 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
               <div>
                 <p className="font-bold text-ink">관리자 대시보드</p>
                 <p className="text-xs text-ink-muted">통계, 사용량, 시딩 등을 관리해요</p>

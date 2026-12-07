@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Bell } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 
 /** base64url → Uint8Array (PushManager.subscribe의 applicationServerKey 형식) */
@@ -98,7 +99,7 @@ export function PushNotificationCard() {
     <BubbleCard>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="text-2xl">🔔</span>
+          <Bell className="w-6 h-6 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
           <div className="min-w-0">
             <p className="font-bold text-ink">연습 알림</p>
             <p className="text-xs text-ink-muted">매일 저녁 7시, 오늘의 루틴을 알려드려요</p>
@@ -111,11 +112,11 @@ export function PushNotificationCard() {
             disabled={busy}
             aria-label={state === "on" ? "알림 끄기" : "알림 켜기"}
             className={`relative w-12 h-7 rounded-full transition-colors flex-shrink-0 disabled:opacity-50 ${
-              state === "on" ? "bg-apricot" : "bg-[#E5DDD4]"
+              state === "on" ? "bg-apricot" : "bg-line-strong"
             }`}
           >
             <span
-              className={`absolute left-0 top-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform ${
+              className={`absolute left-0 top-0.5 w-6 h-6 bg-surface-raised rounded-full shadow transition-transform ${
                 state === "on" ? "translate-x-[22px]" : "translate-x-0.5"
               }`}
             />
@@ -124,7 +125,7 @@ export function PushNotificationCard() {
       </div>
 
       {state === "ios-install" && (
-        <div className="mt-3 p-3 bg-apricot-soft rounded-2xl">
+        <div className="mt-3 p-3 bg-surface-sunken rounded-[var(--radius-md)]">
           <p className="text-xs text-ink-muted leading-relaxed">
             아이폰에서는 <span className="font-bold text-ink">홈 화면에 추가</span>해야 알림을 받을 수 있어요.
             <br />
@@ -135,7 +136,7 @@ export function PushNotificationCard() {
       )}
 
       {state === "denied" && (
-        <div className="mt-3 p-3 bg-apricot-soft rounded-2xl">
+        <div className="mt-3 p-3 bg-surface-sunken rounded-[var(--radius-md)]">
           <p className="text-xs text-ink-muted leading-relaxed">
             알림이 차단되어 있어요. 브라우저 설정에서{" "}
             <span className="font-bold text-ink">알림 허용</span>으로 변경해주세요.

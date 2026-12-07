@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 import { SoriMascot } from "@/components/ui/SoriMascot";
 import { ActivityCalendar } from "@/components/dashboard/ActivityCalendar";
 import { getKSTDateString } from "@/lib/kst-utils";
+import { ArrowRight, ChartNoAxesColumn, Check, Flame, Sun } from "lucide-react";
 
 export default async function DashboardHome() {
   const session = await auth();
@@ -21,15 +22,15 @@ export default async function DashboardHome() {
     return (
       <div className="flex flex-col items-center justify-center min-h-dvh px-6 text-center">
         <SoriMascot size={120} variant="full" animated />
-        <h2 className="text-2xl font-black text-ink mt-4 mb-2">체험 모드에요!</h2>
+        <h2 className="text-2xl font-black text-ink mt-4 mb-2">체험 모드예요</h2>
         <p className="text-sm text-ink-muted mb-6 leading-relaxed">
-          발음 분석 기능을 바로 사용해볼 수 있어요.<br />
+          발음 분석 기능을 바로 사용해 볼 수 있어요.<br />
           기록 저장은 회원가입 후 가능해요.
         </p>
         <div className="flex flex-col gap-3 w-full max-w-xs">
           <Link href="/dashboard/answer-note">
             <BubbleButton variant="peach" size="lg" className="w-full">
-              🔍 발음 분석 체험하기
+              발음 분석 체험하기
             </BubbleButton>
           </Link>
           <Link href="/signup">
@@ -55,8 +56,8 @@ export default async function DashboardHome() {
   if (children.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center min-h-dvh px-6 text-center">
-        <div className="text-7xl mb-4 animate-float">🐣</div>
-        <h2 className="text-2xl font-black text-ink mb-2">아이를 등록해주세요!</h2>
+        <SoriMascot size={72} />
+        <h2 className="text-2xl font-black text-ink mt-4 mb-2">아이를 등록해주세요</h2>
         <p className="text-ink-muted mb-6">아이 정보를 입력하면 맞춤 연습을 시작할 수 있어요</p>
         <Link href="/onboarding">
           <BubbleButton variant="peach" size="lg">아이 등록하기</BubbleButton>
@@ -134,34 +135,34 @@ export default async function DashboardHome() {
           <div className="flex items-center gap-3">
             <MascotAvatar level={child.mascotLevel} image={child.image} />
             <div>
-              <p className="text-sm text-ink-muted">안녕하세요!</p>
-              <h2 className="text-xl font-black text-ink">{child.name} 성장 중 🌱</h2>
+              <p className="text-sm text-ink-muted">안녕하세요</p>
+              <h2 className="text-xl font-black text-ink">{child.name} 성장 중</h2>
             </div>
-            <div className="ml-auto flex items-center gap-1 bg-apricot-soft rounded-full px-3 py-1.5">
-              <span className="text-lg">🔥</span>
-              <span className="font-bold text-apricot-strong text-sm">{child.streakDays}일</span>
+            <div className="ml-auto flex items-center gap-1 bg-apricot-soft text-apricot-strong rounded-full px-3 h-8">
+              <Flame className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+              <span className="font-bold text-sm">{child.streakDays}일</span>
             </div>
           </div>
 
           {/* 요약 통계 */}
           <div className="grid grid-cols-3 gap-3">
-            <StatMini value={child.totalWords} label="단어" emoji="📝" />
-            <StatMini value={child.streakDays} label="연속" emoji="🔥" />
-            <StatMini value={totalPracticeDays} label="연습일" emoji="📅" />
+            <StatMini value={child.totalWords} label="단어" />
+            <StatMini value={child.streakDays} label="연속" />
+            <StatMini value={totalPracticeDays} label="연습일" />
           </div>
 
           {/* 활동 캘린더 */}
           <BubbleCard>
             <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
-              <p className="font-bold text-ink">📅 연습 기록 (2주)</p>
+              <p className="font-bold text-ink">연습 기록 (2주)</p>
               <div className="flex items-center gap-2">
                 <div className="flex items-center gap-1.5">
-                  <div className="w-4 h-4 rounded-md" style={{ backgroundColor: "#F0E8E0" }} />
-                  <span className="text-[10px] text-ink-subtle">미연습</span>
+                  <div className="w-4 h-4 rounded-[4px] bg-surface-sunken" />
+                  <span className="text-xs text-ink-muted">미연습</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <div className="w-4 h-4 rounded-md" style={{ backgroundColor: "#FFB38A" }} />
-                  <span className="text-[10px] text-ink-subtle">연습</span>
+                  <div className="w-4 h-4 rounded-[4px] bg-apricot" />
+                  <span className="text-xs text-ink-muted">연습</span>
                 </div>
               </div>
             </div>
@@ -177,32 +178,32 @@ export default async function DashboardHome() {
           <Link href="/dashboard/routine" className="block">
             <BubbleCard
               padding="sm"
-              className={`flex items-center gap-3 border-2 cursor-pointer transition-colors ${
-                routineDoneToday
-                  ? "border-line/50 bg-leaf-soft hover:bg-[#E2F5F0]"
-                  : "border-apricot/60 bg-apricot-soft hover:bg-apricot-soft"
-              }`}
+              color={routineDoneToday ? "mint" : "peach"}
+              className="flex items-center gap-3 cursor-pointer hover:brightness-[0.98] transition"
             >
-              <span className="text-3xl">{routineDoneToday ? "✅" : "🌞"}</span>
+              {routineDoneToday ? (
+                <Check className="w-6 h-6 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />
+              ) : (
+                <Sun className="w-6 h-6 text-apricot-strong flex-shrink-0" strokeWidth={1.75} aria-hidden />
+              )}
               <div className="flex-1">
                 <p className="font-black text-ink">
                   {routineDoneToday ? "오늘 루틴 완료!" : "오늘의 루틴 시작"}
                 </p>
                 <p className="text-xs text-ink-muted mt-0.5">
                   {routineDoneToday
-                    ? "내일 또 만나요 — 한 번 더 하고 싶으면 눌러주세요"
+                    ? "내일 또 만나요 — 한 번 더 하고 싶으면 눌러 주세요"
                     : reviewDueCount > 0
                       ? `복습 ${reviewDueCount}개 + 집중 연습 · 약 5분`
                       : "집중 연습 · 약 5분"}
                 </p>
               </div>
-              <span
-                className={`text-white text-sm font-black px-3 py-1.5 rounded-full ${
-                  routineDoneToday ? "bg-leaf" : "bg-apricot"
-                }`}
-              >
-                {routineDoneToday ? "🎉" : "GO →"}
-              </span>
+              {!routineDoneToday && (
+                <span className="flex items-center gap-1 h-9 px-3 rounded-[var(--radius-md)] bg-apricot text-on-apricot text-sm font-bold flex-shrink-0">
+                  GO
+                  <ArrowRight className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                </span>
+              )}
             </BubbleCard>
           </Link>
 
@@ -210,16 +211,16 @@ export default async function DashboardHome() {
           <Link href="/dashboard/report" className="block">
             <BubbleCard
               padding="sm"
-              className="flex items-center gap-3 cursor-pointer hover:bg-[#FAF6FF] transition-colors"
+              className="flex items-center gap-3 cursor-pointer hover:bg-surface-sunken! transition-colors"
             >
-              <span className="text-3xl">📊</span>
+              <ChartNoAxesColumn className="w-6 h-6 text-sky-strong flex-shrink-0" strokeWidth={1.75} aria-hidden />
               <div className="flex-1">
                 <p className="font-black text-ink">주간 리포트</p>
                 <p className="text-xs text-ink-muted mt-0.5">
                   이번 주 연습 성과와 다음 주 코칭을 확인해요
                 </p>
               </div>
-              <span className="text-xs text-ink-subtle font-bold">보기 →</span>
+              <span className="text-xs text-ink-muted font-bold">보기 →</span>
             </BubbleCard>
           </Link>
 
@@ -233,11 +234,10 @@ export default async function DashboardHome() {
             </div>
 
             {recentSessions.length === 0 ? (
-              <BubbleCard className="text-center py-6">
-                <p className="text-3xl mb-2">📖</p>
-                <p className="text-sm font-semibold text-ink">아직 연습 기록이 없어요</p>
-                <p className="text-xs text-ink-muted mt-1">첫 연습을 시작해보세요!</p>
-              </BubbleCard>
+              <div className="p-5 border border-dashed border-line-strong rounded-[var(--radius-lg)]">
+                <p className="text-base font-bold text-ink">아직 연습 기록이 없어요</p>
+                <p className="text-sm text-ink-muted mt-1">첫 연습을 시작해 보세요</p>
+              </div>
             ) : (() => {
               // 날짜별로 그 날 연습한 모든 단어 합치기 (중복 제거, 순서 유지)
               const dateMap = new Map<string, string[]>();
@@ -266,13 +266,12 @@ export default async function DashboardHome() {
                       <div key={group.dateLabel}>
                         {/* 날짜 구분선 */}
                         <div className={`flex items-center gap-3 ${gi > 0 ? "mt-1" : ""} py-2`}>
-                          <div className="h-[1px] flex-1 bg-surface-sunken" />
-                          <span className="text-[11px] font-black text-ink-subtle tracking-wider">{group.dateLabel}</span>
-                          <div className="h-[1px] flex-1 bg-surface-sunken" />
+                          <div className="h-[1px] flex-1 bg-line" />
+                          <span className="text-xs font-bold text-ink-muted">{group.dateLabel}</span>
+                          <div className="h-[1px] flex-1 bg-line" />
                         </div>
                         {/* 해당 날짜의 단어 모음 */}
                         <div className={`flex items-start gap-3 py-3 px-1 ${!isLastGroup ? "border-b border-line" : ""}`}>
-                          <span className="text-xl flex-shrink-0">📖</span>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs text-ink-muted mb-1.5">
                               {group.words.length}개 단어
@@ -281,13 +280,13 @@ export default async function DashboardHome() {
                               {visible.map((w) => (
                                 <span
                                   key={w}
-                                  className="inline-block text-[11px] font-semibold text-ink bg-apricot-soft border border-apricot rounded-full px-2 py-0.5"
+                                  className="inline-block text-xs font-semibold text-ink bg-surface-raised border border-line rounded-full px-2.5 py-0.5"
                                 >
                                   {w}
                                 </span>
                               ))}
                               {remaining > 0 && (
-                                <span className="inline-block text-[11px] font-semibold text-ink-muted bg-surface-sunken rounded-full px-2 py-0.5">
+                                <span className="inline-block text-xs font-semibold text-ink-muted bg-surface-sunken rounded-full px-2.5 py-0.5">
                                   외 {remaining}개
                                 </span>
                               )}
@@ -308,10 +307,9 @@ export default async function DashboardHome() {
   );
 }
 
-function StatMini({ value, label, emoji }: { value: number; label: string; emoji: string }) {
+function StatMini({ value, label }: { value: number; label: string }) {
   return (
     <BubbleCard padding="sm" className="text-center">
-      <span className="text-2xl">{emoji}</span>
       <p className="text-xl font-black text-ink">{value}</p>
       <p className="text-xs text-ink-muted">{label}</p>
     </BubbleCard>
@@ -331,7 +329,7 @@ function MascotAvatar({ level, image }: { level: number; image?: string | null }
       ) : (
         <SoriMascot size={56} variant="logo" animated={false} />
       )}
-      <span className="absolute -bottom-1 -right-1 bg-apricot text-on-apricot text-[9px] font-black rounded-full w-5 h-5 flex items-center justify-center">
+      <span className="absolute -bottom-1 -right-1 bg-apricot text-on-apricot text-xs font-bold rounded-full min-w-5 h-5 px-1 flex items-center justify-center">
         {level}
       </span>
     </div>

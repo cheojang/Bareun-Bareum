@@ -1,5 +1,13 @@
 "use client";
 
+// 연습량 단계 색 (0 · 1~2 · 3~5 · 6+) — 살구 토큰의 농도로 표현
+const LEVEL_COLORS = [
+  "var(--surface-sunken)",
+  "color-mix(in srgb, var(--apricot) 30%, var(--surface))",
+  "color-mix(in srgb, var(--apricot) 60%, var(--surface))",
+  "var(--apricot)",
+];
+
 interface GrassCalendarProps {
   data: Record<string, number>; // "2024-01-15" -> count
   weeks?: number;
@@ -23,10 +31,10 @@ export function GrassCalendar({ data, weeks = 12 }: GrassCalendarProps) {
   }
 
   function getColor(count: number): string {
-    if (count === 0) return "#F0E8E0";
-    if (count <= 2) return "#FFD4B8";
-    if (count <= 5) return "#FFB38A";
-    return "#FF8A50";
+    if (count === 0) return LEVEL_COLORS[0];
+    if (count <= 2) return LEVEL_COLORS[1];
+    if (count <= 5) return LEVEL_COLORS[2];
+    return LEVEL_COLORS[3];
   }
 
   function getLabel(count: number): string {
@@ -53,7 +61,7 @@ export function GrassCalendar({ data, weeks = 12 }: GrassCalendarProps) {
       {/* Legend */}
       <div className="flex items-center gap-2 mt-3 text-xs text-ink-muted">
         <span>적음</span>
-        {["#F0E8E0", "#FFD4B8", "#FFB38A", "#FF8A50"].map((c) => (
+        {LEVEL_COLORS.map((c) => (
           <div key={c} className="grass-cell w-4 h-4" style={{ backgroundColor: c }} />
         ))}
         <span>많음</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 type NoteItem = {
   id: string;
@@ -14,7 +15,7 @@ type NoteItem = {
 type ChildInfo = { id: string; name: string; therapist: { id: string; name: string } | null };
 
 const PERFORMANCE_COLOR = (p: number) =>
-  p >= 80 ? "text-teal-600 bg-teal-50" : p >= 60 ? "text-yellow-700 bg-yellow-50" : "text-red-500 bg-red-50";
+  p >= 80 ? "text-leaf bg-leaf-soft" : p >= 60 ? "text-apricot-strong bg-apricot-soft" : "text-danger bg-danger-soft";
 
 export default function ParentTherapyNotesPage() {
   const [children, setChildren] = useState<ChildInfo[]>([]);
@@ -55,7 +56,7 @@ export default function ParentTherapyNotesPage() {
         <select
           value={selectedChildId}
           onChange={(e) => setSelectedChildId(e.target.value)}
-          className="w-full rounded-xl border border-line px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40 font-semibold text-ink"
+          className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] font-semibold text-ink"
         >
           {children.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
@@ -65,12 +66,14 @@ export default function ParentTherapyNotesPage() {
 
       {/* 치료사 미연결 안내 */}
       {selectedChild && !selectedChild.therapist && !loading && (
-        <div className="text-center py-12 space-y-2">
-          <p className="text-4xl">📓</p>
-          <p className="font-bold text-ink">아직 치료사와 연결되지 않았어요</p>
-          <p className="text-xs text-ink-muted">
-            숙제 탭에서 초대코드를 입력해 센터와 연결하세요
-          </p>
+        <div className="grid grid-cols-[72px_1fr] gap-4 items-center p-5 border border-dashed border-line-strong rounded-[var(--radius-lg)]">
+          <SoriMascot size={72} />
+          <div>
+            <p className="text-base font-bold text-ink">아직 치료사와 연결되지 않았어요</p>
+            <p className="text-sm text-ink-muted mt-1">
+              숙제 탭에서 초대코드를 입력해 센터와 연결하세요
+            </p>
+          </div>
         </div>
       )}
 
@@ -78,18 +81,19 @@ export default function ParentTherapyNotesPage() {
       {loading ? (
         <p className="text-center text-sm text-ink-muted py-8">불러오는 중...</p>
       ) : notes.length === 0 && selectedChild?.therapist ? (
-        <div className="text-center py-12">
-          <p className="text-3xl mb-2">📓</p>
-          <p className="font-bold text-ink">공유된 일지가 없어요</p>
-          <p className="text-xs text-ink-muted mt-1">치료사가 일지를 공유하면 여기에 표시돼요</p>
+        <div className="grid grid-cols-[72px_1fr] gap-4 items-center p-5 border border-dashed border-line-strong rounded-[var(--radius-lg)]">
+          <SoriMascot size={72} />
+          <div>
+            <p className="text-base font-bold text-ink">공유된 일지가 없어요</p>
+            <p className="text-sm text-ink-muted mt-1">치료사가 일지를 공유하면 여기에 표시돼요</p>
+          </div>
         </div>
       ) : (
         <div className="space-y-4">
           {notes.map((note) => (
             <div
               key={note.id}
-              className="rounded-2xl p-4 space-y-3"
-              style={{ background: "white", border: "1.5px solid #F0E8E0" }}
+              className="rounded-[var(--radius-lg)] p-4 space-y-3 bg-surface-raised border border-line"
             >
               {/* 헤더 */}
               <div className="flex items-center justify-between">
@@ -99,7 +103,7 @@ export default function ParentTherapyNotesPage() {
                   })}
                 </p>
                 <span
-                  className={`text-sm font-black px-3 py-1 rounded-full ${PERFORMANCE_COLOR(note.performance)}`}
+                  className={`text-sm font-bold px-3 py-1 rounded-full ${PERFORMANCE_COLOR(note.performance)}`}
                 >
                   {note.performance}점
                 </span>
@@ -110,7 +114,7 @@ export default function ParentTherapyNotesPage() {
                 {note.targetPhonemes.map((p) => (
                   <span
                     key={p}
-                    className="text-xs bg-apricot-soft text-apricot-strong font-bold px-2 py-0.5 rounded-full"
+                    className="text-xs bg-sky-soft text-sky-strong font-bold px-2.5 py-0.5 rounded-full"
                   >
                     {p}
                   </span>
@@ -118,10 +122,7 @@ export default function ParentTherapyNotesPage() {
               </div>
 
               {/* 메모 */}
-              <div
-                className="rounded-xl p-3 text-sm text-ink leading-relaxed"
-                style={{ background: "#FAFAF8" }}
-              >
+              <div className="rounded-[var(--radius-md)] p-3 text-sm text-ink leading-relaxed bg-surface-sunken">
                 {note.memo}
               </div>
 

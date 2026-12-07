@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { CircleAlert, Trash2 } from "lucide-react";
 
 interface ChildDeleteButtonProps {
   childId: string;
@@ -47,29 +48,31 @@ export function ChildDeleteButton({ childId, childName }: ChildDeleteButtonProps
       {/* 🗑️ 휴지통 버튼 */}
       <button
         onClick={() => setIsOpen(true)}
-        className="w-8 h-8 rounded-full flex items-center justify-center text-ink-subtle hover:bg-danger-soft hover:text-danger transition-colors"
+        className="w-11 h-11 rounded-[var(--radius-md)] flex items-center justify-center text-ink-subtle hover:bg-danger-soft hover:text-danger transition-colors"
         title="아이 삭제"
+        aria-label="아이 삭제"
       >
-        🗑️
+        <Trash2 className="w-5 h-5" strokeWidth={1.75} aria-hidden />
       </button>
 
       {/* ── 경고 팝업 (모달) ───────────────────────────────────────── */}
       {isOpen && (
         // 배경 어둡게 처리 (오버레이)
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center px-5"
-          style={{ backgroundColor: "rgba(0,0,0,0.45)", backdropFilter: "blur(4px)" }}
+          className="fixed inset-0 z-50 flex items-center justify-center px-5 bg-ink/45"
+          style={{ backdropFilter: "blur(4px)" }}
           onClick={(e) => {
             // 배경 클릭 시 팝업 닫기 (삭제 중이면 닫기 불가)
             if (e.target === e.currentTarget && !isDeleting) setIsOpen(false);
           }}
         >
           <div
-            className="w-full max-w-sm rounded-3xl p-6 shadow-2xl"
-            style={{ backgroundColor: "#FFFAF7", border: "1.5px solid #F0E8E0" }}
+            className="w-full max-w-sm rounded-[var(--radius-xl)] p-6 bg-surface-raised border border-line shadow-[var(--shadow-float)]"
           >
             {/* 경고 아이콘 */}
-            <div className="text-5xl text-center mb-4">⚠️</div>
+            <div className="w-12 h-12 rounded-full bg-danger-soft flex items-center justify-center mx-auto mb-4">
+              <CircleAlert className="w-6 h-6 text-danger" strokeWidth={1.75} aria-hidden />
+            </div>
 
             {/* 제목 */}
             <h3 className="text-lg font-black text-ink text-center mb-2">
@@ -84,7 +87,7 @@ export function ChildDeleteButton({ childId, childName }: ChildDeleteButtonProps
               <span className="font-bold text-danger">영구적으로 삭제</span>됩니다.
             </p>
             <p className="text-xs text-center text-ink-subtle mt-2 mb-5">
-              🚨 삭제 후에는 절대 복구할 수 없습니다.
+              삭제 후에는 절대 복구할 수 없습니다.
             </p>
 
             {/* 오류 메시지 */}
@@ -100,7 +103,7 @@ export function ChildDeleteButton({ childId, childName }: ChildDeleteButtonProps
               <button
                 onClick={() => setIsOpen(false)}
                 disabled={isDeleting}
-                className="flex-1 py-3 rounded-2xl font-bold text-ink-muted bg-surface-sunken hover:bg-surface-sunken transition-colors disabled:opacity-50"
+                className="flex-1 h-11 rounded-[var(--radius-md)] font-bold text-ink bg-surface-raised border border-line-strong hover:bg-surface-sunken transition-colors disabled:opacity-50"
               >
                 취소
               </button>
@@ -109,8 +112,7 @@ export function ChildDeleteButton({ childId, childName }: ChildDeleteButtonProps
               <button
                 onClick={handleDelete}
                 disabled={isDeleting}
-                className="flex-1 py-3 rounded-2xl font-bold text-white transition-colors disabled:opacity-50"
-                style={{ backgroundColor: isDeleting ? "#FCA5A5" : "#EF4444" }}
+                className="flex-1 h-11 rounded-[var(--radius-md)] font-bold text-white bg-danger transition-colors disabled:opacity-50"
               >
                 {isDeleting ? "삭제 중..." : "삭제할게요"}
               </button>

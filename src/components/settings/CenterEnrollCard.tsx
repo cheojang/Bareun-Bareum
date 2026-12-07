@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check, CircleAlert, Stethoscope } from "lucide-react";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 
 interface ChildWithCenter {
@@ -32,7 +33,7 @@ export function CenterEnrollCard({ children }: { children: ChildWithCenter[] }) 
     const data = await res.json();
 
     if (res.ok) {
-      setMsg({ text: `✅ ${data.centerName}에 등록됐어요!`, ok: true });
+      setMsg({ text: `${data.centerName}에 등록됐어요!`, ok: true });
       setInviteCode("");
       // 로컬 상태 갱신 — 페이지 새로고침 없이 반영
       setLocalChildren((prev) =>
@@ -104,10 +105,13 @@ export function CenterEnrollCard({ children }: { children: ChildWithCenter[] }) 
 
       {/* 연결 상태 */}
       {connectedCenter ? (
-        <div className="flex items-center justify-between bg-leaf-soft rounded-2xl px-4 py-3">
+        <div className="flex items-center justify-between bg-leaf-soft rounded-[var(--radius-md)] px-4 py-3">
           <div>
             <p className="text-xs text-ink-muted">연결된 센터</p>
-            <p className="font-bold text-ink">🏥 {connectedCenter.name}</p>
+            <p className="flex items-center gap-1.5 font-bold text-ink">
+              <Stethoscope className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />
+              {connectedCenter.name}
+            </p>
           </div>
           <button
             onClick={handleDisconnect}
@@ -126,11 +130,11 @@ export function CenterEnrollCard({ children }: { children: ChildWithCenter[] }) 
             onKeyDown={(e) => e.key === "Enter" && handleEnroll()}
             placeholder="초대코드 입력 (예: DEVTEST)"
             maxLength={20}
-            className="flex-1 px-4 py-3 rounded-2xl border-2 border-line focus:border-apricot outline-none text-sm font-mono font-bold text-ink placeholder:text-ink-subtle placeholder:font-normal transition-colors"
+            className="flex-1 min-w-0 h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] font-mono font-bold text-ink placeholder:font-normal transition-colors"
           />
           <BubbleButton
             variant="peach"
-            size="md"
+            size="lg"
             onClick={handleEnroll}
             disabled={loading || !inviteCode.trim()}
           >
@@ -140,7 +144,12 @@ export function CenterEnrollCard({ children }: { children: ChildWithCenter[] }) 
       )}
 
       {msg && (
-        <p className={`text-xs font-semibold ${msg.ok ? "text-leaf" : "text-danger"}`}>
+        <p className={`flex items-center gap-1.5 text-xs font-semibold ${msg.ok ? "text-leaf" : "text-danger"}`}>
+          {msg.ok ? (
+            <Check className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+          ) : (
+            <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+          )}
           {msg.text}
         </p>
       )}

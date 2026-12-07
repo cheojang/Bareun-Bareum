@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Check } from "lucide-react";
 
 type Day = { date: string; count: number };
 
@@ -53,18 +54,13 @@ export function ActivityCalendar({ data }: { data: Day[] }) {
         style={{ WebkitTapHighlightColor: "transparent" }}
       >
         <div
-          className="w-full aspect-square rounded-lg flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-active:scale-95"
+          className="w-full aspect-square rounded-[var(--radius-sm)] flex items-center justify-center text-xs transition-transform duration-150 ease-out group-active:scale-[0.98]"
           style={{
-            backgroundColor: practiced ? "#FFB38A" : "#F0E8E0",
-            color: practiced ? "#fff" : "#C4B5A8",
+            backgroundColor: practiced ? "var(--apricot)" : "var(--surface-sunken)",
+            color: practiced ? "var(--on-apricot)" : "var(--ink-subtle)",
             fontWeight: 700,
-            fontSize: "clamp(9px, 2.2vw, 12px)",
-            boxShadow: practiced
-              ? "0 2px 8px rgba(255,179,138,0.45)"
-              : isToday
-              ? "0 0 0 2px #FFB38A inset"
-              : "none",
-            outline: isToday && !practiced ? "2px solid #FFB38A" : isSelected ? "2px solid #FF8A50" : "none",
+            boxShadow: !practiced && isToday ? "0 0 0 2px var(--apricot) inset" : "none",
+            outline: isToday && !practiced ? "2px solid var(--apricot)" : isSelected ? "2px solid var(--apricot-strong)" : "none",
             outlineOffset: "1px",
           }}
         >
@@ -81,11 +77,9 @@ export function ActivityCalendar({ data }: { data: Day[] }) {
         {row1.map((day) => (
           <div
             key={day.date}
-            className="text-center font-extrabold"
-            style={{
-              fontSize: "clamp(8px, 2vw, 11px)",
-              color: day.dow === 0 ? "#FCA5A5" : day.dow === 6 ? "#93C5FD" : "#C4B5A8",
-            }}
+            className={`text-center text-xs font-semibold ${
+              day.dow === 0 ? "text-danger" : day.dow === 6 ? "text-sky-strong" : "text-ink-subtle"
+            }`}
           >
             {DOW[day.dow]}
           </div>
@@ -105,17 +99,22 @@ export function ActivityCalendar({ data }: { data: Day[] }) {
       {/* 선택 툴팁 */}
       <div className="h-5 mt-0.5 px-0.5">
         {selectedDay ? (
-          <p className="text-[11px] text-ink-muted animate-fade-in">
+          <p className="text-xs text-ink-muted animate-fade-in">
             <span className="font-bold text-ink">
               {selectedDay.month}월 {selectedDay.dayNum}일
             </span>
             {" — "}
             {selectedDay.count > 0
-              ? <span className="text-apricot-strong font-semibold">{selectedDay.count}회 연습 ✅</span>
+              ? (
+                <span className="text-apricot-strong font-semibold">
+                  {selectedDay.count}회 연습{" "}
+                  <Check className="inline-block w-4 h-4 align-[-3px]" strokeWidth={1.75} aria-hidden />
+                </span>
+              )
               : <span className="text-ink-subtle">연습 안 했어요</span>}
           </p>
         ) : (
-          <p className="text-[10px] text-ink-subtle">날짜를 탭하면 자세히 볼 수 있어요</p>
+          <p className="text-xs text-ink-subtle">날짜를 탭하면 자세히 볼 수 있어요</p>
         )}
       </div>
     </div>

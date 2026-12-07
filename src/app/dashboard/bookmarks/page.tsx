@@ -1,6 +1,8 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { BubbleCard } from "@/components/ui/BubbleCard";
+import { SoriMascot } from "@/components/ui/SoriMascot";
+import { Bell } from "lucide-react";
 import { getSelectedChildId } from "@/lib/child-cookie";
 import Link from "next/link";
 import { SavedWordsList } from "./SavedWordsList";
@@ -48,34 +50,35 @@ export default async function BookmarksPage() {
 
       {/* 헤더 */}
       <div>
-        <h2 className="text-2xl font-black text-ink">📌 저장한 단어</h2>
+        <h2 className="text-2xl font-black text-ink">저장한 단어</h2>
         <p className="text-sm text-ink-muted mt-1">
           저장된 단어와 복습 일정을 확인해요
         </p>
       </div>
 
       {isEmpty ? (
-        <BubbleCard className="text-center py-12">
-          <div className="text-5xl mb-4">📭</div>
-          <p className="font-bold text-ink">아직 저장된 단어가 없어요</p>
-          <p className="text-sm text-ink-muted mt-2 mb-5 leading-relaxed">
-            발음 연습 중 카드의 저장 버튼을 누르면<br />
-            단어가 여기에 쌓여요
-          </p>
-          <Link href="/dashboard/practice">
-            <span className="inline-block px-5 py-2.5 bg-apricot text-on-apricot rounded-full text-sm font-bold">
-              분석단어 훈련 시작하기 →
-            </span>
-          </Link>
-        </BubbleCard>
+        <div className="grid grid-cols-[72px_1fr] gap-4 items-center p-5 border border-dashed border-line-strong rounded-[var(--radius-lg)]">
+          <SoriMascot size={72} />
+          <div>
+            <p className="text-base font-bold text-ink">아직 저장된 단어가 없어요</p>
+            <p className="text-sm text-ink-muted mt-1 leading-relaxed">
+              발음 연습 중 카드의 저장 버튼을 누르면 단어가 여기에 쌓여요
+            </p>
+            <Link href="/dashboard/practice" className="inline-block mt-3">
+              <span className="inline-flex items-center h-11 px-4 bg-apricot text-on-apricot rounded-[var(--radius-md)] text-sm font-bold">
+                분석단어 훈련 시작하기 →
+              </span>
+            </Link>
+          </div>
+        </div>
       ) : (
         <>
           {/* ── 오늘 복습 안내 CTA ─────────────────────────────────────────── */}
           {reviewCount > 0 && (
             <Link href="/dashboard/practice/review" className="block">
-              <BubbleCard className="border-2 border-apricot cursor-pointer hover:opacity-95 transition">
+              <BubbleCard color="peach" className="cursor-pointer hover:brightness-[0.98] transition">
                 <div className="flex items-center gap-3">
-                  <div className="text-3xl">🔔</div>
+                  <Bell className="w-6 h-6 text-apricot-strong flex-shrink-0" strokeWidth={1.75} aria-hidden />
                   <div className="flex-1">
                     <p className="font-black text-ink">오늘 복습할 단어 {reviewCount}개</p>
                     <p className="text-xs text-ink-muted mt-0.5">복습하기에서 바로 시작할 수 있어요</p>

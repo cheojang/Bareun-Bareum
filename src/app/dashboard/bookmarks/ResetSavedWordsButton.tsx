@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Trash2 } from "lucide-react";
 
 export function ResetSavedWordsButton({ childId }: { childId: string }) {
   const router = useRouter();
@@ -32,9 +33,16 @@ export function ResetSavedWordsButton({ childId }: { childId: string }) {
     <button
       onClick={handleReset}
       disabled={loading}
-      className="text-xs font-semibold text-ink-subtle hover:text-danger transition-colors disabled:opacity-50 leading-none"
+      className="inline-flex items-center gap-1 text-xs font-semibold text-ink-subtle hover:text-danger transition-colors disabled:opacity-50 leading-none"
     >
-      {loading ? "삭제 중..." : "🗑 전체 초기화"}
+      {loading ? (
+        "삭제 중..."
+      ) : (
+        <>
+          <Trash2 className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+          전체 초기화
+        </>
+      )}
     </button>
   );
 }

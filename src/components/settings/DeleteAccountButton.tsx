@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { signOut } from "next-auth/react";
+import { Trash2, X } from "lucide-react";
 
 export function DeleteAccountButton({ compact = false, side = false }: { compact?: boolean; side?: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -61,19 +62,20 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
           aria-label="회원 탈퇴"
           className="flex items-center gap-1 text-xs font-semibold text-ink-subtle hover:text-danger transition-colors leading-none"
         >
-          🗑 회원탈퇴
+          <Trash2 className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+          회원탈퇴
         </button>
       ) : side ? (
         <button
           onClick={openModal}
-          className="flex-1 py-3 rounded-2xl text-sm font-bold text-danger border border-danger hover:bg-danger-soft transition-colors"
+          className="flex-1 h-11 rounded-[var(--radius-md)] text-sm font-bold text-danger bg-surface-raised border border-danger hover:bg-danger-soft transition-colors"
         >
           회원 탈퇴
         </button>
       ) : (
         <button
           onClick={openModal}
-          className="w-full py-3 rounded-2xl text-sm font-bold text-danger hover:bg-danger-soft transition-colors"
+          className="w-full h-11 rounded-[var(--radius-md)] text-sm font-bold text-danger hover:bg-danger-soft transition-colors"
         >
           회원 탈퇴
         </button>
@@ -81,16 +83,13 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
 
       {isOpen && mounted && createPortal(
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center px-5"
-          style={{ backgroundColor: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)" }}
+          className="fixed inset-0 z-[100] flex items-center justify-center px-5 bg-ink/50"
+          style={{ backdropFilter: "blur(4px)" }}
           onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}
         >
           <div
-            className="w-full max-w-sm rounded-3xl p-5 shadow-2xl overflow-y-auto max-h-[90dvh]"
-            style={{ backgroundColor: "#FFFAF7", border: "1.5px solid #F0E8E0" }}
+            className="w-full max-w-sm rounded-[var(--radius-xl)] p-5 overflow-y-auto max-h-[90dvh] bg-surface-raised border border-line shadow-[var(--shadow-float)]"
           >
-            <div className="text-4xl text-center mb-2">😢</div>
-
             <h3 className="text-lg font-black text-ink text-center mb-1">
               정말 탈퇴하시겠어요?
             </h3>
@@ -98,11 +97,8 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
               바른발음을 이용해 주셔서 감사했어요.
             </p>
 
-            <div
-              className="rounded-2xl px-4 py-3 mb-3 space-y-1.5"
-              style={{ backgroundColor: "#FEF2F2", border: "1px solid #FCA5A5" }}
-            >
-              <p className="text-xs font-black text-danger mb-1.5">탈퇴 시 삭제되는 정보</p>
+            <div className="rounded-[var(--radius-md)] px-4 py-3 mb-3 space-y-1.5 bg-danger-soft">
+              <p className="text-xs font-bold text-danger mb-1.5">탈퇴 시 삭제되는 정보</p>
               {[
                 "계정 정보 (이름, 이메일)",
                 "아이 프로필 전체",
@@ -112,11 +108,11 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
                 "구독 정보",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-2">
-                  <span className="text-danger text-xs">✕</span>
+                  <X className="w-4 h-4 text-danger flex-shrink-0" strokeWidth={1.75} aria-hidden />
                   <span className="text-xs text-danger">{item}</span>
                 </div>
               ))}
-              <p className="text-[11px] text-danger font-bold mt-2">
+              <p className="text-xs text-danger font-bold mt-2">
                 삭제된 데이터는 복구할 수 없습니다.
               </p>
             </div>
@@ -127,7 +123,7 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
                 type="checkbox"
                 checked={confirmed}
                 onChange={(e) => setConfirmed(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-[#EF4444] flex-shrink-0"
+                className="mt-0.5 w-4 h-4 accent-danger flex-shrink-0"
               />
               <span className="text-xs text-ink leading-relaxed">
                 위 내용을 확인했으며, 모든 기록이{" "}
@@ -143,15 +139,14 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
               <button
                 onClick={closeModal}
                 disabled={isDeleting}
-                className="flex-1 py-3 rounded-2xl font-bold text-ink-muted bg-surface-sunken hover:bg-surface-sunken transition-colors disabled:opacity-50"
+                className="flex-1 h-11 rounded-[var(--radius-md)] font-bold text-ink bg-surface-raised border border-line-strong hover:bg-surface-sunken transition-colors disabled:opacity-50"
               >
                 취소
               </button>
               <button
                 onClick={handleDelete}
                 disabled={!confirmed || isDeleting}
-                className="flex-1 py-3 rounded-2xl font-bold text-white transition-colors disabled:opacity-40"
-                style={{ backgroundColor: confirmed && !isDeleting ? "#EF4444" : "#FCA5A5" }}
+                className="flex-1 h-11 rounded-[var(--radius-md)] font-bold text-white bg-danger transition-colors disabled:opacity-40"
               >
                 {isDeleting ? "처리 중..." : "탈퇴할게요"}
               </button>
