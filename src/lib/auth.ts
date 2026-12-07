@@ -5,6 +5,7 @@ import Credentials from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { prisma } from "./prisma";
 import bcrypt from "bcryptjs";
+import { recordAuthError } from "./auth-diagnostics";
 
 // dev 로그인 provider — 비밀번호 없이 임의 이메일로 로그인시키는 개발 전용 통로.
 //
@@ -258,7 +259,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   // (기본 로거는 에러 이름만 남겨 원인 추적이 불가능했음)
   logger: {
     error(error: Error) {
-      console.error("[auth:error]", error.name, error.message, (error as { cause?: { err?: Error } }).cause?.err?.message ?? "");
+      // 같은 요청의 리다이렉트(/login?error=…)에 원인 요약을 실어 보내기 위해 기록
+      const reason = recordAuthError(error);
+      console.error("[auth:error]", reason, error.name, error.message, (error as { cause?: { err?: Error } }).cause?.err?.message ?? "");
     },
     warn(code) {
       console.warn("[auth:warn]", code);

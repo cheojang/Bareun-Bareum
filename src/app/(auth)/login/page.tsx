@@ -16,6 +16,30 @@ export default function LoginPage() {
   );
 }
 
+/** 오류 코드 → 사용자가 바로 할 수 있는 행동 위주의 안내 문구 */
+function describeAuthFailure(error: string | null, reason: string | null): string {
+  const r = reason ?? "";
+  if (error === "OAuthAccountNotLinked") {
+    return "이미 다른 방법으로 가입된 이메일이에요. 처음 가입하신 방법으로 로그인해주세요.";
+  }
+  if (error === "AccessDenied" || error === "OAuthCallbackError" || /access_denied/.test(r)) {
+    return "로그인이 취소되었거나 동의가 거부됐어요. 다시 시도해주세요.";
+  }
+  if (/pkce|state|nonce|InvalidCheck/.test(r)) {
+    return "로그인 도중 브라우저가 바뀌어 확인 정보가 사라졌어요. 이 화면에서 처음부터 다시 시도해주세요.";
+  }
+  if (/invalid_grant|KOE320/.test(r)) {
+    return "로그인 확인 시간이 지났어요. 다시 시도해주세요.";
+  }
+  if (/invalid_client|unauthorized_client|client_auth|KOE0\d\d|KOE1\d\d|missing_secret/.test(r)) {
+    return "로그인 서비스 설정에 문제가 있어요. 아래 오류 코드를 고객센터에 알려주시면 바로 고칠게요.";
+  }
+  if (/db_unreachable|P10\d\d|timeout|fetch_failed|ETIMEDOUT|ECONN|EAI_AGAIN/.test(r)) {
+    return "서버 연결이 잠시 불안정해요. 잠시 후 다시 시도해주세요.";
+  }
+  return "로그인 중 오류가 발생했어요. 잠시 후 다시 시도해주세요.";
+}
+
 function LoginContent() {
   // 약관 동의는 첫 로그인(가입) 후 /consent 에서 1회 수집해 DB에 일시 기록.
   // 로그인 화면에서는 매번 체크하지 않고 고지 문구로 안내.
@@ -23,6 +47,9 @@ function LoginContent() {
   // NextAuth 에러(예: Configuration) 발생 시 ?error=... 쿼리로 이 페이지로 리디렉트됨
   const searchParams = useSearchParams();
   const authError = searchParams.get("error");
+  // 서버가 덧붙인 실제 원인 요약 (lib/auth-diagnostics.ts) — Configuration만으로는 구분 불가
+  const authReason = searchParams.get("reason");
+  const authHint = describeAuthFailure(authError, authReason);
 
   // 이메일/비밀번호 로그인 상태
   const [showEmailLogin, setShowEmailLogin] = useState(false);
@@ -98,11 +125,12 @@ function LoginContent() {
 
         {authError && (
           <div className="bg-[#FFF0EE] border border-[#FFB38A] rounded-xl px-4 py-3 mb-4 text-center">
-            <p className="text-xs font-semibold text-[#EF4444]">
-              로그인 중 오류가 발생했어요. 잠시 후 다시 시도해주세요.
-            </p>
+            <p className="text-xs font-semibold text-[#EF4444]">{authHint}</p>
             {/* 원인 추적용 오류 코드 — 문의 시 이 코드를 알려주면 빠른 진단 가능 */}
-            <p className="text-[10px] text-[#C4B5A8] mt-1">오류 코드: {authError}</p>
+            <p className="text-[10px] text-[#C4B5A8] mt-1 break-all">
+              오류 코드: {authError}
+              {authReason ? ` · ${authReason}` : ""}
+            </p>
           </div>
         )}
 
