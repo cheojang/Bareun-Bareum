@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
-import { Bookmark, BookmarkCheck } from "lucide-react";
+import {
+  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, House, Info, Lightbulb, Mic, Play,
+  RotateCcw, Square, Volume2, X,
+} from "lucide-react";
 
 import { ConfettiEffect } from "@/components/child/ConfettiEffect";
 import { ListenPickGame } from "@/components/child/ListenPickGame";
@@ -10,6 +13,8 @@ import { PuzzleGame } from "@/components/child/PuzzleGame";
 import { SoundDiscriminationGame, type DiscrimPair } from "@/components/child/SoundDiscriminationGame";
 import type { PickCard } from "@/lib/mini-game";
 import { BubbleButton } from "@/components/ui/BubbleButton";
+import { PastelBadge } from "@/components/ui/PastelBadge";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 import { stripEnglishParens } from "@/lib/strip-english";
 import { postJson } from "@/lib/client-fetch";
 import { useTTS } from "@/lib/useTTS";
@@ -45,49 +50,43 @@ function CompletionScreen({
   }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div
-      className="flex-1 flex flex-col items-center text-center px-6 pb-28 md:pb-10 -mb-28 md:-mb-10"
-      style={{ background: "linear-gradient(135deg, #FFF5EE 0%, #F0FAF8 50%, #EDE9FE 100%)" }}
-    >
+    <div className="flex-1 flex flex-col items-center text-center px-6 pb-28 md:pb-10 -mb-28 md:-mb-10 bg-surface">
       <ConfettiEffect trigger />
-      <div className="text-8xl mb-4 mt-12 animate-bounce-in">🎉</div>
+      <div className="mb-4 mt-12">
+        <SoriMascot size={96} />
+      </div>
       <h2 className="text-3xl font-black text-ink mb-2">{childName} 최고야!</h2>
       <p className="text-ink-muted mb-6">
-        {routineMode ? "오늘의 루틴을 모두 완료했어요! 내일 또 만나요 🌞" : "오늘 연습을 모두 완료했어요!"}
+        {routineMode ? "오늘의 루틴을 모두 완료했어요! 내일 또 만나요" : "오늘 연습을 모두 완료했어요!"}
       </p>
 
       <div className="flex flex-wrap justify-center gap-2 mb-8">
-        <span className="px-4 py-2 bg-apricot-soft rounded-full text-sm font-bold text-apricot-strong">
-          🔁 총 {totalReps}회 반복{totalReps >= repTarget ? " 🎯" : ""}
-        </span>
-        <span className="px-4 py-2 bg-leaf/20 rounded-full text-sm font-bold text-leaf">
-          ⭐ {totalGood}번 성공
-        </span>
+        <PastelBadge color="peach">
+          {totalReps >= repTarget && <Check className="w-4 h-4" strokeWidth={1.75} aria-hidden />}
+          총 {totalReps}회 반복
+        </PastelBadge>
+        <PastelBadge color="mint">{totalGood}번 성공</PastelBadge>
         {masteredCount > 0 && (
-          <span className="px-4 py-2 bg-leaf-soft rounded-full text-sm font-bold text-leaf">
-            🌟 {masteredCount}개 완벽 마스터
-          </span>
+          <PastelBadge color="mint">{masteredCount}개 완벽 마스터</PastelBadge>
         )}
         {needsWorkCount > 0 && (
-          <span className="px-4 py-2 bg-[#FDF2F8] rounded-full text-sm font-bold text-[#EC4899]">
-            💪 {needsWorkCount}개 내일 다시 연습해요
-          </span>
+          <PastelBadge color="yellow">{needsWorkCount}개 내일 다시 연습해요</PastelBadge>
         )}
       </div>
 
       {/* 부모 코칭 카드 */}
       <div className="w-full max-w-md text-left mb-8">
         <p className="text-sm font-black text-ink mb-3 text-center">
-          🌿 오늘 일상에서도 연습해보세요
+          오늘 일상에서도 연습해보세요
         </p>
         {loadingCards ? (
           <div className="flex justify-center gap-1.5 py-4">
             {[0,1,2].map((i) => (
-              <div key={i} className="w-2 h-2 rounded-full bg-apricot animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />
+              <div key={i} className="w-2 h-2 rounded-full bg-apricot animate-pulse" style={{ animationDelay: `${i * 0.15}s` }} />
             ))}
           </div>
         ) : cards.map((card) => (
-          <div key={card.context} className="mb-3 bg-white/80 rounded-2xl px-4 py-3 shadow-sm border border-line">
+          <div key={card.context} className="mb-3 bg-surface-raised rounded-[var(--radius-lg)] px-4 py-3 border border-line">
             <p className="text-sm font-black text-ink mb-2">{card.context}</p>
             <ul className="space-y-1.5">
               {card.phrases.map((ph, i) => (
@@ -102,7 +101,10 @@ function CompletionScreen({
       </div>
 
       <Link href="/dashboard">
-        <BubbleButton variant="peach" size="xl">홈으로 가기 🏠</BubbleButton>
+        <BubbleButton variant="peach" size="xl">
+          <House className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+          홈으로 가기
+        </BubbleButton>
       </Link>
     </div>
   );
@@ -174,15 +176,11 @@ function AuditoryBombardment({
   const activeSlug = activeWord ? (wordInfos[activeWord]?.imageSlug ?? null) : null;
 
   return (
-    <div
-      className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-4 py-10 -mb-28 md:-mb-10"
-      style={{ background: "linear-gradient(135deg,#FFF5EE 0%,#F0FAF8 50%,#EDE9FE 100%)" }}
-    >
-      {/* 헤더: 이모지+텍스트 가로 배치로 세로 공간 절약 */}
+    <div className="flex-1 flex flex-col items-center justify-center px-6 text-center gap-4 py-10 -mb-28 md:-mb-10 bg-surface">
+      {/* 헤더: 제목+안내를 한 묶음으로 */}
       <div className="flex items-center justify-center gap-3">
-        <span className="text-4xl animate-bounce">👂</span>
-        <div className="text-left">
-          <h2 className="text-xl font-black text-ink leading-tight">먼저 귀로 담아요!</h2>
+        <div className="text-center">
+          <h2 className="text-xl font-black text-ink leading-tight">먼저 귀로 담아요</h2>
           <p className="text-xs text-ink-muted">
             따라 말하지 말고 <b className="text-apricot-strong">듣기만</b> 해요
             {isPlaying && ` · ${round}/${BOMBARDMENT_ROUNDS}회전`}
@@ -202,11 +200,8 @@ function AuditoryBombardment({
               className="word-img-swap"
             />
           ) : (
-            <div
-              className="w-full h-full rounded-2xl flex items-center justify-center"
-              style={{ background: "rgba(255,255,255,0.55)", border: "2px dashed #F0E8E0" }}
-            >
-              <span className="text-3xl opacity-40">🎵</span>
+            <div className="w-full h-full rounded-[var(--radius-lg)] flex items-center justify-center bg-surface-sunken border-2 border-dashed border-line">
+              <Volume2 className="w-6 h-6 text-ink-subtle" strokeWidth={1.75} aria-hidden />
             </div>
           )}
         </div>
@@ -217,13 +212,9 @@ function AuditoryBombardment({
         {words.map((w, i) => (
           <span
             key={w}
-            className="px-4 py-2 rounded-full text-base font-black transition-all duration-300"
-            style={{
-              backgroundColor: i === activeIdx ? "#FFB38A" : "#F5F0EB",
-              color: i === activeIdx ? "#fff" : "#8B7E74",
-              transform: i === activeIdx ? "scale(1.15)" : "scale(1)",
-              boxShadow: i === activeIdx ? "0 4px 12px #FFB38A55" : "none",
-            }}
+            className={`px-4 py-2 rounded-full text-base font-black transition-all duration-300 ${
+              i === activeIdx ? "bg-apricot text-on-apricot scale-[1.15]" : "bg-surface-sunken text-ink-muted"
+            }`}
           >
             {w}
           </span>
@@ -235,13 +226,14 @@ function AuditoryBombardment({
         <div className="flex flex-col items-center gap-2">
           <div className="flex items-center gap-3">
             <BubbleButton variant="peach" size="md" onClick={startPlaying}>
-              ▶️ 듣기 시작
+              <Play className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+              듣기 시작
             </BubbleButton>
             <BubbleButton variant="gray" size="md" onClick={onDone}>
               넘어가기 →
             </BubbleButton>
           </div>
-          <p className="text-[11px] text-ink-subtle">듣기 시작을 누르면 단어를 차례로 들려줘요</p>
+          <p className="text-xs text-ink-subtle">듣기 시작을 누르면 단어를 차례로 들려줘요</p>
         </div>
       )}
 
@@ -259,13 +251,15 @@ function AuditoryBombardment({
       {done && !isPlaying && (
         <div className="flex flex-col items-center gap-3">
           {speechWorked === false && (
-            <p className="text-xs text-ink-subtle text-center max-w-xs leading-relaxed">
-              💡 음성이 안 들렸어요. 다시 듣기를 눌러보거나 건너뛰기를 누르세요.
+            <p className="text-xs text-ink-muted text-center max-w-xs leading-relaxed">
+              <Info className="inline w-4 h-4 mr-1 -mt-0.5 align-middle" strokeWidth={1.75} aria-hidden />
+              음성이 안 들렸어요. 다시 듣기를 눌러보거나 건너뛰기를 누르세요.
             </p>
           )}
           <div className="flex items-center gap-3">
             <BubbleButton variant="gray" size="lg" onClick={startPlaying}>
-              🔊 다시 듣기
+              <Volume2 className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+              다시 듣기
             </BubbleButton>
             <BubbleButton variant="peach" size="lg" onClick={onDone}>
               연습 시작하기 →
@@ -390,14 +384,14 @@ function buildCycleItems(
 const MAX_DOTS = 5;
 
 const STAGE_META: Record<string, { label: string; desc: string; color: string; bg: string }> = {
-  1: { label: "1단계 · 오답 단어", desc: "틀렸던 단어부터 다시 연습해요", color: "#EF4444", bg: "#FEE2E2" },
-  2: { label: "2단계 · 유사 패턴 단어", desc: "같은 소리가 들어간 단어들이에요", color: "#7C3AED", bg: "#EDE9FE" },
-  3: { label: "3단계 · 문장으로 확장", desc: "연습한 단어가 들어간 짧은 문장이에요", color: "#0D9488", bg: "#F0FAF8" },
+  1: { label: "1단계 · 오답 단어", desc: "틀렸던 단어부터 다시 연습해요", color: "var(--apricot-strong)", bg: "var(--apricot-soft)" },
+  2: { label: "2단계 · 유사 패턴 단어", desc: "같은 소리가 들어간 단어들이에요", color: "var(--sky-strong)", bg: "var(--sky-soft)" },
+  3: { label: "3단계 · 문장으로 확장", desc: "연습한 단어가 들어간 짧은 문장이에요", color: "var(--leaf)", bg: "var(--leaf-soft)" },
 };
 
 const CYCLE_META = {
-  word: { label: "발음연습", color: "#FFB38A", bg: "#FFF5EE" },
-  sentence: { label: "문장연습", color: "#0D9488", bg: "#F0FAF8" },
+  word: { label: "발음연습", color: "var(--apricot-strong)", bg: "var(--apricot-soft)" },
+  sentence: { label: "문장연습", color: "var(--leaf)", bg: "var(--leaf-soft)" },
 };
 
 function getMastery(slots: DotResult[]): MasteryLevel {
@@ -408,9 +402,9 @@ function getMastery(slots: DotResult[]): MasteryLevel {
 }
 
 function getMasteryLabel(level: MasteryLevel) {
-  if (level === "mastered") return { emoji: "🌟", text: "완벽해요! 잘 훈련된 단어예요", color: "#0D9488", bg: "#F0FAF8", border: "#7EDFD0" };
-  if (level === "medium")   return { emoji: "👍", text: "잘 하고 있어요! 조금 더 연습해봐요", color: "#7C3AED", bg: "#EDE9FE", border: "#A78BFA" };
-  return { emoji: "💪", text: "더 연습이 필요한 단어예요", color: "#EC4899", bg: "#FDF2F8", border: "#F9A8D4" };
+  if (level === "mastered") return { success: true, text: "완벽해요! 잘 훈련된 단어예요", className: "bg-leaf-soft text-leaf" };
+  if (level === "medium")   return { success: false, text: "잘 하고 있어요! 조금 더 연습해봐요", className: "bg-sky-soft text-sky-strong" };
+  return { success: false, text: "더 연습이 필요한 단어예요", className: "bg-surface-sunken text-ink" };
 }
 
 function toQuality(goodCount: number): number {
@@ -433,22 +427,12 @@ function ResultDots({ slots }: { slots: DotResult[] }) {
         return (
           <div
             key={i}
-            className="transition-all duration-300 flex items-center justify-center"
-            style={{
-              width: 22,
-              height: 22,
-              borderRadius: "50%",
-              backgroundColor: isGood ? "#7EDFD0" : isBad ? "#F9A8D4" : "#F0E8E0",
-              transform: isLatest ? "scale(1.3)" : "scale(1)",
-              boxShadow: isGood
-                ? "0 0 0 3px rgba(126,223,208,0.3)"
-                : isBad
-                ? "0 0 0 3px rgba(249,168,212,0.3)"
-                : "none",
-              border: isEmpty ? "2px solid #E8DDD5" : "none",
-            }}
+            className={`w-[22px] h-[22px] rounded-full transition-all duration-300 flex items-center justify-center ${
+              isGood ? "bg-leaf text-white" : isBad ? "bg-apricot text-on-apricot" : "bg-surface-sunken border-2 border-line text-ink-subtle"
+            }`}
+            style={{ transform: isLatest ? "scale(1.3)" : "scale(1)" }}
           >
-            <span style={{ fontSize: 11, fontWeight: 800, lineHeight: 1, color: isEmpty ? "#C4B5A8" : "#FFFFFF", opacity: isEmpty ? 0.55 : 0.7 }}>
+            <span className="text-xs font-extrabold leading-none">
               {i + 1}
             </span>
           </div>
@@ -847,14 +831,13 @@ export function PracticeClient({
 
   if (practiceRemaining === 0) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center text-center px-6 -mb-28 md:-mb-10"
-        style={{ background: "linear-gradient(135deg, #FFF5EE 0%, #F0FAF8 50%, #EDE9FE 100%)" }}>
-        <div className="text-7xl mb-5 animate-float">🔒</div>
+      <div className="flex-1 flex flex-col items-center justify-center text-center px-6 -mb-28 md:-mb-10 bg-surface">
+        <div className="mb-5"><SoriMascot size={72} /></div>
         <h2 className="text-2xl font-black text-ink mb-2">이번 달 연습을 모두 사용했어요</h2>
         <p className="text-ink-muted mb-2 leading-relaxed">무료 회원은 매월 {practiceLimit ?? 10}회까지<br />발음연습을 이용할 수 있어요.</p>
-        <p className="text-sm text-[#B0A398] mb-8">다음 달 1일에 자동으로 초기화돼요.</p>
+        <p className="text-sm text-ink-muted mb-8">다음 달 1일에 자동으로 초기화돼요.</p>
         <Link href="/subscribe"><BubbleButton variant="peach" size="lg">프리미엄으로 무제한 연습하기 →</BubbleButton></Link>
-        <Link href="/dashboard" className="mt-3 text-sm text-[#B0A398] underline underline-offset-2">홈으로 돌아가기</Link>
+        <Link href="/dashboard" className="mt-3 text-sm text-ink-muted underline underline-offset-2">홈으로 돌아가기</Link>
       </div>
     );
   }
@@ -862,11 +845,10 @@ export function PracticeClient({
   const isEmpty = isCycleMode ? cycleItems.length === 0 : stage1Words.length === 0;
   if (isEmpty) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center text-center px-6 -mb-28 md:-mb-10"
-        style={{ background: "linear-gradient(135deg, #FFF5EE 0%, #F0FAF8 50%, #EDE9FE 100%)" }}>
-        <div className="text-7xl mb-5 animate-float">📝</div>
+      <div className="flex-1 flex flex-col items-center justify-center text-center px-6 -mb-28 md:-mb-10 bg-surface">
+        <div className="mb-5"><SoriMascot size={72} /></div>
         <h2 className="text-2xl font-black text-ink mb-2">연습 단어가 없어요</h2>
-        <p className="text-ink-muted mb-6 leading-relaxed">발음 분석에서 발음을 먼저 입력하면<br />AI가 단계별 연습을 만들어드려요!</p>
+        <p className="text-ink-muted mb-6 leading-relaxed">발음 분석에서 발음을 먼저 입력하면<br />AI가 단계별 연습을 만들어드려요.</p>
         <Link href="/dashboard/answer-note"><BubbleButton variant="peach" size="lg">발음 분석 작성하기 →</BubbleButton></Link>
       </div>
     );
@@ -874,24 +856,23 @@ export function PracticeClient({
 
   if (showSentenceReview) {
     return (
-      <div className="flex-1 flex flex-col items-center px-5 pt-8 pb-28 md:pb-10 -mb-28 md:-mb-10"
-        style={{ background: "linear-gradient(135deg, #FFF5EE 0%, #F0FAF8 50%, #EDE9FE 100%)" }}>
+      <div className="flex-1 flex flex-col items-center px-5 pt-8 pb-28 md:pb-10 -mb-28 md:-mb-10 bg-surface">
         <div className="max-w-lg w-full mx-auto flex-1 flex flex-col">
           <div className="text-center mb-6">
-            <div className="text-6xl mb-3 animate-bounce-in">📖</div>
+            <div className="mb-3"><SoriMascot size={72} /></div>
             <h2 className="text-2xl font-black text-ink mb-1">모두 완료했어요!</h2>
             <p className="text-sm text-ink-muted">지금까지 연습한 문장이에요. 한 번 더 천천히 읽어볼까요?</p>
           </div>
           <div className="flex-1 space-y-3 mb-6">
             {allSentences.map((s, i) => (
-              <div key={`${i}-${s}`} className="bg-white rounded-2xl px-5 py-4 shadow-sm border-2 border-line flex items-start gap-3">
+              <div key={`${i}-${s}`} className="bg-surface-raised rounded-[var(--radius-lg)] px-5 py-4 border border-line flex items-start gap-3">
                 <span className="flex-shrink-0 w-7 h-7 rounded-full bg-apricot-soft text-ink font-black text-sm flex items-center justify-center">{i + 1}</span>
                 <p className="flex-1 text-lg font-bold text-ink leading-relaxed pt-0.5">{s}</p>
               </div>
             ))}
           </div>
           <BubbleButton variant="peach" size="xl" onClick={() => { setShowSentenceReview(false); setAllDone(true); }} className="w-full">
-            연습 마치기 🎉
+            연습 마치기
           </BubbleButton>
         </div>
       </div>
@@ -899,11 +880,13 @@ export function PracticeClient({
   }
 
   const tongueModal = showTongue && tonguePhoneme ? (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-6" style={{ background: "rgba(0,0,0,0.45)" }} onClick={() => setShowTongue(false)}>
-      <div className="bg-[#FFF9F2] rounded-3xl p-6 w-full max-w-xs shadow-2xl" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-6 bg-ink/45" onClick={() => setShowTongue(false)}>
+      <div className="bg-surface-raised rounded-[var(--radius-xl)] p-6 w-full max-w-xs shadow-[var(--shadow-float)]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-4">
-          <p className="text-base font-black text-ink">👅 혀 위치</p>
-          <button onClick={() => setShowTongue(false)} className="w-8 h-8 flex items-center justify-center rounded-full bg-surface-sunken hover:bg-[#FFEAD9] text-ink-muted font-bold text-lg transition-colors">✕</button>
+          <p className="text-base font-black text-ink">혀 위치</p>
+          <button onClick={() => setShowTongue(false)} aria-label="닫기" className="w-8 h-8 flex items-center justify-center rounded-[var(--radius-md)] bg-surface-sunken hover:bg-apricot-soft text-ink-muted transition-colors">
+            <X className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+          </button>
         </div>
         <ArticulationDiagram phoneme={tonguePhoneme} size="lg" className="w-full" />
       </div>
@@ -943,10 +926,9 @@ export function PracticeClient({
     [{ key: 1 as Stage, show: stage1Words.length > 0 }, { key: 2 as Stage, show: stage2Words.length > 0 }, { key: 3 as Stage, show: true }] as { key: Stage; show: boolean }[]
   ).filter((s) => s.show);
   const stageIdx = stageSteps.findIndex((s) => s.key === stage);
-  const cardBorderColor = isCycleMode ? cycleMeta!.color : meta.color;
 
   return (
-    <div className="flex-1 flex flex-col -mb-28 md:-mb-10 pb-28 md:pb-10" style={{ background: "linear-gradient(135deg, #FFF5EE 0%, #F0FAF8 50%, #EDE9FE 100%)" }}>
+    <div className="flex-1 flex flex-col -mb-28 md:-mb-10 pb-28 md:pb-10 bg-surface">
       {tongueModal}
       <ConfettiEffect trigger={confetti} />
 
@@ -956,11 +938,12 @@ export function PracticeClient({
           {isCycleMode ? (
             <div className="flex items-center gap-2">
               {cycles!.map((_, ci) => (
-                <div key={ci} className="rounded-full transition-all duration-300 flex items-center justify-center"
-                  style={{ width: ci === currentCycleIdx ? 28 : 20, height: ci === currentCycleIdx ? 28 : 20,
-                    background: ci < currentCycleIdx ? "#7EDFD0" : ci === currentCycleIdx ? "#FFB38A" : "#F0E8E0",
-                    fontSize: 11, fontWeight: 900, color: ci <= currentCycleIdx ? "white" : "#C4B5A8" }}>
-                  {ci < currentCycleIdx ? "✓" : ci + 1}
+                <div key={ci}
+                  className={`rounded-full transition-all duration-300 flex items-center justify-center text-xs font-black ${
+                    ci < currentCycleIdx ? "bg-leaf text-white" : ci === currentCycleIdx ? "bg-apricot text-on-apricot" : "bg-surface-sunken text-ink-subtle"
+                  }`}
+                  style={{ width: ci === currentCycleIdx ? 28 : 20, height: ci === currentCycleIdx ? 28 : 20 }}>
+                  {ci < currentCycleIdx ? <Check className="w-3.5 h-3.5" strokeWidth={1.75} aria-label="완료" /> : ci + 1}
                 </div>
               ))}
             </div>
@@ -974,9 +957,9 @@ export function PracticeClient({
             {currentIndex + 1} / {items.length}
           </span>
         </div>
-        <div className="h-2 bg-white/50 rounded-full overflow-hidden">
-          <div className="h-full rounded-full transition-all duration-500"
-            style={{ width: `${((currentIndex + 1) / items.length) * 100}%`, backgroundColor: isCycleMode ? cycleMeta!.color : meta.color, opacity: 0.7 }} />
+        <div className="h-2 bg-surface-sunken rounded-full overflow-hidden">
+          <div className="h-full rounded-full transition-all duration-500 bg-apricot"
+            style={{ width: `${((currentIndex + 1) / items.length) * 100}%` }} />
         </div>
       </div>
 
@@ -984,16 +967,16 @@ export function PracticeClient({
       {!isCycleMode && (
         <div className="max-w-lg mx-auto w-full flex justify-center gap-2 mb-1">
           {stageSteps.map((s, i) => {
-            const sMeta = STAGE_META[String(s.key)];
             const isPast = i < stageIdx;
             const isCurrent = i === stageIdx;
             return (
               <div key={String(s.key)} className="flex items-center gap-1">
-                <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black transition-all"
-                  style={{ backgroundColor: isCurrent ? sMeta.color : isPast ? "#7EDFD0" : "#F0E8E0", color: isCurrent || isPast ? "white" : "#C4B5A8" }}>
-                  {isPast ? "✓" : i + 1}
+                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black transition-all ${
+                  isCurrent ? "bg-apricot text-on-apricot" : isPast ? "bg-leaf text-white" : "bg-surface-sunken text-ink-subtle"
+                }`}>
+                  {isPast ? <Check className="w-4 h-4" strokeWidth={1.75} aria-label="완료" /> : i + 1}
                 </div>
-                {i < stageSteps.length - 1 && <div className="w-6 h-0.5 rounded" style={{ backgroundColor: isPast ? "#7EDFD0" : "#F0E8E0" }} />}
+                {i < stageSteps.length - 1 && <div className={`w-6 h-0.5 rounded ${isPast ? "bg-leaf" : "bg-line"}`} />}
               </div>
             );
           })}
@@ -1010,8 +993,8 @@ export function PracticeClient({
               <div>
                 {hasTongueDiagram && !stage3Loading ? (
                   <button onClick={() => setShowTongue(true)}
-                    className="w-9 h-9 flex items-center justify-center rounded-full bg-white border border-apricot shadow-sm transition-all active:scale-90 hover:bg-[#FFEAD9]" title="혀 위치 보기">
-                    <span className="text-lg leading-none">👅</span>
+                    className="h-9 px-3 flex items-center justify-center rounded-[var(--radius-md)] bg-surface-raised border border-line-strong text-ink transition-all active:scale-[0.98] hover:bg-surface-sunken" title="혀 위치 보기">
+                    <span className="text-xs font-bold leading-none">혀 위치</span>
                   </button>
                 ) : <span />}
               </div>
@@ -1020,24 +1003,25 @@ export function PracticeClient({
                 {!stage3Loading && (
                   <>
                     {recState === "idle" && (
-                      <button onClick={startRec} className="flex items-center gap-1 h-9 px-3 rounded-full border shadow-sm transition-all active:scale-90 bg-white hover:bg-leaf-soft border-line text-leaf">
-                        <span className="text-sm leading-none">🎙</span>
+                      <button onClick={startRec} className="flex items-center gap-1 h-9 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] bg-surface-raised hover:bg-surface-sunken border-line-strong text-ink">
+                        <Mic className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                         <span className="text-xs font-bold leading-none">녹음</span>
                       </button>
                     )}
                     {recState === "recording" && (
-                      <button onClick={stopRec} className="flex items-center gap-1 h-9 px-3 rounded-full border shadow-sm transition-all active:scale-90 animate-pulse bg-danger-soft border-danger text-danger">
-                        <span className="text-sm leading-none">⏹</span>
+                      <button onClick={stopRec} className="flex items-center gap-1 h-9 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] animate-pulse bg-danger-soft border-danger text-danger">
+                        <Square className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                         <span className="text-xs font-bold leading-none">중지</span>
                       </button>
                     )}
                     {recState === "recorded" && (
                       <>
-                        <button onClick={playRec} className="flex items-center gap-1 h-9 px-3 rounded-full border shadow-sm transition-all active:scale-90 bg-white hover:bg-leaf-soft border-line text-leaf">
-                          <span className="text-xs font-bold leading-none">▶ 듣기</span>
+                        <button onClick={playRec} className="flex items-center gap-1 h-9 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] bg-surface-raised hover:bg-surface-sunken border-line-strong text-ink">
+                          <Play className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                          <span className="text-xs font-bold leading-none">듣기</span>
                         </button>
-                        <button onClick={resetRec} className="w-9 h-9 flex items-center justify-center rounded-full bg-white border border-line shadow-sm text-ink-muted transition-all active:scale-90 hover:bg-apricot-soft" title="다시 녹음">
-                          <span className="text-sm leading-none">🔄</span>
+                        <button onClick={resetRec} aria-label="다시 녹음" className="w-9 h-9 flex items-center justify-center rounded-[var(--radius-md)] bg-surface-raised border border-line-strong text-ink-muted transition-all active:scale-[0.98] hover:bg-surface-sunken" title="다시 녹음">
+                          <RotateCcw className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                         </button>
                       </>
                     )}
@@ -1045,10 +1029,12 @@ export function PracticeClient({
                 )}
                 {currentItem && currentItem.kind !== "sentence" && !stage3Loading && (
                   <button onClick={toggleSaveWord} disabled={savingWord === currentItem.text}
-                    className={`flex items-center gap-1 h-9 px-3 rounded-full border shadow-sm transition-all active:scale-90 disabled:opacity-60 ${
-                      savedWords.has(currentItem.text) ? "bg-apricot border-[#FF9B6A] text-on-apricot" : "bg-white hover:bg-apricot-soft border-line text-ink-muted"
+                    className={`flex items-center gap-1 h-9 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] disabled:opacity-60 ${
+                      savedWords.has(currentItem.text) ? "bg-apricot border-apricot text-on-apricot" : "bg-surface-raised hover:bg-surface-sunken border-line-strong text-ink"
                     }`} title={savedWords.has(currentItem.text) ? "저장됨 — 누르면 해제" : "단어장에 저장"}>
-                    {savedWords.has(currentItem.text) ? <BookmarkCheck size={15} strokeWidth={2.5} /> : <Bookmark size={15} strokeWidth={2} />}
+                    {savedWords.has(currentItem.text)
+                      ? <BookmarkCheck className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                      : <Bookmark className="w-5 h-5" strokeWidth={1.75} aria-hidden />}
                     <span className="text-xs font-bold leading-none">{savedWords.has(currentItem.text) ? "저장됨" : "저장"}</span>
                   </button>
                 )}
@@ -1056,19 +1042,16 @@ export function PracticeClient({
             </div>
 
             {/* 연습 카드 */}
-            <div className="relative w-full bg-white/90 rounded-[32px] shadow-lg text-center" style={{ border: `2px solid ${cardBorderColor}22` }}>
+            <div className="relative w-full bg-surface-raised rounded-[var(--radius-lg)] border border-line text-center">
               {/* 🌱 워밍업 카드: 쉬운 소리부터 가볍게 시작 (성공경험 우선) */}
               {currentItem?.isWarmup && (
-                <span
-                  className="inline-block text-xs font-bold px-3 py-1 rounded-full mt-4 mb-1"
-                  style={{ backgroundColor: "#F0FAF8", color: "#0D9488" }}
-                >
-                  🌱 워밍업 · 쉬운 소리부터
+                <span className="inline-block text-xs font-bold px-3 py-1 rounded-full mt-4 mb-1 bg-leaf-soft text-leaf">
+                  워밍업 · 쉬운 소리부터
                 </span>
               )}
               {currentItem?.similarTo && !currentItem?.isWarmup && (
-                <span className="block text-[11px] font-semibold text-ink-muted pt-4 pb-1">
-                  🔗 <span className="text-apricot-strong">{currentItem.similarTo}</span>와 유사
+                <span className="block text-xs font-semibold text-ink-muted pt-4 pb-1">
+                  <span className="text-apricot-strong">{currentItem.similarTo}</span>와 유사
                 </span>
               )}
               {currentItem?.badge && (
@@ -1081,8 +1064,10 @@ export function PracticeClient({
               {/* 단어 표시 영역 */}
               <div className="flex items-center justify-center gap-1 px-2 py-5 md:py-6">
                 <button onClick={handlePrev} disabled={currentIndex === 0 && (isCycleMode || stage === startStage)} aria-label="이전"
-                  className="group flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-90">
-                  <span className="w-10 h-10 rounded-full bg-white border-2 border-line flex items-center justify-center text-xl font-bold text-ink-muted group-enabled:group-hover:bg-apricot-soft group-enabled:group-hover:border-apricot group-enabled:group-hover:text-apricot-strong transition-colors shadow-sm">←</span>
+                  className="group flex-shrink-0 disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-[0.98]">
+                  <span className="w-10 h-10 rounded-[var(--radius-md)] bg-surface-raised border border-line-strong flex items-center justify-center text-ink-muted group-enabled:group-hover:bg-apricot-soft group-enabled:group-hover:text-apricot-strong transition-colors">
+                    <ArrowLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                  </span>
                 </button>
 
                 <div className="flex-1 min-w-0 flex items-center justify-center px-1">
@@ -1098,12 +1083,12 @@ export function PracticeClient({
                       return (
                         <div className="flex items-center justify-center gap-2">
                           <div className="text-center min-w-0 flex-shrink-0">
-                            <p className="text-[10px] text-ink-muted mb-0.5">아이 발음</p>
+                            <p className="text-xs text-ink-muted mb-0.5">아이 발음</p>
                             <p className="font-bold text-danger whitespace-nowrap" style={{ fontSize: compareLeft }}>{childPron}</p>
                           </div>
                           <span className="text-xl text-ink-subtle flex-shrink-0">→</span>
                           <div className="text-center min-w-0 flex-shrink-0">
-                            <p className="text-[10px] text-ink-muted mb-0.5">옳은 표현</p>
+                            <p className="text-xs text-ink-muted mb-0.5">옳은 표현</p>
                             <p className="font-black text-ink whitespace-nowrap" style={{ fontSize: compareRight }}>{text}</p>
                           </div>
                         </div>
@@ -1112,7 +1097,6 @@ export function PracticeClient({
                     if (stage3Loading) {
                       return (
                         <div className="py-6">
-                          <div className="text-5xl mb-3 animate-bounce">🤖</div>
                           <p className="text-base font-bold text-ink">AI가 문장을 만들고 있어요</p>
                           <p className="text-xs text-ink-muted mt-1 animate-pulse">잠시만 기다려주세요...</p>
                         </div>
@@ -1138,7 +1122,7 @@ export function PracticeClient({
                                   <button
                                     type="button"
                                     onClick={() => playWord(syl).catch(() => {})}
-                                    className="px-3 py-1.5 rounded-xl bg-apricot-soft border border-apricot text-[#B8600A] font-black text-lg transition-all active:scale-90 hover:bg-[#FFEAD9]"
+                                    className="px-3 py-1.5 rounded-[var(--radius-md)] bg-apricot-soft border border-apricot text-apricot-strong font-black text-lg transition-all active:scale-[0.98] hover:brightness-95"
                                   >
                                     {syl}
                                   </button>
@@ -1150,9 +1134,10 @@ export function PracticeClient({
                               type="button"
                               onClick={() => playSyllables(text)}
                               disabled={syllablePlaying}
-                              className="flex items-center gap-1 text-[11px] font-bold text-leaf disabled:opacity-50"
+                              className="flex items-center gap-1 text-xs font-bold text-apricot-strong disabled:opacity-50"
                             >
-                              🐢 {syllablePlaying ? "천천히 듣는 중…" : "한 글자씩 천천히 듣기"}
+                              <Volume2 className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+                              {syllablePlaying ? "천천히 듣는 중…" : "한 글자씩 천천히 듣기"}
                             </button>
                           </div>
                         )}
@@ -1161,13 +1146,18 @@ export function PracticeClient({
                   })()}
                 </div>
 
-                <button onClick={handleNext} aria-label="다음" className="group flex-shrink-0 transition-all active:scale-90">
-                  <span className="w-10 h-10 rounded-full bg-white border-2 border-line flex items-center justify-center text-xl font-bold text-ink-muted group-hover:bg-apricot-soft group-hover:border-apricot group-hover:text-apricot-strong transition-colors shadow-sm">→</span>
+                <button onClick={handleNext} aria-label="다음" className="group flex-shrink-0 transition-all active:scale-[0.98]">
+                  <span className="w-10 h-10 rounded-[var(--radius-md)] bg-surface-raised border border-line-strong flex items-center justify-center text-ink-muted group-hover:bg-apricot-soft group-hover:text-apricot-strong transition-colors">
+                    <ArrowRight className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                  </span>
                 </button>
               </div>
 
               {currentItem?.trainingTip && !stage3Loading && currentItem?.kind !== "sentence" && (
-                <p className="text-xs text-ink-subtle px-6 pb-3 leading-relaxed">💡 {currentItem.trainingTip}</p>
+                <p className="text-xs text-ink-muted px-6 pb-3 leading-relaxed">
+                  <Lightbulb className="inline w-4 h-4 mr-1 -mt-0.5 align-middle" strokeWidth={1.75} aria-hidden />
+                  {currentItem.trainingTip}
+                </p>
               )}
             </div>
           </div>
@@ -1175,11 +1165,13 @@ export function PracticeClient({
           <ResultDots slots={currentSlots} />
 
           {masteryInfo && (
-            <div className="w-full rounded-2xl px-5 py-3 text-center animate-bounce-in"
-              style={{ backgroundColor: masteryInfo.bg, border: `2px solid ${masteryInfo.border}` }}>
-              <p className="font-black" style={{ color: masteryInfo.color }}>{masteryInfo.emoji} {masteryInfo.text}</p>
+            <div className={`w-full rounded-[var(--radius-lg)] px-5 py-3 text-center ${masteryInfo.className}`}>
+              <p className="font-black flex items-center justify-center gap-1.5">
+                {masteryInfo.success && <Check className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden />}
+                {masteryInfo.text}
+              </p>
               {!currentItem?.scheduleId && currentItem?.kind !== "sentence" && !savedWords.has(currentItem?.text ?? "") && (
-                <p className="text-xs mt-1 opacity-70" style={{ color: masteryInfo.color }}>🔖 저장 버튼을 누르면 단어장에 보관돼요</p>
+                <p className="text-xs mt-1 text-ink-muted">저장 버튼을 누르면 단어장에 보관돼요</p>
               )}
             </div>
           )}
@@ -1194,14 +1186,14 @@ export function PracticeClient({
           {!isSlotsFull && !stage3Loading && (
             <div className="flex gap-3 w-full mt-2">
               <button onClick={() => { fillDot("bad"); if (currentItem?.text && filledCount < MAX_DOTS - 1) playWord(currentItem.text).catch(() => {}); }}
-                className="flex-1 py-3 rounded-2xl font-black text-sm whitespace-nowrap transition-all active:scale-95"
-                style={{ backgroundColor: "#FDF2F8", border: "2px solid #F9A8D4", color: "#EC4899" }}>
-                아직 어려워요 🔄
+                className="flex-1 py-3 rounded-[var(--radius-md)] font-black text-sm whitespace-nowrap transition-all active:scale-[0.98] inline-flex items-center justify-center gap-1.5 bg-surface-raised border border-line-strong text-ink">
+                <RotateCcw className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                아직 어려워요
               </button>
               <button onClick={() => { fillDot("good"); if (currentItem?.text && filledCount < MAX_DOTS - 1) playWord(currentItem.text).catch(() => {}); }}
-                className="flex-1 py-3 rounded-2xl font-black text-sm whitespace-nowrap transition-all active:scale-95"
-                style={{ backgroundColor: "#F0FAF8", border: "2px solid #7EDFD0", color: "#0D9488" }}>
-                잘 됐어요 ✓
+                className="flex-1 py-3 rounded-[var(--radius-md)] font-black text-sm whitespace-nowrap transition-all active:scale-[0.98] inline-flex items-center justify-center gap-1.5 bg-leaf-soft border border-leaf text-leaf">
+                <Check className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                잘 됐어요
               </button>
             </div>
           )}

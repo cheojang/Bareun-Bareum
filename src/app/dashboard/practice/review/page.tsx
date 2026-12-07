@@ -5,6 +5,7 @@ import { getSelectedChildId } from "@/lib/child-cookie";
 import { getKSTEndOfDay } from "@/lib/kst-utils";
 import { ReviewSection } from "@/app/dashboard/bookmarks/ReviewSection";
 import { BubbleCard } from "@/components/ui/BubbleCard";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
@@ -66,7 +67,7 @@ export default async function ReviewPage() {
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-8">
       <div>
-        <h2 className="text-2xl font-black text-ink">🔔 오늘의 복습</h2>
+        <h2 className="text-2xl font-black text-ink">오늘의 복습</h2>
         <p className="text-sm text-ink-muted mt-1">
           망각곡선에 맞춰 딱 필요한 단어만 다시 연습해요
         </p>
@@ -74,14 +75,14 @@ export default async function ReviewPage() {
 
       {items.length === 0 ? (
         <BubbleCard className="text-center py-12">
-          <div className="text-5xl mb-4">✅</div>
+          <div className="mb-4"><SoriMascot size={72} /></div>
           <p className="font-bold text-ink">오늘 복습할 단어가 없어요</p>
           <p className="text-sm text-ink-muted mt-2 mb-5 leading-relaxed">
             발음 분석으로 새 단어를 추가하거나<br />
             분석단어 훈련을 이어가 보세요
           </p>
           <Link href="/dashboard/practice">
-            <span className="inline-block px-5 py-2.5 bg-apricot text-on-apricot rounded-full text-sm font-bold">
+            <span className="inline-block px-5 py-2.5 bg-apricot text-on-apricot rounded-[var(--radius-md)] text-sm font-bold">
               분석단어 훈련 시작하기 →
             </span>
           </Link>

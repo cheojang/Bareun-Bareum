@@ -10,6 +10,7 @@ import {
   type PhonemePosition,
 } from "@/lib/word-database";
 import { BubbleCard } from "@/components/ui/BubbleCard";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 /**
  * 최소대립쌍 훈련 진입 라우터.
@@ -86,7 +87,7 @@ export default async function MinimalPairsRouter({
     return (
       <div className="px-5 pt-10 max-w-lg mx-auto">
         <BubbleCard color="peach">
-          <p className="text-4xl text-center mb-3">🎯</p>
+          <div className="flex justify-center mb-3"><SoriMascot size={72} /></div>
           <p className="font-bold text-ink text-lg text-center mb-2">
             최소대립쌍 훈련
           </p>
@@ -98,13 +99,13 @@ export default async function MinimalPairsRouter({
           <div className="flex gap-2 justify-center">
             <Link
               href="/dashboard/answer-note"
-              className="px-5 py-2.5 bg-apricot text-on-apricot rounded-full text-sm font-bold"
+              className="px-5 py-2.5 bg-apricot text-on-apricot rounded-[var(--radius-md)] text-sm font-bold"
             >
               발음 분석 →
             </Link>
             <Link
               href="/dashboard"
-              className="px-5 py-2.5 bg-surface-sunken text-ink rounded-full text-sm font-bold"
+              className="px-5 py-2.5 bg-surface-sunken text-ink rounded-[var(--radius-md)] text-sm font-bold"
             >
               홈으로
             </Link>

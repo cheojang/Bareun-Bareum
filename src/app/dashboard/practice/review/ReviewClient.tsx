@@ -2,11 +2,14 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check, House, RotateCcw, Volume2 } from "lucide-react";
 
 import { ConfettiEffect } from "@/components/child/ConfettiEffect";
 import { MascotCharacter } from "@/components/child/MascotCharacter";
 import { ReviewBuddy, type BuddyReaction } from "@/components/child/ReviewBuddy";
 import { BubbleButton } from "@/components/ui/BubbleButton";
+import { PastelBadge } from "@/components/ui/PastelBadge";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 import { WordImage } from "@/components/ui/WordImage";
 import { useTTS } from "@/lib/useTTS";
 import { usePracticeRecorder } from "@/lib/usePracticeRecorder";
@@ -48,9 +51,9 @@ function getMastery(slots: DotResult[]): MasteryLevel {
 }
 
 function getMasteryLabel(level: MasteryLevel) {
-  if (level === "mastered") return { emoji: "🌟", text: "완벽해요! 잘 훈련된 단어예요", color: "#0D9488", bg: "#F0FAF8", border: "#7EDFD0" };
-  if (level === "medium")   return { emoji: "👍", text: "잘 하고 있어요! 조금 더 연습해봐요", color: "#7C3AED", bg: "#EDE9FE", border: "#A78BFA" };
-  return { emoji: "💪", text: "더 연습이 필요한 단어예요", color: "#EC4899", bg: "#FDF2F8", border: "#F9A8D4" };
+  if (level === "mastered") return { success: true, text: "완벽해요! 잘 훈련된 단어예요", className: "bg-leaf-soft text-leaf" };
+  if (level === "medium")   return { success: false, text: "잘 하고 있어요! 조금 더 연습해봐요", className: "bg-sky-soft text-sky-strong" };
+  return { success: false, text: "더 연습이 필요한 단어예요", className: "bg-surface-sunken text-ink" };
 }
 
 function toQuality(goodCount: number): number {
@@ -73,20 +76,10 @@ function ResultDots({ slots }: { slots: DotResult[] }) {
         return (
           <div
             key={i}
-            className="transition-all duration-300"
-            style={{
-              width: 22,
-              height: 22,
-              borderRadius: "50%",
-              backgroundColor: isGood ? "#7EDFD0" : isBad ? "#F9A8D4" : "#F0E8E0",
-              transform: isLatest ? "scale(1.3)" : "scale(1)",
-              boxShadow: isGood
-                ? "0 0 0 3px rgba(126,223,208,0.3)"
-                : isBad
-                ? "0 0 0 3px rgba(249,168,212,0.3)"
-                : "none",
-              border: isEmpty ? "2px solid #E8DDD5" : "none",
-            }}
+            className={`w-[22px] h-[22px] rounded-full transition-all duration-300 ${
+              isGood ? "bg-leaf" : isBad ? "bg-apricot" : "bg-surface-sunken border-2 border-line"
+            }`}
+            style={{ transform: isLatest ? "scale(1.3)" : "scale(1)" }}
           />
         );
       })}
@@ -189,12 +182,9 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
   // ── 빈 상태 ─────────────────────────────────────────────────────────────
   if (items.length === 0) {
     return (
-      <div
-        className="min-h-dvh flex flex-col items-center justify-center text-center px-6"
-        style={{ background: "linear-gradient(135deg, #F0FAF8 0%, #EDE9FE 100%)" }}
-      >
-        <div className="text-7xl mb-5 animate-float">🎉</div>
-        <h2 className="text-2xl font-black text-ink mb-2">오늘 복습할 단어가 없어요!</h2>
+      <div className="min-h-dvh flex flex-col items-center justify-center text-center px-6 bg-surface">
+        <div className="mb-5"><SoriMascot size={72} /></div>
+        <h2 className="text-2xl font-black text-ink mb-2">오늘 복습할 단어가 없어요</h2>
         <p className="text-ink-muted mb-6 leading-relaxed">
           분석단어 훈련 후 평가를 매기면<br />
           망각 곡선에 맞춰 복습 일정이 잡혀요.
@@ -210,20 +200,15 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
   if (allDone) {
     const masteredCount = savedIds.size;
     return (
-      <div
-        className="min-h-dvh flex flex-col items-center justify-center text-center px-6"
-        style={{ background: "linear-gradient(135deg, #F0FAF8 0%, #EDE9FE 100%)" }}
-      >
+      <div className="min-h-dvh flex flex-col items-center justify-center text-center px-6 bg-surface">
         <ConfettiEffect trigger />
-        <div className="text-8xl mb-4 animate-bounce-in">🎊</div>
+        <div className="mb-4"><SoriMascot size={96} /></div>
         <h2 className="text-3xl font-black text-ink mb-2">{childName} 잘했어요!</h2>
         <p className="text-ink-muted mb-6">
           {routineMode ? "루틴 1단계 · 복습" : "오늘의 복습"} {masteredCount}개를 완료했어요
         </p>
         <div className="flex flex-wrap justify-center gap-2 mb-8">
-          <span className="px-4 py-2 bg-leaf/20 rounded-full text-sm font-bold text-leaf">
-            ⭐ {totalGood}번 성공
-          </span>
+          <PastelBadge color="mint">{totalGood}번 성공</PastelBadge>
         </div>
         {routineMode ? (
           <div className="flex flex-col items-center gap-3">
@@ -236,7 +221,10 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
           </div>
         ) : (
           <Link href="/dashboard">
-            <BubbleButton variant="peach" size="xl">홈으로 가기 🏠</BubbleButton>
+            <BubbleButton variant="peach" size="xl">
+              <House className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+              홈으로 가기
+            </BubbleButton>
           </Link>
         )}
       </div>
@@ -246,30 +234,23 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
   const masteryInfo = isSlotsFull ? getMasteryLabel(getMastery(currentSlots)) : null;
 
   return (
-    <div
-      className="min-h-dvh flex flex-col"
-      style={{ background: "linear-gradient(135deg, #F0FAF8 0%, #EDE9FE 100%)" }}
-    >
+    <div className="min-h-dvh flex flex-col bg-surface">
       <ConfettiEffect trigger={confetti} />
 
       {/* 진행 표시 바 */}
       <div className="max-w-lg mx-auto w-full px-5 py-2">
         <div className="flex items-center justify-between mb-1.5">
           <span className="text-xs font-bold px-3 py-1 rounded-full bg-leaf-soft text-leaf">
-            {routineMode ? "🌞 오늘의 루틴 1/2 · 복습" : "🔁 오늘의 복습"}
+            {routineMode ? "오늘의 루틴 1/2 · 복습" : "오늘의 복습"}
           </span>
           <span className="text-xs text-ink-muted font-semibold">
             {currentIndex + 1} / {items.length}
           </span>
         </div>
-        <div className="h-2 bg-white/50 rounded-full overflow-hidden">
+        <div className="h-2 bg-surface-sunken rounded-full overflow-hidden">
           <div
-            className="h-full rounded-full transition-all duration-500"
-            style={{
-              width: `${((currentIndex + 1) / items.length) * 100}%`,
-              backgroundColor: "#7EDFD0",
-              opacity: 0.7,
-            }}
+            className="h-full rounded-full transition-all duration-500 bg-apricot"
+            style={{ width: `${((currentIndex + 1) / items.length) * 100}%` }}
           />
         </div>
       </div>
@@ -280,45 +261,42 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
 
           {/* 단어 카드 */}
           <div
-            className="w-full bg-white/90 rounded-[32px] shadow-lg text-center relative"
-            style={{ border: "2px solid #7EDFD022", padding: "2rem 1.5rem" }}
+            className="w-full bg-surface-raised rounded-[var(--radius-lg)] border border-line text-center relative"
+            style={{ padding: "2rem 1.5rem" }}
           >
             {/* ← 이전 */}
             <button
               onClick={handlePrev}
               disabled={currentIndex === 0}
               aria-label="이전"
-              className="group absolute left-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-90"
+              className="group absolute left-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-[0.98]"
             >
-              <span className="w-10 h-10 rounded-full bg-white border-2 border-line flex items-center justify-center text-xl font-bold text-ink-muted group-enabled:group-hover:bg-leaf-soft group-enabled:group-hover:border-line group-enabled:group-hover:text-leaf transition-colors shadow-sm">
-                ←
+              <span className="w-10 h-10 rounded-[var(--radius-md)] bg-surface-raised border border-line-strong flex items-center justify-center text-ink-muted group-enabled:group-hover:bg-apricot-soft group-enabled:group-hover:text-apricot-strong transition-colors">
+                <ArrowLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden />
               </span>
-              <span className="text-[10px] text-ink-muted font-semibold">이전</span>
+              <span className="text-xs text-ink-muted font-semibold">이전</span>
             </button>
 
             {/* → 다음 */}
             <button
               onClick={handleNext}
               aria-label="다음"
-              className="group absolute right-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 transition-all active:scale-90"
+              className="group absolute right-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 transition-all active:scale-[0.98]"
             >
-              <span className="w-10 h-10 rounded-full bg-white border-2 border-line flex items-center justify-center text-xl font-bold text-ink-muted group-hover:bg-leaf-soft group-hover:border-line group-hover:text-leaf transition-colors shadow-sm">
-                →
+              <span className="w-10 h-10 rounded-[var(--radius-md)] bg-surface-raised border border-line-strong flex items-center justify-center text-ink-muted group-hover:bg-apricot-soft group-hover:text-apricot-strong transition-colors">
+                <ArrowRight className="w-5 h-5" strokeWidth={1.75} aria-hidden />
               </span>
-              <span className="text-[10px] text-ink-muted font-semibold">다음</span>
+              <span className="text-xs text-ink-muted font-semibold">다음</span>
             </button>
 
             {/* 음소 배지 (+ 유사단어면 출처) — 항상 한 줄, 높이 고정 */}
             <div className="flex items-center justify-center gap-1.5 mb-3 h-6">
-              <span
-                className="inline-block text-xs font-bold px-3 py-1 rounded-full"
-                style={{ backgroundColor: "#F0FAF8", color: "#0D9488" }}
-              >
+              <span className="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-soft text-sky-strong">
                 {currentItem.phoneme}
               </span>
               {currentItem.kind === "similar" && currentItem.sourceWord && (
-                <span className="text-[11px] text-ink-muted">
-                  🔗 <b className="text-apricot-strong">{currentItem.sourceWord}</b>의 유사패턴 단어
+                <span className="text-xs text-ink-muted">
+                  <b className="text-apricot-strong">{currentItem.sourceWord}</b>의 유사패턴 단어
                 </span>
               )}
             </div>
@@ -353,14 +331,14 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
                   return (
                     <div className="flex items-center justify-center gap-3">
                       <div className="text-center min-w-0">
-                        <p className="text-[10px] text-ink-muted mb-0.5">아이 발음</p>
+                        <p className="text-xs text-ink-muted mb-0.5">아이 발음</p>
                         <p className="font-bold text-danger whitespace-nowrap" style={{ fontSize: left }}>
                           {childPron}
                         </p>
                       </div>
                       <span className="text-2xl text-ink-subtle flex-shrink-0">→</span>
                       <div className="text-center min-w-0">
-                        <p className="text-[10px] text-ink-muted mb-0.5">옳은 표현</p>
+                        <p className="text-xs text-ink-muted mb-0.5">옳은 표현</p>
                         <p className="font-black text-ink whitespace-nowrap" style={{ fontSize: right }}>
                           {text}
                         </p>
@@ -376,10 +354,10 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
               <button
                 type="button"
                 onClick={handleReplay}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-leaf-soft hover:bg-[#D8EFEA] border border-line text-leaf font-bold text-sm transition-all active:scale-95"
+                className="flex items-center gap-2 px-4 py-2 rounded-[var(--radius-md)] bg-surface-raised hover:bg-surface-sunken border border-line-strong text-ink font-bold text-sm transition-all active:scale-[0.98]"
                 aria-label="단어 다시 듣기"
               >
-                <span className="text-base">🔊</span>
+                <Volume2 className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                 다시 듣기
               </button>
             </div>
@@ -387,20 +365,18 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
             {/* 안내 문구 — 항상 한 줄, 높이 고정 */}
             <p className="text-xs text-ink-subtle mt-3 leading-relaxed h-4">
               {currentItem.kind === "analysis"
-                ? `💡 ${currentItem.reviewCount}회째 복습이에요`
-                : "🔗 비슷한 소리 단어로 연습해요"}
+                ? `${currentItem.reviewCount}회째 복습이에요`
+                : "비슷한 소리 단어로 연습해요"}
             </p>
           </div>
 
           <ResultDots slots={currentSlots} />
 
           {masteryInfo && (
-            <div
-              className="w-full rounded-2xl px-5 py-3 text-center animate-bounce-in"
-              style={{ backgroundColor: masteryInfo.bg, border: `2px solid ${masteryInfo.border}` }}
-            >
-              <p className="font-black" style={{ color: masteryInfo.color }}>
-                {masteryInfo.emoji} {masteryInfo.text}
+            <div className={`w-full rounded-[var(--radius-lg)] px-5 py-3 text-center ${masteryInfo.className}`}>
+              <p className="font-black flex items-center justify-center gap-1.5">
+                {masteryInfo.success && <Check className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden />}
+                {masteryInfo.text}
               </p>
             </div>
           )}
@@ -426,10 +402,10 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
                     playWord(currentItem.word).catch(() => {});
                   }
                 }}
-                className="flex-1 py-4 rounded-2xl font-black text-sm whitespace-nowrap transition-all active:scale-95"
-                style={{ backgroundColor: "#FDF2F8", border: "2px solid #F9A8D4", color: "#EC4899" }}
+                className="flex-1 py-4 rounded-[var(--radius-md)] font-black text-sm whitespace-nowrap transition-all active:scale-[0.98] inline-flex items-center justify-center gap-1.5 bg-surface-raised border border-line-strong text-ink"
               >
-                아직 어려워요 🔄
+                <RotateCcw className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                아직 어려워요
               </button>
               <button
                 onClick={() => {
@@ -442,10 +418,10 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
                     playWord(currentItem.word).catch(() => {});
                   }
                 }}
-                className="flex-1 py-4 rounded-2xl font-black text-sm whitespace-nowrap transition-all active:scale-95"
-                style={{ backgroundColor: "#F0FAF8", border: "2px solid #7EDFD0", color: "#0D9488" }}
+                className="flex-1 py-4 rounded-[var(--radius-md)] font-black text-sm whitespace-nowrap transition-all active:scale-[0.98] inline-flex items-center justify-center gap-1.5 bg-leaf-soft border border-leaf text-leaf"
               >
-                잘 됐어요 ✓
+                <Check className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                잘 됐어요
               </button>
             </div>
           )}
@@ -456,7 +432,7 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
             onClick={handleNext}
             className="w-full mt-1"
           >
-            {isLastItem ? "복습 완료 🎊" : "다음 →"}
+            {isLastItem ? "복습 완료" : "다음 →"}
           </BubbleButton>
         </div>
 

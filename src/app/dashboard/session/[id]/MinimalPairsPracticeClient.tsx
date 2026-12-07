@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { Check, Lightbulb, RotateCcw, Search } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { SoriMascot } from "@/components/ui/SoriMascot";
@@ -118,10 +119,10 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
     const pct = Math.round((totalCorrect / Math.max(totalTrials, 1)) * 100);
     return (
       <div className="min-h-dvh flex flex-col items-center justify-center px-6 text-center">
-        <div className="mb-4 animate-bounce-in">
-          <SoriMascot size={130} variant="full" animated />
+        <div className="mb-4">
+          <SoriMascot size={120} variant="full" animated />
         </div>
-        <h2 className="text-3xl font-black text-ink mb-2">변별 훈련 완료! 🎉</h2>
+        <h2 className="text-3xl font-black text-ink mb-2">변별 훈련 완료!</h2>
         <p className="text-ink-muted mb-2">
           {totalTrials}번 중 {totalCorrect}번 정확하게 구별했어요!
         </p>
@@ -151,7 +152,7 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
         </div>
         <div className="w-full h-3 bg-surface-sunken rounded-full overflow-hidden">
           <div
-            className="h-full bg-leaf rounded-full transition-all duration-500"
+            className="h-full bg-apricot rounded-full transition-all duration-500"
             style={{ width: `${(pairIndex / pairs.length) * 100}%` }}
           />
         </div>
@@ -164,7 +165,7 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
             <span className="text-sm font-bold text-ink">
               {currentPair.word1} ↔ {currentPair.word2}
             </span>
-            <span className="text-xs bg-white/70 rounded-full px-2 py-0.5 text-ink-muted">
+            <span className="text-xs bg-surface-raised rounded-full px-2 py-0.5 text-ink-muted">
               {currentPair.label}
             </span>
           </div>
@@ -176,7 +177,7 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
                   key={i}
                   className={`flex-1 h-2.5 rounded-full transition-all duration-300 ${
                     t == null
-                      ? i === trialIndex ? "bg-[#C4F0E8]" : "bg-surface-sunken"
+                      ? i === trialIndex ? "bg-line-strong" : "bg-surface-sunken"
                       : t.correct
                       ? "bg-leaf"
                       : "bg-apricot"
@@ -195,7 +196,7 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
       {phase === "reveal" && (
         <div className="space-y-4">
           <BubbleCard className="text-center">
-            <p className="text-xs font-semibold text-ink-muted mb-1">👁 부모님만 확인하세요</p>
+            <p className="text-xs font-semibold text-ink-muted mb-1">부모님만 확인하세요</p>
             <p className="text-sm text-ink mb-4">
               아래 카드를 탭해서 말할 단어를 확인하고, 아이에게 소리내어 말해주세요
             </p>
@@ -203,13 +204,13 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
             {!showTarget ? (
               <button
                 onClick={() => setShowTarget(true)}
-                className="w-full py-8 bg-leaf-soft rounded-3xl border-2 border-dashed border-line flex flex-col items-center gap-2 active:scale-95 transition-transform"
+                className="w-full py-8 bg-leaf-soft rounded-[var(--radius-lg)] border-2 border-dashed border-line flex flex-col items-center gap-2 active:scale-[0.98] transition-transform"
               >
-                <span className="text-3xl">🔍</span>
+                <Search className="w-6 h-6 text-leaf" strokeWidth={1.75} aria-hidden />
                 <span className="font-bold text-leaf text-sm">탭하여 말할 단어 확인</span>
               </button>
             ) : (
-              <div className="w-full py-6 bg-leaf-soft rounded-3xl border-2 border-line text-center">
+              <div className="w-full py-6 bg-leaf-soft rounded-[var(--radius-lg)] border border-line text-center">
                 <p className="text-xs text-ink-muted mb-1">이 단어를 소리내어 말해주세요</p>
                 <p className="text-5xl font-black text-ink mb-1">{currentTarget}</p>
                 <p className="text-sm text-leaf font-semibold">"{currentTarget}"</p>
@@ -238,8 +239,7 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
               <button
                 key={word}
                 onClick={() => handleChoice(word)}
-                className="flex flex-col items-center p-6 rounded-[28px] bg-white shadow-md active:scale-95 transition-transform"
-                style={{ border: "3px solid #F0E8E0" }}
+                className="flex flex-col items-center p-6 rounded-[var(--radius-lg)] bg-surface-raised border border-line active:scale-[0.98] transition-transform"
               >
                 <WordImage
                   word={word}
@@ -258,13 +258,15 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
       {phase === "feedback" && trials[trialIndex] && (
         <BubbleCard
           color={trials[trialIndex].correct ? "mint" : "peach"}
-          className="text-center py-8 animate-bounce-in"
+          className="text-center py-8"
         >
-          <div className="text-6xl mb-3">
-            {trials[trialIndex].correct ? "🌟" : "💪"}
+          <div className="flex justify-center mb-3">
+            {trials[trialIndex].correct
+              ? <Check className="w-6 h-6 text-leaf" strokeWidth={1.75} aria-hidden />
+              : <RotateCcw className="w-6 h-6 text-apricot-strong" strokeWidth={1.75} aria-hidden />}
           </div>
           <p className="text-2xl font-black text-ink mb-1">
-            {trials[trialIndex].correct ? "맞아요!" : "아쉬워요!"}
+            {trials[trialIndex].correct ? "맞아요!" : "아쉬워요"}
           </p>
           {!trials[trialIndex].correct && (
             <p className="text-sm text-ink-muted">
@@ -280,11 +282,8 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
       {phase === "pair-done" && currentPair && (
         <BubbleCard
           color={pairCorrect >= totalTrialCount * 0.7 ? "mint" : "white"}
-          className="text-center py-6 animate-bounce-in"
+          className="text-center py-6"
         >
-          <div className="text-5xl mb-3">
-            {pairCorrect >= totalTrialCount * 0.7 ? "🎉" : "💪"}
-          </div>
           <p className="text-xl font-black text-ink mb-1">
             {currentPair.word1} ↔ {currentPair.word2}
           </p>
@@ -295,7 +294,7 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
               <p className="text-3xl font-black text-apricot-strong">{pairCorrect}</p>
               <p className="text-xs text-ink-muted">정확</p>
             </div>
-            <div className="text-[#F0E8E0] text-2xl font-light">/</div>
+            <div className="text-line-strong text-2xl font-light">/</div>
             <div className="text-center">
               <p className="text-3xl font-black text-ink">{totalTrialCount}</p>
               <p className="text-xs text-ink-muted">전체</p>
@@ -303,18 +302,19 @@ export function MinimalPairsPracticeClient({ pairs, imageSlugs, childName }: Pro
           </div>
 
           {pairCorrect < totalTrialCount * 0.5 && (
-            <div className="mb-4 px-4 py-3 bg-apricot-soft rounded-2xl text-sm text-ink-muted text-left">
-              💡 이 소리 구별이 아직 어려워요. 발음 분석에 기록해두고 반복 연습해보세요.
+            <div className="mb-4 px-4 py-3 bg-apricot-soft rounded-[var(--radius-lg)] text-sm text-ink-muted text-left flex items-start gap-2">
+              <Lightbulb className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden />
+              <span>이 소리 구별이 아직 어려워요. 발음 분석에 기록해두고 반복 연습해보세요.</span>
             </div>
           )}
           {pairCorrect >= totalTrialCount * 0.8 && (
-            <div className="mb-4 px-4 py-3 bg-leaf-soft rounded-2xl text-sm text-ink text-left">
-              🚀 이 소리 구별을 잘 해요! 다음 단계로 넘어가도 좋아요.
+            <div className="mb-4 px-4 py-3 bg-leaf-soft rounded-[var(--radius-lg)] text-sm text-ink text-left">
+              이 소리 구별을 잘 해요! 다음 단계로 넘어가도 좋아요.
             </div>
           )}
 
           <BubbleButton variant="peach" size="lg" onClick={nextPair} className="w-full">
-            {pairIndex + 1 >= pairs.length ? "훈련 완료! 🎉" : "다음 대립쌍 →"}
+            {pairIndex + 1 >= pairs.length ? "훈련 완료" : "다음 대립쌍 →"}
           </BubbleButton>
         </BubbleCard>
       )}

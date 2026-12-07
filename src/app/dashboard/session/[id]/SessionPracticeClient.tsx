@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { Check, CircleAlert, Lightbulb, RotateCcw, Star, Volume2 } from "lucide-react";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
@@ -77,17 +78,17 @@ function AttemptDots({
           state !== "empty" &&
           i === dots.filter((d) => d !== "empty").length - 1;
 
-        let bgColor = "#F0E8E0";
+        let bgColor = "var(--surface-sunken)";
         let innerContent = null;
         let animClass = "";
 
         if (state === "correct") {
-          bgColor = "#7EDFD0";
-          innerContent = <span className="text-white text-lg leading-none">⭐</span>;
+          bgColor = "var(--leaf)";
+          innerContent = <Check className="w-6 h-6 text-white" strokeWidth={1.75} aria-label="성공" />;
           animClass = isLatest ? "dot-correct" : "";
         } else if (state === "incorrect") {
-          bgColor = "#FFB38A";
-          innerContent = <span className="text-white text-base leading-none">💪</span>;
+          bgColor = "var(--apricot)";
+          innerContent = <RotateCcw className="w-6 h-6 text-on-apricot" strokeWidth={1.75} aria-label="다시" />;
           animClass = isLatest ? "dot-burst" : "";
         }
 
@@ -104,10 +105,6 @@ function AttemptDots({
               width: 52,
               height: 52,
               backgroundColor: bgColor,
-              boxShadow:
-                state !== "empty"
-                  ? "0 4px 14px rgba(0,0,0,0.12)"
-                  : "inset 0 2px 6px rgba(0,0,0,0.06)",
               animationDelay: allCorrect ? `${i * 60}ms` : "0ms",
             }}
           >
@@ -124,8 +121,8 @@ function AttemptDots({
                   width: 12,
                   backgroundColor:
                     dots[i] !== "empty" && dots[i + 1] !== "empty"
-                      ? "#FFB38A"
-                      : "#F0E8E0",
+                      ? "var(--apricot)"
+                      : "var(--line)",
                 }}
               />
             )}
@@ -143,15 +140,16 @@ function DifficultyTip({ dots }: { dots: DotState[] }) {
 
   if (ratio <= 0.2) {
     return (
-      <div className="mt-3 px-4 py-2 bg-apricot-soft rounded-2xl text-sm text-ink-muted text-center">
-        💡 조금 더 쉬운 단어로 연습해볼까요? 다음 세션에서 쉬운 단어를 선택해보세요
+      <div className="mt-3 px-4 py-2 bg-apricot-soft rounded-[var(--radius-lg)] text-sm text-ink-muted text-center">
+        <Lightbulb className="inline w-4 h-4 mr-1 -mt-0.5 align-middle" strokeWidth={1.75} aria-hidden />
+        조금 더 쉬운 단어로 연습해볼까요? 다음 세션에서 쉬운 단어를 선택해보세요
       </div>
     );
   }
   if (ratio >= 0.8) {
     return (
-      <div className="mt-3 px-4 py-2 bg-leaf-soft rounded-2xl text-sm text-ink text-center">
-        🚀 아주 잘했어요! 다음에는 더 어려운 단어에 도전해봐요
+      <div className="mt-3 px-4 py-2 bg-leaf-soft rounded-[var(--radius-lg)] text-sm text-ink text-center">
+        아주 잘했어요! 다음에는 더 어려운 단어에 도전해봐요
       </div>
     );
   }
@@ -172,15 +170,14 @@ function WordCompleteBanner({
 }) {
   const correctCount = dots.filter((d) => d === "correct").length;
   return (
-    <div className="animate-bounce-in text-center py-4 space-y-4">
-      <div className="text-6xl">{hasCorrect ? "🌟" : "💪"}</div>
+    <div className="text-center py-4 space-y-4">
       <div>
         <p className="text-2xl font-black text-ink">
           {hasCorrect ? `"${word}" 5번 완료!` : `"${word}" 5번 도전!`}
         </p>
         <p className="text-sm text-ink-muted mt-1">
           5번 중 {correctCount}번 성공 ·{" "}
-          {hasCorrect ? "정말 잘했어요 🎉" : "다음에 또 연습해봐요"}
+          {hasCorrect ? "정말 잘했어요" : "다음에 또 연습해봐요"}
         </p>
       </div>
       <DifficultyTip dots={dots} />
@@ -321,10 +318,10 @@ export function SessionPracticeClient({
   if (done) {
     return (
       <div className="min-h-dvh flex flex-col items-center justify-center px-6 text-center">
-        <div className="mb-4 animate-bounce-in">
-          <SoriMascot size={130} variant="full" animated />
+        <div className="mb-4">
+          <SoriMascot size={120} variant="full" animated />
         </div>
-        <h2 className="text-3xl font-black text-ink mb-2">연습 완료! 🎉</h2>
+        <h2 className="text-3xl font-black text-ink mb-2">연습 완료!</h2>
         <p className="text-ink-muted mb-2">
           {wordQueue.length}개 중 {correctCount}개 정확하게 발음했어요!
         </p>
@@ -337,7 +334,7 @@ export function SessionPracticeClient({
             size="lg"
             onClick={() => (window.location.href = "/dashboard/child")}
           >
-            🎮 아이 모드로!
+            아이 모드로
           </BubbleButton>
           <BubbleButton
             variant="white"
@@ -355,12 +352,12 @@ export function SessionPracticeClient({
   if (!currentWord) {
     return (
       <div className="flex flex-col items-center justify-center min-h-dvh px-6 text-center">
-        <div className="text-5xl mb-4">🎉</div>
+        <div className="mb-4"><SoriMascot size={96} /></div>
         <h2 className="text-2xl font-black text-ink mb-2">연습 완료!</h2>
         <p className="text-ink-muted mb-6">모든 단어를 연습했어요</p>
         <button
           onClick={() => (window.location.href = "/dashboard")}
-          className="px-6 py-3 bg-apricot text-on-apricot font-black rounded-2xl"
+          className="px-6 py-3 bg-apricot text-on-apricot font-black rounded-[var(--radius-md)]"
         >
           홈으로 돌아가기
         </button>
@@ -407,33 +404,34 @@ export function SessionPracticeClient({
 
         {/* ── Sound effect (의성어/의태어) ──────────────────────── */}
         {wordInfo?.soundEffect && showSoundEffect && (
-          <div className="text-xl font-black text-apricot-strong animate-bounce-in mb-3 animate-float">
+          <div className="text-xl font-black text-apricot-strong mb-3">
             {wordInfo.soundEffect}
           </div>
         )}
         {wordInfo?.soundEffect && !showSoundEffect && (
           <button
             onClick={() => setShowSoundEffect(true)}
-            className="text-xs text-ink-subtle mb-3 underline"
+            className="inline-flex items-center gap-1 text-xs text-ink-muted mb-3 underline"
           >
-            소리 힌트 보기 🔊
+            소리 힌트 보기
+            <Volume2 className="w-4 h-4" strokeWidth={1.75} aria-hidden />
           </button>
         )}
 
         {/* Sample sentence */}
         {wordInfo && (
-          <p className="text-sm text-ink-muted bg-white/60 rounded-2xl px-4 py-2 inline-block mb-4">
+          <p className="text-sm text-ink-muted bg-surface-raised rounded-[var(--radius-lg)] px-4 py-2 inline-block mb-4">
             {wordInfo.sampleSentence}
           </p>
         )}
 
         {/* ── 5 attempt dots ─────────────────────────────────────── */}
-        <div className="bg-white/50 rounded-[20px] py-3 px-2">
+        <div className="bg-surface-raised rounded-[var(--radius-lg)] py-3 px-2">
           <p className="text-xs text-ink-muted mb-2 font-semibold">
             {filledCount === 0
-              ? "5번 연습해봐요!"
+              ? "5번 연습해봐요"
               : allFilled
-              ? hasCorrectDot ? "완벽해요! 🌟" : "잘 했어요! 💪"
+              ? hasCorrectDot ? "완벽해요!" : "잘 했어요!"
               : `${filledCount}번째 도전 중...`}
           </p>
           <AttemptDots dots={dots} allCorrect={allFilled && hasCorrectDot} />
@@ -446,11 +444,11 @@ export function SessionPracticeClient({
       {/* ── Syllable practice guide ──────────────────────────────────── */}
       {filledCount === 0 && currentWord.length > 1 && (
         <BubbleCard color="mint" padding="sm">
-          <p className="text-xs font-semibold text-ink mb-2">🎯 단계별 연습 팁</p>
+          <p className="text-xs font-semibold text-ink mb-2">단계별 연습 팁</p>
           <div className="flex items-center gap-2 flex-wrap">
             {[...currentWord].map((syllable, i) => (
               <span key={i} className="flex items-center gap-1">
-                <span className="bg-white rounded-full px-3 py-1 font-black text-ink text-lg shadow-sm">
+                <span className="bg-surface-raised rounded-full px-3 py-1 font-black text-ink text-lg">
                   {syllable}
                 </span>
                 {i < currentWord.length - 1 && (
@@ -459,12 +457,12 @@ export function SessionPracticeClient({
               </span>
             ))}
             <span className="text-leaf font-bold">→</span>
-            <span className="bg-leaf text-white rounded-full px-3 py-1 font-black text-lg shadow-sm">
+            <span className="bg-leaf text-white rounded-full px-3 py-1 font-black text-lg">
               {currentWord}
             </span>
           </div>
           <p className="text-xs text-ink-muted mt-2">
-            음절 하나씩 → 이어서 전체 단어!
+            음절 하나씩 → 이어서 전체 단어
           </p>
         </BubbleCard>
       )}
@@ -483,7 +481,7 @@ export function SessionPracticeClient({
         /* ── Parent input ───────────────────────────────────────────── */
         <BubbleCard>
           <p className="text-sm font-semibold text-ink mb-1">
-            👂 아이가 어떻게 발음했나요?
+            아이가 어떻게 발음했나요?
           </p>
           <p className="text-xs text-ink-muted mb-3">
             귀로 들은 대로 한글로 입력해주세요 ({filledCount}/{MAX_ATTEMPTS}번 시도)
@@ -494,11 +492,12 @@ export function SessionPracticeClient({
             onChange={(e) => { setHeardWord(e.target.value); setInputError(""); }}
             onKeyDown={(e) => e.key === "Enter" && analyze()}
             placeholder={`예: ${currentWord}`}
-            className="w-full rounded-[16px] border-2 border-line bg-surface px-4 py-3 text-ink text-lg font-semibold placeholder-ink-subtle focus:border-apricot focus:outline-none mb-3"
+            className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] mb-3"
           />
           {inputError && (
-            <div className="bg-danger-soft border border-danger rounded-xl px-4 py-3 mb-3">
-              <p className="text-sm text-danger font-bold text-center whitespace-pre-line">🚨 {inputError}</p>
+            <div className="bg-danger-soft rounded-[var(--radius-lg)] px-4 py-3 mb-3 flex items-start gap-2">
+              <CircleAlert className="w-5 h-5 text-danger shrink-0" strokeWidth={1.75} aria-hidden />
+              <p className="text-sm text-danger font-bold whitespace-pre-line">{inputError}</p>
             </div>
           )}
           <BubbleButton
@@ -508,19 +507,23 @@ export function SessionPracticeClient({
             size="md"
             className="w-full"
           >
-            {loading ? <LoadingSpinner size="sm" /> : `분석하기 🔍 (${MAX_ATTEMPTS - filledCount}회 남음)`}
+            {loading ? <LoadingSpinner size="sm" /> : `분석하기 (${MAX_ATTEMPTS - filledCount}회 남음)`}
           </BubbleButton>
         </BubbleCard>
       )}
 
       {/* ── Latest analysis result (below input) ────────────────────── */}
       {result && !allFilled && (
-        <div className="space-y-3 animate-bounce-in">
+        <div className="space-y-3">
           {/* Correct / Wrong */}
           <BubbleCard color={result.isCorrect ? "mint" : "peach"} className="text-center">
-            <div className="text-3xl mb-1">{result.isCorrect ? "🌟" : "💪"}</div>
+            <div className="flex justify-center mb-1">
+              {result.isCorrect
+                ? <Check className="w-6 h-6 text-leaf" strokeWidth={1.75} aria-hidden />
+                : <RotateCcw className="w-6 h-6 text-apricot-strong" strokeWidth={1.75} aria-hidden />}
+            </div>
             <h3 className="text-lg font-black text-ink mb-1">
-              {result.isCorrect ? "정확해요!" : "한 번 더!"}
+              {result.isCorrect ? "정확해요!" : "한 번 더"}
             </h3>
             <div className="flex items-center justify-center gap-2 text-sm text-ink-muted">
               <span>목표: <strong className="text-ink">{result.targetWord}</strong></span>
@@ -535,7 +538,7 @@ export function SessionPracticeClient({
               <p className="font-semibold text-ink mb-3">발음 오류 분석</p>
               <div className="space-y-2">
                 {result.errors.map((err: PhonemeError, i: number) => (
-                  <div key={i} className="flex items-center gap-3 p-3 bg-apricot-soft rounded-2xl">
+                  <div key={i} className="flex items-center gap-3 p-3 bg-apricot-soft rounded-[var(--radius-lg)]">
                     <div className="flex gap-1">
                       <PastelBadge color="pink">{err.targetPhoneme}</PastelBadge>
                       <span className="text-ink-muted">→</span>
@@ -553,7 +556,6 @@ export function SessionPracticeClient({
           {/* AI Guidance */}
           <BubbleCard color="lavender">
             <div className="flex items-start gap-3">
-              <span className="text-2xl">🧠</span>
               <div className="flex-1">
                 <p className="font-semibold text-ink mb-1 text-sm">AI 선생님 처방전</p>
                 {guidanceLoading ? (
@@ -561,7 +563,7 @@ export function SessionPracticeClient({
                     <div className="h-3 bg-sky-soft rounded-full animate-pulse w-full" />
                     <div className="h-3 bg-sky-soft rounded-full animate-pulse w-4/5" />
                     <div className="h-3 bg-sky-soft rounded-full animate-pulse w-3/5" />
-                    <p className="text-[10px] text-ink-muted mt-1">처방전 작성 중...</p>
+                    <p className="text-xs text-ink-muted mt-1">처방전 작성 중...</p>
                   </div>
                 ) : (
                   <p className="text-sm text-ink leading-relaxed whitespace-pre-line">
@@ -575,10 +577,10 @@ export function SessionPracticeClient({
           {/* Articulation guides */}
           {result.articulationGuides.length > 0 && (
             <BubbleCard>
-              <p className="font-semibold text-ink mb-3">💋 입 모양 가이드</p>
+              <p className="font-semibold text-ink mb-3">입 모양 가이드</p>
               <div className="space-y-2">
                 {result.articulationGuides.map((guide, i) => (
-                  <div key={i} className="flex items-start gap-3 p-3 bg-leaf-soft rounded-2xl">
+                  <div key={i} className="flex items-start gap-3 p-3 bg-leaf-soft rounded-[var(--radius-lg)]">
                     <PastelBadge color="mint" className="flex-shrink-0">{guide.phoneme}</PastelBadge>
                     <p className="text-sm text-ink">{guide.tipText}</p>
                   </div>
@@ -590,7 +592,9 @@ export function SessionPracticeClient({
           {/* Bookmark + skip */}
           <div className="flex gap-3">
             <BubbleButton variant="white" onClick={toggleBookmark} className="flex-1">
-              {isBookmarked ? "⭐ 저장됨" : "☆ 보관함"}
+              {isBookmarked
+                ? <><Star className="w-5 h-5 text-apricot-strong" fill="currentColor" strokeWidth={1.75} aria-hidden />저장됨</>
+                : <><Star className="w-5 h-5" strokeWidth={1.75} aria-hidden />보관함</>}
             </BubbleButton>
             <BubbleButton variant="ghost" onClick={nextWord} className="flex-1 text-ink-muted">
               이 단어 건너뛰기 →
@@ -607,7 +611,7 @@ export function SessionPracticeClient({
               <p className="font-semibold text-ink mb-3">마지막 발음 분석</p>
               <div className="space-y-2">
                 {result.errors.map((err: PhonemeError, i: number) => (
-                  <div key={i} className="flex items-center gap-3 p-3 bg-apricot-soft rounded-2xl">
+                  <div key={i} className="flex items-center gap-3 p-3 bg-apricot-soft rounded-[var(--radius-lg)]">
                     <div className="flex gap-1">
                       <PastelBadge color="pink">{err.targetPhoneme}</PastelBadge>
                       <span className="text-ink-muted">→</span>
@@ -623,7 +627,6 @@ export function SessionPracticeClient({
           )}
           <BubbleCard color="lavender">
             <div className="flex items-start gap-3">
-              <span className="text-2xl">🧠</span>
               <div className="flex-1">
                 <p className="font-semibold text-ink mb-1 text-sm">AI 선생님 처방전</p>
                 {guidanceLoading ? (
@@ -631,7 +634,7 @@ export function SessionPracticeClient({
                     <div className="h-3 bg-sky-soft rounded-full animate-pulse w-full" />
                     <div className="h-3 bg-sky-soft rounded-full animate-pulse w-4/5" />
                     <div className="h-3 bg-sky-soft rounded-full animate-pulse w-3/5" />
-                    <p className="text-[10px] text-ink-muted mt-1">처방전 작성 중...</p>
+                    <p className="text-xs text-ink-muted mt-1">처방전 작성 중...</p>
                   </div>
                 ) : (
                   <p className="text-sm text-ink leading-relaxed whitespace-pre-line">
@@ -643,7 +646,9 @@ export function SessionPracticeClient({
           </BubbleCard>
           <div className="flex gap-3">
             <BubbleButton variant="white" onClick={toggleBookmark} className="flex-1">
-              {isBookmarked ? "⭐ 저장됨" : "☆ 보관함"}
+              {isBookmarked
+                ? <><Star className="w-5 h-5 text-apricot-strong" fill="currentColor" strokeWidth={1.75} aria-hidden />저장됨</>
+                : <><Star className="w-5 h-5" strokeWidth={1.75} aria-hidden />보관함</>}
             </BubbleButton>
           </div>
         </div>

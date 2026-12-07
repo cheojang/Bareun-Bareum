@@ -6,6 +6,7 @@ import { getSelectedChildId } from "@/lib/child-cookie";
 import { getKSTEndOfDay } from "@/lib/kst-utils";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 /**
  * 오늘의 루틴 오케스트레이터 — 홈 "오늘의 루틴 시작" 진입점.
@@ -49,7 +50,7 @@ export default async function RoutinePage() {
   return (
     <div className="px-5 pt-10 max-w-lg mx-auto">
       <BubbleCard color="peach" className="text-center">
-        <p className="text-4xl mb-3">🌱</p>
+        <div className="mb-3"><SoriMascot size={72} /></div>
         <p className="font-bold text-ink text-lg mb-2">먼저 발음 분석을 해주세요</p>
         <p className="text-sm text-ink-muted leading-relaxed mb-5">
           {child.name}의 발음을 분석하면<br />
