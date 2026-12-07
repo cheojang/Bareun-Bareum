@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Info } from "lucide-react";
 
 export const metadata = {
   title: "이용약관 — 바른발음",
@@ -22,8 +23,11 @@ export default function TermsPage() {
       </div>
 
       {/* 핵심 고지 박스 */}
-      <div className="bg-apricot-soft border-l-4 border-apricot rounded-r-2xl px-5 py-4 mb-8">
-        <p className="font-bold text-sm text-ink mb-1">⚠️ 중요 안내 — 반드시 읽어주세요</p>
+      <div className="bg-surface-sunken rounded-[var(--radius-lg)] px-5 py-4 mb-8">
+        <p className="flex items-center gap-1.5 font-bold text-sm text-ink mb-1">
+          <Info className="w-5 h-5 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
+          중요 안내 — 반드시 읽어주세요
+        </p>
         <p className="text-sm text-ink-muted leading-relaxed">
           {SERVICE_NAME}은 <strong>가정에서의 언어 발달 보조 학습 도구</strong>입니다.
           의료기기·의료 서비스·언어재활 치료가 아니며, 전문 언어재활사의 진단·처방·치료를
@@ -167,13 +171,13 @@ export default function TermsPage() {
         </section>
 
         {/* 문의 */}
-        <section className="bg-surface-sunken rounded-2xl px-5 py-4">
+        <section className="bg-surface-sunken rounded-[var(--radius-lg)] px-5 py-4">
           <p className="font-bold text-sm mb-1">문의</p>
           <p className="text-ink-muted">이메일: <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a></p>
         </section>
 
         {/* 사업자 정보 (전자상거래법 제10조 필수 표시 사항) */}
-        <section className="bg-surface-sunken rounded-2xl px-5 py-4 text-xs text-ink-muted leading-relaxed">
+        <section className="bg-surface-sunken rounded-[var(--radius-lg)] px-5 py-4 text-xs text-ink-muted leading-relaxed">
           <p className="font-bold text-sm text-ink mb-1.5">사업자 정보</p>
           <p><BusinessInfoLines /></p>
         </section>

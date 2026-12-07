@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Camera, CircleAlert, PencilLine, UserRound } from "lucide-react";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 
@@ -100,29 +101,23 @@ export default function OnboardingPage() {
   }
 
   return (
-    <main
-      className="min-h-dvh flex flex-col items-center justify-center px-6 py-12"
-      style={{ background: "linear-gradient(160deg, #FFF5EE 0%, #F0FAF8 60%, #EDE9FE 100%)" }}
-    >
+    <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-12 bg-surface">
       <div className="text-center mb-8">
         <button
           type="button"
           onClick={() => setShowAvatarPicker(true)}
           className="relative inline-block mb-4 group"
         >
-          <div
-            className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center shadow-md transition-transform group-hover:scale-105"
-            style={{ backgroundColor: "#FFD4B8" }}
-          >
+          <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center bg-apricot-soft transition-transform group-hover:scale-105">
             {displayImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={displayImage} alt="아이 사진" className="w-full h-full object-cover" />
             ) : (
-              <span className="text-5xl">👶</span>
+              <UserRound className="w-12 h-12 text-apricot-strong" strokeWidth={1.75} aria-hidden />
             )}
           </div>
-          <div className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-apricot border-2 border-white flex items-center justify-center text-on-apricot text-xs font-bold shadow">
-            ✏️
+          <div className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-apricot border-2 border-surface flex items-center justify-center text-on-apricot">
+            <PencilLine className="w-4 h-4" strokeWidth={1.75} aria-hidden />
           </div>
         </button>
         <p className="text-xs text-ink-subtle mb-3">
@@ -153,7 +148,7 @@ export default function OnboardingPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="별명이나 이름을 등록해주세요"
-              className="w-full rounded-[16px] border-2 border-line bg-white px-4 py-3 text-ink placeholder-ink-subtle focus:border-apricot focus:outline-none transition-colors"
+              className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               maxLength={20}
             />
           </div>
@@ -168,15 +163,13 @@ export default function OnboardingPage() {
                   key={g}
                   type="button"
                   onClick={() => setGender(gender === g ? "" : g)}
-                  className={`flex-1 py-3 rounded-[16px] border-2 font-bold text-sm transition-colors ${
+                  className={`flex-1 h-11 rounded-[var(--radius-md)] border font-bold text-sm transition-colors ${
                     gender === g
-                      ? g === "남아"
-                        ? "bg-[#EEF3FF] border-[#8B7EFF] text-sky-strong"
-                        : "bg-[#FFF0F5] border-[#FF8AB0] text-[#FF8AB0]"
-                      : "bg-white border-line text-ink-muted"
+                      ? "bg-apricot-soft border-apricot-strong text-apricot-strong"
+                      : "bg-surface-raised border-line-strong text-ink-muted"
                   }`}
                 >
-                  {g === "남아" ? "👦 남아" : "👧 여아"}
+                  {g}
                 </button>
               ))}
             </div>
@@ -191,12 +184,15 @@ export default function OnboardingPage() {
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
               max={today}
-              className="w-full rounded-[16px] border-2 border-line bg-white px-4 py-3 text-ink focus:border-apricot focus:outline-none transition-colors"
+              className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
             />
           </div>
 
           {error && (
-            <p className="text-sm text-red-500 text-center">{error}</p>
+            <p className="text-sm text-danger text-center">
+              <CircleAlert className="inline-block w-4 h-4 mr-1 -mt-0.5 align-middle" strokeWidth={1.75} aria-hidden />
+              {error}
+            </p>
           )}
 
           <BubbleButton
@@ -206,7 +202,7 @@ export default function OnboardingPage() {
             disabled={loading}
             className="w-full mt-2"
           >
-            {loading ? "저장 중..." : "시작하기 🎉"}
+            {loading ? "저장 중..." : "시작하기"}
           </BubbleButton>
         </form>
       </BubbleCard>
@@ -218,7 +214,7 @@ export default function OnboardingPage() {
           onClick={() => setShowAvatarPicker(false)}
         >
           <div
-            className="bg-white rounded-t-2xl w-full max-w-sm p-5 pb-10"
+            className="bg-surface-raised rounded-t-[var(--radius-xl)] shadow-[var(--shadow-float)] w-full max-w-sm p-5 pb-10"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-center font-bold text-ink text-base mb-4">캐릭터 선택</h3>
@@ -232,27 +228,28 @@ export default function OnboardingPage() {
                 >
                   <div className={`w-14 h-14 rounded-full overflow-hidden ring-2 transition-all ${
                     selectedAvatar === p.path && !photoPreview
-                      ? "ring-[#FF9B7B] scale-105"
-                      : "ring-transparent group-hover:ring-[#FFD4B8]"
+                      ? "ring-apricot-strong scale-105"
+                      : "ring-transparent group-hover:ring-line-strong"
                   }`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.path} alt={p.label} className="w-full h-full object-cover" />
                   </div>
-                  <span className="text-[10px] text-ink-muted">{p.label}</span>
+                  <span className="text-xs text-ink-muted">{p.label}</span>
                 </button>
               ))}
             </div>
             <button
               type="button"
               onClick={() => { setShowAvatarPicker(false); fileInputRef.current?.click(); }}
-              className="w-full py-2.5 rounded-xl border border-line text-sm text-ink-muted hover:bg-[#FFF5F0] transition-colors mb-2"
+              className="w-full h-11 flex items-center justify-center gap-2 rounded-[var(--radius-md)] border border-line-strong bg-surface-raised text-sm text-ink hover:bg-surface-sunken transition-colors mb-2"
             >
-              📷 직접 사진 업로드
+              <Camera className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+              직접 사진 업로드
             </button>
             <button
               type="button"
               onClick={() => setShowAvatarPicker(false)}
-              className="w-full py-2 text-xs text-ink-subtle"
+              className="w-full min-h-11 py-2 text-xs text-ink-muted"
             >
               나중에 설정할게요
             </button>

@@ -6,6 +6,7 @@ import { GooglePlayBillingButton } from "@/components/billing/GooglePlayBillingB
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { PREMIUM_MONTHLY_PRICE_LABEL } from "@/lib/billing";
 import Link from "next/link";
+import { Check, CircleAlert, Gift, X } from "lucide-react";
 
 interface Props {
   searchParams: Promise<{ failed?: string }>;
@@ -54,22 +55,16 @@ export default async function SubscribePage({ searchParams }: Props) {
     : 0;
 
   return (
-    <main
-      className="min-h-dvh flex flex-col px-6 py-12 max-w-lg mx-auto"
-      style={{ backgroundColor: "var(--color-bg-primary)" }}
-    >
+    <main className="min-h-dvh flex flex-col px-6 py-12 max-w-lg mx-auto bg-surface">
       <div className="text-center mb-8">
-        <div className="text-5xl mb-3">✨</div>
         <h2 className="text-3xl font-black text-ink">프리미엄으로 업그레이드</h2>
-        <p className="text-ink-muted mt-2">아이의 발음 교정을 더 효과적으로!</p>
+        <p className="text-ink-muted mt-2">아이의 발음 교정을 더 효과적으로</p>
       </div>
 
       {/* 결제 실패 안내 */}
       {failed === "1" && (
-        <div
-          className="rounded-2xl px-4 py-3 text-sm text-center mb-4"
-          style={{ backgroundColor: "#FFF0F0", border: "1.5px solid #FFBBBB", color: "#D05050" }}
-        >
+        <div className="flex items-center justify-center gap-1.5 rounded-[var(--radius-md)] bg-danger-soft text-danger px-4 py-3 text-sm text-center mb-4">
+          <CircleAlert className="w-5 h-5 flex-shrink-0" strokeWidth={1.75} aria-hidden />
           결제가 취소되었거나 실패했어요. 다시 시도해주세요.
         </div>
       )}
@@ -77,7 +72,6 @@ export default async function SubscribePage({ searchParams }: Props) {
       {/* 이미 프리미엄 활성 */}
       {isPremiumActive && (
         <BubbleCard color="mint" className="mb-4 text-center">
-          <p className="text-2xl mb-2">✨</p>
           <p className="font-bold text-ink mb-1">이미 프리미엄이에요!</p>
           {subscription?.currentPeriodEnd && (
             <p className="text-sm text-leaf">
@@ -92,10 +86,7 @@ export default async function SubscribePage({ searchParams }: Props) {
 
       {/* 취소됐지만 기간 내 */}
       {isCancelledButActive && (
-        <div
-          className="rounded-2xl px-4 py-3 text-sm text-center mb-4"
-          style={{ backgroundColor: "#FFF5EE", border: "1.5px solid #FFD4B8" }}
-        >
+        <div className="rounded-[var(--radius-md)] bg-apricot-soft px-4 py-3 text-sm text-center mb-4">
           <p className="font-bold text-ink mb-0.5">구독이 취소되었어요</p>
           <p className="text-ink-muted">
             {new Date(subscription!.currentPeriodEnd!).toLocaleDateString("ko-KR")}까지 프리미엄 이용 가능해요
@@ -105,12 +96,10 @@ export default async function SubscribePage({ searchParams }: Props) {
 
       {/* 체험 중 안내 */}
       {trialActive && !isPremiumActive && (
-        <div
-          className="rounded-2xl px-4 py-3 text-sm text-center mb-4"
-          style={{ backgroundColor: "#F0FAF8", border: "1.5px solid #A8D8CF" }}
-        >
+        <div className="rounded-[var(--radius-md)] bg-leaf-soft px-4 py-3 text-sm text-center mb-4">
           <p className="font-semibold text-leaf">
-            🎁 체험 {trialDaysLeft}일 남음 — 지금 등록하면 체험 기간 이후에도 계속 이용해요!
+            <Gift className="inline-block w-5 h-5 mr-1 -mt-0.5 align-middle" strokeWidth={1.75} aria-hidden />
+            체험 {trialDaysLeft}일 남음 — 지금 등록하면 체험 기간 이후에도 계속 이용해요!
           </p>
         </div>
       )}
@@ -118,7 +107,7 @@ export default async function SubscribePage({ searchParams }: Props) {
       {/* Plan cards */}
       <div className="space-y-4 mb-8">
         {/* Free */}
-        <BubbleCard color="peach">
+        <BubbleCard>
           <div className="flex items-center justify-between mb-3">
             <div>
               <p className="font-black text-ink text-lg">무료 플랜</p>
@@ -129,33 +118,33 @@ export default async function SubscribePage({ searchParams }: Props) {
             )}
           </div>
           <ul className="space-y-1 text-sm text-ink-muted">
-            <li>✅ AI 조음 분석 (월 10회)</li>
-            <li>✅ 단계별 반복 연습</li>
-            <li>✅ 종합 진단 보고서</li>
-            <li>❌ AI 분석 무제한</li>
+            <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />AI 조음 분석 (월 10회)</li>
+            <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />단계별 반복 연습</li>
+            <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />종합 진단 보고서</li>
+            <li className="flex items-center gap-2"><X className="w-5 h-5 text-ink-subtle flex-shrink-0" strokeWidth={1.75} aria-hidden />AI 분석 무제한</li>
           </ul>
         </BubbleCard>
 
         {/* Premium */}
-        <BubbleCard className="border-2 border-apricot">
+        <BubbleCard className="border-apricot!">
           <div className="flex items-center justify-between mb-3">
             <div>
               <p className="font-black text-ink text-lg">프리미엄 플랜</p>
               <p className="text-3xl font-black text-apricot-strong">월 {PREMIUM_MONTHLY_PRICE_LABEL}</p>
-              <p className="text-xs text-ink-subtle mt-0.5">매달 자동 결제 · 언제든 해지 가능</p>
+              <p className="text-xs text-ink-muted mt-0.5">매달 자동 결제 · 언제든 해지 가능</p>
             </div>
-            <PastelBadge color="peach">⭐ 추천</PastelBadge>
+            <PastelBadge color="peach">추천</PastelBadge>
           </div>
           <ul className="space-y-1 text-sm text-ink mb-4">
-            <li>✅ AI 조음 분석 무제한</li>
-            <li>✅ 단계별 반복 연습</li>
-            <li>✅ 종합 진단 보고서</li>
+            <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />AI 조음 분석 무제한</li>
+            <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />단계별 반복 연습</li>
+            <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />종합 진단 보고서</li>
           </ul>
 
           {isPremiumActive ? (
             <Link href="/dashboard/settings">
               <BubbleButton variant="peach" size="lg" className="w-full">
-                ✨ 프리미엄 이용 중
+                프리미엄 이용 중
               </BubbleButton>
             </Link>
           ) : (
@@ -163,7 +152,7 @@ export default async function SubscribePage({ searchParams }: Props) {
               <GooglePlayBillingButton userId={userId} />
               {/* 정기결제 사전 고지 (전자상거래법·다크패턴 규제) — 결제 버튼 바로 아래,
                   가입 전에 반드시 보이는 위치에 배치 */}
-              <p className="text-[11px] text-center text-ink-subtle mt-2 leading-relaxed">
+              <p className="text-xs text-center text-ink-muted mt-2 leading-relaxed">
                 구독 시 {PREMIUM_MONTHLY_PRICE_LABEL}이 결제되고, 이후 매달 같은 날 자동 결제돼요.
                 <br />결제와 해지는 구글 플레이 계정을 통해 처리돼요.
               </p>
@@ -173,9 +162,9 @@ export default async function SubscribePage({ searchParams }: Props) {
       </div>
 
       {/* 환불·청약철회 고지 (전자상거래법) */}
-      <div className="rounded-2xl px-5 py-4 mb-4" style={{ backgroundColor: "#FAFAF8", border: "1px solid #F0E8E0" }}>
+      <div className="rounded-[var(--radius-lg)] bg-surface-sunken px-5 py-4 mb-4">
         <p className="text-xs font-bold text-ink-muted mb-2">환불 및 정기결제 안내</p>
-        <ul className="text-[11px] text-ink-muted leading-relaxed space-y-1">
+        <ul className="text-xs text-ink-muted leading-relaxed space-y-1">
           <li>· 매달 자동 결제되는 정기구독이며, 구글 플레이에 등록된 결제수단으로 청구됩니다.</li>
           <li>· 결제·환불·해지는 <strong>구글 플레이(Google Play)</strong>를 통해 처리되며, 구글의 환불 정책이 적용됩니다.</li>
           <li>· 해지는 설정 → 구독 관리, 또는 플레이 스토어 → 결제 및 구독 → 정기 결제에서 가능합니다.</li>
@@ -184,7 +173,7 @@ export default async function SubscribePage({ searchParams }: Props) {
         </ul>
       </div>
 
-      <p className="text-xs text-ink-subtle text-center leading-relaxed">
+      <p className="text-xs text-ink-muted text-center leading-relaxed">
         구독은 결제 즉시 시작되며, 해지 전까지 매달 자동으로 연장됩니다.
       </p>
     </main>

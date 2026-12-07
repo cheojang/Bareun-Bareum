@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Check } from "lucide-react";
 
 export const metadata = {
   title: "개인정보 처리방침 — 바른발음",
@@ -22,13 +23,13 @@ export default function PrivacyPage() {
       </div>
 
       {/* 요약 박스 */}
-      <div className="bg-leaf-soft border-l-4 border-line rounded-r-2xl px-5 py-4 mb-8">
-        <p className="font-bold text-sm mb-2">🔒 개인정보 처리 요약</p>
+      <div className="bg-sky-soft rounded-[var(--radius-lg)] px-5 py-4 mb-8">
+        <p className="font-bold text-sm mb-2">개인정보 처리 요약</p>
         <ul className="text-sm text-ink-muted space-y-1">
-          <li>✔ 수집 정보: 이메일, 아이 닉네임·생년월일(선택)·사진(선택), 발음 연습 기록</li>
-          <li>✔ 제3자 제공: 없음 / AI 분석을 위해 Google(미국)에 일부 데이터 처리 위탁 (제6조)</li>
-          <li>✔ 보유 기간: 회원 탈퇴 후 30일 이내 삭제</li>
-          <li>✔ 아동 정보: 법정대리인(보호자)이 직접 입력·동의하며 보호자 계정 하에 관리</li>
+          <li className="flex gap-2"><Check className="w-5 h-5 mt-px text-sky-strong flex-shrink-0" strokeWidth={1.75} aria-hidden /><span>수집 정보: 이메일, 아이 닉네임·생년월일(선택)·사진(선택), 발음 연습 기록</span></li>
+          <li className="flex gap-2"><Check className="w-5 h-5 mt-px text-sky-strong flex-shrink-0" strokeWidth={1.75} aria-hidden /><span>제3자 제공: 없음 / AI 분석을 위해 Google(미국)에 일부 데이터 처리 위탁 (제6조)</span></li>
+          <li className="flex gap-2"><Check className="w-5 h-5 mt-px text-sky-strong flex-shrink-0" strokeWidth={1.75} aria-hidden /><span>보유 기간: 회원 탈퇴 후 30일 이내 삭제</span></li>
+          <li className="flex gap-2"><Check className="w-5 h-5 mt-px text-sky-strong flex-shrink-0" strokeWidth={1.75} aria-hidden /><span>아동 정보: 법정대리인(보호자)이 직접 입력·동의하며 보호자 계정 하에 관리</span></li>
         </ul>
       </div>
 
@@ -53,7 +54,7 @@ export default function PrivacyPage() {
           <h2 className="font-bold text-base mb-2">제2조 (수집하는 개인정보 항목)</h2>
 
           <div className="space-y-3">
-            <div className="bg-surface-sunken rounded-xl px-4 py-3">
+            <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3">
               <p className="font-semibold mb-1">회원 정보 (필수)</p>
               <ul className="list-disc pl-4 space-y-1 text-ink-muted">
                 <li>이메일 주소 (소셜 로그인 시 OAuth 제공 정보)</li>
@@ -61,7 +62,7 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            <div className="bg-surface-sunken rounded-xl px-4 py-3">
+            <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3">
               <p className="font-semibold mb-1">서비스 이용 정보 (서비스 사용 시 자동 생성)</p>
               <ul className="list-disc pl-4 space-y-1 text-ink-muted">
                 <li>아이 닉네임 (실명 입력 불필요, 보호자가 임의 설정)</li>
@@ -73,7 +74,7 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            <div className="bg-surface-sunken rounded-xl px-4 py-3">
+            <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3">
               <p className="font-semibold mb-1">결제 정보 (유료 구독 시)</p>
               <ul className="list-disc pl-4 space-y-1 text-ink-muted">
                 <li>결제 수단 정보는 PG사(토스페이먼츠)가 직접 처리하며, 회사는 저장하지 않습니다.</li>
@@ -81,7 +82,7 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            <div className="bg-surface-sunken rounded-xl px-4 py-3">
+            <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3">
               <p className="font-semibold mb-1">자동 수집 정보</p>
               <ul className="list-disc pl-4 space-y-1 text-ink-muted">
                 <li>접속 로그 (IP 주소, 브라우저 종류, 접속 시간)</li>
@@ -200,7 +201,7 @@ export default function PrivacyPage() {
           <p className="mb-2 text-ink-muted">
             AI 발음 분석을 위해 아래와 같이 일부 데이터가 국외로 이전·처리됩니다.
           </p>
-          <div className="bg-surface-sunken rounded-xl px-4 py-3 text-ink-muted space-y-1 text-xs">
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-xs">
             <p><span className="font-semibold text-ink">이전받는 자:</span> Google LLC (Gemini API)</p>
             <p><span className="font-semibold text-ink">이전 국가:</span> 미국</p>
             <p><span className="font-semibold text-ink">이전 항목:</span> 목표 단어, 보호자가 입력한 아이 발음 텍스트, 오류 유형, 아이 연령(생년월일에서 산출한 나이 — 생년월일 자체는 전송하지 않음)</p>
@@ -253,7 +254,7 @@ export default function PrivacyPage() {
         {/* 제10조 */}
         <section>
           <h2 className="font-bold text-base mb-2">제10조 (개인정보 보호책임자)</h2>
-          <div className="bg-surface-sunken rounded-xl px-4 py-3 text-ink-muted">
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted">
             <p><span className="font-semibold text-ink">개인정보 보호책임자:</span> {CEO_NAME} ({COMPANY_NAME} 대표)</p>
             <p><span className="font-semibold text-ink">이메일:</span>{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>
@@ -268,7 +269,7 @@ export default function PrivacyPage() {
         {/* 사업자 정보 (전자상거래법 제10조 필수 표시 사항) */}
         <section>
           <h2 className="font-bold text-base mb-2">사업자 정보</h2>
-          <div className="bg-surface-sunken rounded-xl px-4 py-3 text-xs text-ink-muted leading-relaxed">
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-xs text-ink-muted leading-relaxed">
             <p><BusinessInfoLines /></p>
           </div>
         </section>

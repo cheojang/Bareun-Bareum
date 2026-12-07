@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Check, ChartNoAxesColumn, ClipboardList, RotateCcw, Search, Smartphone, Stethoscope, Target, type LucideIcon } from "lucide-react";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { SoriMascot, SoriLogo } from "@/components/ui/SoriMascot";
@@ -20,16 +21,16 @@ const BUILD_TIME = new Intl.DateTimeFormat("ko-KR", {
 
 export default function LandingPage() {
   return (
-    <main className="min-h-dvh flex flex-col bg-white">
+    <main className="min-h-dvh flex flex-col bg-surface">
 
       {/* ── Header ─────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-line/50">
+      <header className="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-line/50">
         <div className="max-w-5xl mx-auto flex items-center justify-between px-6 py-3">
           <div className="flex items-center gap-2.5">
             <SoriLogo size={36} />
             <div>
               <span className="text-lg font-black text-ink leading-none block">바른발음</span>
-              <span className="text-[9px] text-ink-muted font-semibold tracking-wide">AI 발음 홈케어</span>
+              <span className="text-xs text-ink-muted font-semibold tracking-wide">AI 발음 홈케어</span>
             </div>
           </div>
           <Link
@@ -42,12 +43,9 @@ export default function LandingPage() {
       </header>
 
       {/* ── Hero ───────────────────────────────────────────────────────── */}
-      <section
-        className="px-6 py-16 md:py-24 text-center"
-        style={{ background: "linear-gradient(180deg, #FFF5EE 0%, #FFFFFF 100%)" }}
-      >
+      <section className="px-6 py-16 md:py-24 text-center bg-surface">
         <div className="max-w-2xl mx-auto">
-          <div className="animate-float mb-8">
+          <div className="mb-8">
             <SoriMascot size={130} variant="full" animated />
           </div>
           <p className="text-sm font-bold text-apricot-strong mb-3 tracking-wider">
@@ -62,7 +60,7 @@ export default function LandingPage() {
             지금 이 순간, 손안의 앱으로 바로 교정하세요.
           </p>
           <Link href="/login">
-            <BubbleButton size="lg" variant="peach" className="shadow-lg shadow-[#FFB38A]/25">
+            <BubbleButton size="lg" variant="peach">
               시작하기
             </BubbleButton>
           </Link>
@@ -82,19 +80,15 @@ export default function LandingPage() {
           </h2>
           <div className="grid gap-4">
             <PainCard
-              emoji="😟"
               text="아이가 '사과'를 '다과'로 말하는데, 그냥 지켜만 봐도 되는 걸까요?"
             />
             <PainCard
-              emoji="💸"
               text="언어치료센터에 다니고 싶은데, 1회 6만원이면 매주 가기 부담돼요..."
             />
             <PainCard
-              emoji="⏰"
               text="센터는 주 1~2회뿐인데, 나머지 5일은 어떻게 연습하죠?"
             />
             <PainCard
-              emoji="🤷"
               text="틀린 발음을 그 자리에서 고쳐주고 싶은데, 방법을 모르겠어요"
             />
           </div>
@@ -104,35 +98,23 @@ export default function LandingPage() {
       {/* ── 즉시 교정의 중요성 ─────────────────────────────────────────── */}
       <section className="px-6 py-16">
         <div className="max-w-2xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center gap-8">
-            <div className="flex-1">
-              <p className="text-sm font-bold text-leaf mb-2">왜 즉시 교정이 중요할까요?</p>
-              <h2 className="text-2xl font-black text-ink mb-6 leading-tight">
-                발음은 틀린 순간<br />바로잡아야 해요
-              </h2>
-              <div className="space-y-5">
-                <TimelineItem
-                  icon="⚡"
-                  title="잘못된 발음은 빠르게 굳어져요"
-                  desc="반복될수록 뇌가 틀린 패턴을 정답으로 기억해요. 조기 교정이 핵심이에요."
-                />
-                <TimelineItem
-                  icon="🏥"
-                  title="센터는 주 1~2회, 나머지 5일은?"
-                  desc="센터 방문 사이 연습이 없으면 효과가 반감돼요. 매일의 꾸준한 연습이 중요해요."
-                />
-                <TimelineItem
-                  icon="📱"
-                  title="손안의 앱으로 매일 교정"
-                  desc="밥 먹다가, 놀이하다가 — 틀린 발음이 들리면 바로 분석하고 올바른 연습법을 확인하세요."
-                />
-              </div>
-            </div>
-            <div className="flex-shrink-0 hidden md:block">
-              <div className="w-52 h-52 rounded-3xl bg-apricot-soft shadow-lg flex items-center justify-center">
-                <SoriMascot size={130} variant="full" animated />
-              </div>
-            </div>
+          <p className="text-sm font-bold text-leaf mb-2">왜 즉시 교정이 중요할까요?</p>
+          <h2 className="text-2xl font-black text-ink mb-6 leading-tight">
+            발음은 틀린 순간<br />바로잡아야 해요
+          </h2>
+          <div className="space-y-5">
+            <TimelineItem
+              title="잘못된 발음은 빠르게 굳어져요"
+              desc="반복될수록 뇌가 틀린 패턴을 정답으로 기억해요. 조기 교정이 핵심이에요."
+            />
+            <TimelineItem
+              title="센터는 주 1~2회, 나머지 5일은?"
+              desc="센터 방문 사이 연습이 없으면 효과가 반감돼요. 매일의 꾸준한 연습이 중요해요."
+            />
+            <TimelineItem
+              title="손안의 앱으로 매일 교정"
+              desc="밥 먹다가, 놀이하다가 — 틀린 발음이 들리면 바로 분석하고 올바른 연습법을 확인하세요."
+            />
           </div>
         </div>
       </section>
@@ -147,19 +129,16 @@ export default function LandingPage() {
           <div className="grid gap-6 md:grid-cols-3">
             <StepCard
               step={1}
-              emoji="👂"
               title="듣고 바로 입력"
               desc="아이가 말할 때 틀린 발음을 바로 입력하세요. 부모의 귀가 가장 정확해요."
             />
             <StepCard
               step={2}
-              emoji="🤖"
               title="AI 즉시 분석"
               desc="한국어 음운 분석 AI가 자주 틀리는 발음만 핀셋처럼 콕 집어 맞춤 교정법을 알려드려요."
             />
             <StepCard
               step={3}
-              emoji="🎮"
               title="놀이처럼 연습"
               desc="게임형 반복 연습으로 발음 자체는 물론, 같은 소리가 들어간 다른 단어까지 자연스럽게 함께 익혀요."
             />
@@ -177,23 +156,23 @@ export default function LandingPage() {
 
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             {/* 센터 */}
-            <BubbleCard className="text-center border-2 border-line">
+            <BubbleCard className="text-center">
               <p className="text-sm text-ink-muted mb-2">일반 언어치료센터</p>
               <p className="text-3xl font-black text-ink">60,000원</p>
               <p className="text-xs text-ink-muted mt-1">1회 방문 평균 비용</p>
-              <div className="h-[1px] bg-surface-sunken my-4" />
+              <div className="h-px bg-line my-4" />
               <div className="space-y-2 text-left">
-                <CompareItem icon="📅" text="주 1~2회 방문" muted />
-                <CompareItem icon="💰" text="월 24~48만원" muted />
-                <CompareItem icon="🚗" text="예약 & 이동 필요" muted />
-                <CompareItem icon="⏳" text="방문일 외 연습 어려움" muted />
+                <CompareItem text="주 1~2회 방문" muted />
+                <CompareItem text="월 24~48만원" muted />
+                <CompareItem text="예약 & 이동 필요" muted />
+                <CompareItem text="방문일 외 연습 어려움" muted />
               </div>
             </BubbleCard>
 
             {/* 바른발음 */}
-            <BubbleCard color="peach" className="text-center border-2 border-apricot/30 relative">
+            <BubbleCard color="peach" className="text-center relative">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                <span className="bg-apricot text-[#5A3A1E] text-[10px] font-black px-3 py-1 rounded-full shadow-md">
+                <span className="bg-apricot text-on-apricot text-xs font-bold px-3 py-1 rounded-full">
                   추천
                 </span>
               </div>
@@ -201,10 +180,10 @@ export default function LandingPage() {
               <LandingPrice />
               <div className="h-[1px] bg-apricot/20 my-4" />
               <div className="space-y-2 text-left">
-                <CompareItem icon="✅" text="매일 무제한 연습" />
-                <CompareItem icon="✅" text="1년 내내 이용해도 센터 1회 비용 수준" />
-                <CompareItem icon="✅" text="언제 어디서나 즉시 분석" />
-                <CompareItem icon="✅" text="자주 틀리는 발음만 핀셋처럼 콕 집는 AI 맞춤 훈련" />
+                <CompareItem text="매일 무제한 연습" />
+                <CompareItem text="1년 내내 이용해도 센터 1회 비용 수준" />
+                <CompareItem text="언제 어디서나 즉시 분석" />
+                <CompareItem text="자주 틀리는 발음만 핀셋처럼 콕 집는 AI 맞춤 훈련" />
               </div>
             </BubbleCard>
           </div>
@@ -224,30 +203,36 @@ export default function LandingPage() {
             센터 상담 사이의 공백을 메워 효과를 높여줘요.
           </p>
 
-          <div className="bg-white rounded-3xl p-6 shadow-sm max-w-md mx-auto">
+          <div className="bg-surface-raised border border-line rounded-[var(--radius-lg)] p-6 max-w-md mx-auto">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-sky-soft flex items-center justify-center text-2xl flex-shrink-0">🏥</div>
+              <div className="w-12 h-12 rounded-[var(--radius-md)] bg-sky-soft text-sky-strong flex items-center justify-center flex-shrink-0">
+                <Stethoscope className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+              </div>
               <div className="text-left">
                 <p className="font-bold text-ink text-sm">센터 상담 (주 1~2회)</p>
-                <p className="text-[11px] text-ink-muted">전문가 진단 · 치료 방향 설정</p>
+                <p className="text-xs text-ink-muted">전문가 진단 · 치료 방향 설정</p>
               </div>
             </div>
             <div className="flex justify-center my-2">
               <span className="text-lg text-ink-muted">+</span>
             </div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-leaf-soft flex items-center justify-center text-2xl flex-shrink-0">📱</div>
+              <div className="w-12 h-12 rounded-[var(--radius-md)] bg-leaf-soft text-leaf flex items-center justify-center flex-shrink-0">
+                <Smartphone className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+              </div>
               <div className="text-left">
                 <p className="font-bold text-ink text-sm">바른발음 홈케어 (매일)</p>
-                <p className="text-[11px] text-ink-muted">배운 내용 복습 · 새 오류 즉시 교정</p>
+                <p className="text-xs text-ink-muted">배운 내용 복습 · 새 오류 즉시 교정</p>
               </div>
             </div>
-            <div className="h-[1px] bg-surface-sunken my-4" />
+            <div className="h-px bg-line my-4" />
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-apricot-soft flex items-center justify-center text-2xl flex-shrink-0">🎯</div>
+              <div className="w-12 h-12 rounded-[var(--radius-md)] bg-apricot-soft text-apricot-strong flex items-center justify-center flex-shrink-0">
+                <Target className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+              </div>
               <div className="text-left">
                 <p className="font-bold text-apricot-strong text-sm">꾸준한 연습 습관</p>
-                <p className="text-[11px] text-ink-muted">매일 연습으로 배운 내용을 잊지 않게 도와줘요</p>
+                <p className="text-xs text-ink-muted">매일 연습으로 배운 내용을 잊지 않게 도와줘요</p>
               </div>
             </div>
           </div>
@@ -262,10 +247,10 @@ export default function LandingPage() {
             발음 교정에 필요한<br />모든 것을 담았어요
           </h2>
           <div className="grid grid-cols-2 gap-4">
-            <FeatureCard emoji="🔍" title="AI 오류 분석" desc="한국어 음운 규칙 기반 정확한 오류 유형 분석" />
-            <FeatureCard emoji="📋" title="핀셋 맞춤 훈련법" desc="자주 틀리는 발음만 콕 집어 4단계 맞춤 훈련 처방전을 자동 생성" />
-            <FeatureCard emoji="📊" title="종합 리포트" desc="발음 발달 현황을 한눈에 파악" />
-            <FeatureCard emoji="🔄" title="복습 스케줄" desc="과학적 간격 반복으로 효과적 기억" />
+            <FeatureCard icon={Search} title="AI 오류 분석" desc="한국어 음운 규칙 기반 정확한 오류 유형 분석" />
+            <FeatureCard icon={ClipboardList} title="핀셋 맞춤 훈련법" desc="자주 틀리는 발음만 콕 집어 4단계 맞춤 훈련 처방전을 자동 생성" />
+            <FeatureCard icon={ChartNoAxesColumn} title="종합 리포트" desc="발음 발달 현황을 한눈에 파악" />
+            <FeatureCard icon={RotateCcw} title="복습 스케줄" desc="과학적 간격 반복으로 효과적 기억" />
             {/* 센터 연계 서비스 — 현재 미운영. 추후 재개 시 주석 해제
             <FeatureCard emoji="🏥" title="센터 연계" desc="치료사와 기록 공유 및 숙제 관리" /> */}
           </div>
@@ -273,13 +258,9 @@ export default function LandingPage() {
       </section>
 
       {/* ── Final CTA ──────────────────────────────────────────────────── */}
-      <section
-        className="px-6 py-20 text-center"
-        style={{ background: "linear-gradient(180deg, #FFFFFF 0%, #FFF5EE 100%)" }}
-      >
+      <section className="px-6 py-20 text-center bg-surface-sunken">
         <div className="max-w-lg mx-auto">
-          <SoriMascot size={100} variant="full" animated />
-          <h2 className="text-2xl md:text-3xl font-black text-ink mt-6 mb-4">
+          <h2 className="text-2xl md:text-3xl font-black text-ink mb-4">
             오늘 시작하면<br />내일부터 달라져요
           </h2>
           <p className="text-sm text-ink-muted leading-relaxed">
@@ -290,7 +271,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── Footer ─────────────────────────────────────────────────────── */}
-      <footer className="text-center py-8 px-5 border-t border-line bg-white">
+      <footer className="text-center py-8 px-5 border-t border-line bg-surface">
         <p className="text-xs text-ink-muted mb-3 leading-relaxed">
           바른발음은 학습 보조 도구이며 의료기기가 아닙니다.
         </p>
@@ -299,12 +280,12 @@ export default function LandingPage() {
           <Link href="/privacy" className="hover:underline">개인정보 처리방침</Link>
         </div>
         {/* 사업자 정보 (전자상거래법 제10조 필수 표시 사항 — PG 가맹점 심사 확인 대상) */}
-        <p className="text-[10px] text-ink-muted mt-4 leading-relaxed">
+        <p className="text-xs text-ink-muted mt-4 leading-relaxed">
           <BusinessInfoLines />
         </p>
 
         <p className="text-xs text-ink-muted mt-3">© 2026 바른발음</p>
-        <p className="text-[10px] text-ink-muted mt-1.5">
+        <p className="text-xs text-ink-muted mt-1.5">
           {APP_VERSION} · {BUILD_TIME} 배포
         </p>
       </footer>
@@ -314,25 +295,19 @@ export default function LandingPage() {
 
 // ─── Sub-Components ──────────────────────────────────────────────────────────
 
-function PainCard({ emoji, text }: { emoji: string; text: string }) {
+function PainCard({ text }: { text: string }) {
   return (
-    <BubbleCard className="flex items-center gap-4">
-      <span className="text-2xl flex-shrink-0">{emoji}</span>
+    <BubbleCard>
       <p className="text-sm text-ink leading-relaxed">{text}</p>
     </BubbleCard>
   );
 }
 
-function StepCard({ step, emoji, title, desc }: { step: number; emoji: string; title: string; desc: string }) {
+function StepCard({ step, title, desc }: { step: number; title: string; desc: string }) {
   return (
-    <div className="text-center">
-      <div className="relative inline-block mb-4">
-        <div className="w-20 h-20 rounded-full bg-white shadow-md flex items-center justify-center">
-          <span className="text-3xl">{emoji}</span>
-        </div>
-        <span className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-apricot text-[#5A3A1E] text-xs font-black flex items-center justify-center shadow-sm">
-          {step}
-        </span>
+    <div className="text-left">
+      <div className="mb-3 w-9 h-9 rounded-full bg-apricot-soft text-apricot-strong text-sm font-bold flex items-center justify-center">
+        {step}
       </div>
       <h3 className="font-black text-ink mb-2">{title}</h3>
       <p className="text-sm text-ink-muted leading-relaxed">{desc}</p>
@@ -340,33 +315,34 @@ function StepCard({ step, emoji, title, desc }: { step: number; emoji: string; t
   );
 }
 
-function TimelineItem({ icon, title, desc }: { icon: string; title: string; desc: string }) {
+function TimelineItem({ title, desc }: { title: string; desc: string }) {
   return (
-    <div className="flex gap-3">
-      <span className="text-xl flex-shrink-0 mt-0.5">{icon}</span>
-      <div>
-        <p className="font-bold text-ink text-sm mb-0.5">{title}</p>
-        <p className="text-xs text-ink-muted leading-relaxed">{desc}</p>
-      </div>
+    <div>
+      <p className="font-bold text-ink text-sm mb-0.5">{title}</p>
+      <p className="text-xs text-ink-muted leading-relaxed">{desc}</p>
     </div>
   );
 }
 
-function CompareItem({ icon, text, muted }: { icon: string; text: string; muted?: boolean }) {
+function CompareItem({ text, muted }: { text: string; muted?: boolean }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm flex-shrink-0">{icon}</span>
+      {muted ? (
+        <span className="w-1.5 h-1.5 mx-[7px] rounded-full bg-line-strong flex-shrink-0" aria-hidden />
+      ) : (
+        <Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />
+      )}
       <p className={`text-xs leading-relaxed ${muted ? "text-ink-muted" : "font-bold text-ink"}`}>{text}</p>
     </div>
   );
 }
 
-function FeatureCard({ emoji, title, desc }: { emoji: string; title: string; desc: string }) {
+function FeatureCard({ icon: Icon, title, desc }: { icon: LucideIcon; title: string; desc: string }) {
   return (
-    <BubbleCard padding="sm" className="text-center">
-      <span className="text-2xl block mb-2">{emoji}</span>
+    <BubbleCard padding="sm">
+      <Icon className="w-6 h-6 text-apricot-strong mb-2" strokeWidth={1.75} aria-hidden />
       <h3 className="font-bold text-ink text-sm mb-1">{title}</h3>
-      <p className="text-[11px] text-ink-muted leading-relaxed">{desc}</p>
+      <p className="text-xs text-ink-muted leading-relaxed">{desc}</p>
     </BubbleCard>
   );
 }

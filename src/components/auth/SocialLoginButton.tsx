@@ -10,8 +10,8 @@ export function SocialLoginButton({ provider }: SocialLoginButtonProps) {
   const configs = {
     google: {
       label: "Google로 계속하기",
-      bg: "bg-white hover:bg-gray-50",
-      border: "border-2 border-line",
+      bg: "bg-surface-raised hover:bg-surface-sunken",
+      border: "border border-line-strong",
       text: "text-ink",
       icon: (
         <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -25,7 +25,7 @@ export function SocialLoginButton({ provider }: SocialLoginButtonProps) {
     kakao: {
       label: "카카오로 계속하기",
       bg: "bg-[#FEE500] hover:bg-[#F5DC00]",
-      border: "border-2 border-[#FEE500]",
+      border: "border border-[#FEE500]",
       text: "text-[#191919]",
       icon: (
         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#191919">
@@ -43,7 +43,7 @@ export function SocialLoginButton({ provider }: SocialLoginButtonProps) {
       className={`
         w-full flex items-center justify-center gap-3
         ${config.bg} ${config.border} ${config.text}
-        rounded-full px-6 py-4 font-bold text-base
+        h-[52px] rounded-[var(--radius-md)] px-6 font-bold text-base
         bubble-btn transition-all
       `}
     >

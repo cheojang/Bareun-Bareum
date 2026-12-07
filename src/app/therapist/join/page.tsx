@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Check } from "lucide-react";
 import { SoriLogo } from "@/components/ui/SoriMascot";
 
 function TherapistJoinForm() {
@@ -47,10 +48,7 @@ function TherapistJoinForm() {
   }
 
   return (
-    <main
-      className="min-h-dvh flex flex-col items-center justify-center px-6 py-12"
-      style={{ background: "linear-gradient(160deg, #FFF5EE 0%, #F0FAF8 60%, #EDE9FE 100%)" }}
-    >
+    <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-12 bg-surface">
       <div className="text-center mb-8">
         <div className="flex items-center justify-center gap-2 mb-3">
           <SoriLogo size={40} />
@@ -60,13 +58,12 @@ function TherapistJoinForm() {
         <p className="text-sm text-ink-muted mt-1">센터 초대코드로 치료사 계정을 등록하세요</p>
       </div>
 
-      <div
-        className="w-full max-w-sm rounded-3xl p-6 space-y-4"
-        style={{ background: "white", boxShadow: "0 8px 32px rgba(255,179,138,0.15)", border: "1.5px solid #F0E8E0" }}
-      >
+      <div className="w-full max-w-sm rounded-[var(--radius-lg)] bg-surface-raised border border-line p-6 space-y-4">
         {success ? (
           <div className="text-center py-6 space-y-3">
-            <p className="text-4xl">🎉</p>
+            <div className="mx-auto w-12 h-12 rounded-full bg-leaf-soft text-leaf flex items-center justify-center">
+              <Check className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+            </div>
             <p className="font-bold text-ink">{success}</p>
             <p className="text-xs text-ink-muted">잠시 후 대시보드로 이동합니다...</p>
           </div>
@@ -79,7 +76,7 @@ function TherapistJoinForm() {
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value)}
                 placeholder="센터에서 받은 초대코드 입력"
-                className="w-full rounded-xl border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-apricot/40 font-mono tracking-wider"
+                className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors font-mono tracking-wider"
               />
             </div>
 
@@ -90,7 +87,7 @@ function TherapistJoinForm() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="홍길동"
-                className="w-full rounded-xl border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-apricot/40"
+                className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               />
             </div>
 
@@ -103,7 +100,7 @@ function TherapistJoinForm() {
                 value={license}
                 onChange={(e) => setLicense(e.target.value)}
                 placeholder="제 00000 호"
-                className="w-full rounded-xl border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-apricot/40"
+                className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               />
             </div>
 
@@ -116,12 +113,12 @@ function TherapistJoinForm() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="010-0000-0000"
-                className="w-full rounded-xl border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-apricot/40"
+                className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               />
             </div>
 
             {error && (
-              <p className="text-xs font-semibold text-red-500 bg-red-50 rounded-xl px-3 py-2">
+              <p className="text-xs font-semibold text-danger bg-danger-soft rounded-[var(--radius-md)] px-3 py-2">
                 {error}
               </p>
             )}
@@ -129,7 +126,7 @@ function TherapistJoinForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-apricot text-on-apricot font-bold py-3 text-sm disabled:opacity-50"
+              className="w-full h-[52px] rounded-[var(--radius-md)] bg-apricot text-on-apricot font-bold text-base hover:brightness-95 disabled:bg-surface-sunken disabled:text-ink-subtle disabled:cursor-not-allowed"
             >
               {submitting ? "등록 중..." : "치료사로 가입하기"}
             </button>

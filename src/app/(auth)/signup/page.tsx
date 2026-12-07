@@ -3,8 +3,10 @@
 import { useState, useRef, useEffect } from "react";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
+import { CircleAlert, Gift } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 type Step = "form" | "verify";
 
@@ -146,17 +148,16 @@ export default function SignupPage() {
   }
 
   return (
-    <main
-      className="min-h-dvh flex flex-col items-center justify-center px-6 py-12"
-      style={{ background: "linear-gradient(160deg, #FFF5EE 0%, #F0FAF8 60%, #EDE9FE 100%)" }}
-    >
+    <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-12 bg-surface">
       <div className="text-center mb-8">
-        <div className="text-6xl mb-3 animate-float inline-block">🐣</div>
+        <div className="mb-3 flex justify-center">
+          <SoriMascot size={72} />
+        </div>
         <h1 className="text-2xl font-black text-ink">
           {step === "form" ? "회원가입" : "이메일 인증"}
         </h1>
         <p className="text-sm text-ink-muted mt-1">
-          {step === "form" ? "바른발음과 함께 시작해요!" : `${email} 로 인증번호를 보냈어요`}
+          {step === "form" ? "바른발음과 함께 시작해요" : `${email} 로 인증번호를 보냈어요`}
         </p>
       </div>
 
@@ -166,8 +167,8 @@ export default function SignupPage() {
         {step === "form" && (
           <div className="space-y-4">
             {/* 가입 혜택 — 7일 프리미엄 체험 (USP) */}
-            <div className="flex items-center gap-3 bg-leaf-soft border border-line/50 rounded-xl px-4 py-3">
-              <span className="text-2xl flex-shrink-0">🎁</span>
+            <div className="flex items-center gap-3 bg-leaf-soft rounded-[var(--radius-md)] px-4 py-3">
+              <Gift className="w-6 h-6 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />
               <p className="text-xs text-ink leading-relaxed">
                 <span className="font-black text-leaf">가입하면 7일간 모든 기능 무료</span>
                 <br />AI 분석·단계별 연습·복습·리포트까지 결제 없이 체험해요
@@ -179,7 +180,7 @@ export default function SignupPage() {
               <input
                 type="text" value={name} onChange={(e) => setName(e.target.value)}
                 placeholder="부모님 이름"
-                className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
+                className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               />
             </div>
 
@@ -188,7 +189,7 @@ export default function SignupPage() {
               <input
                 type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                 placeholder="example@email.com"
-                className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
+                className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               />
             </div>
 
@@ -197,10 +198,10 @@ export default function SignupPage() {
               <input
                 type="password" value={password} onChange={(e) => setPassword(e.target.value)}
                 placeholder="8자 이상, 영문+숫자"
-                className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
+                className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               />
               {password.length > 0 && !pwLong && (
-                <p className="text-[11px] text-danger mt-1">8자 이상, 영문과 숫자를 포함해주세요</p>
+                <p className="text-xs text-danger mt-1">8자 이상, 영문과 숫자를 포함해주세요</p>
               )}
             </div>
 
@@ -210,40 +211,43 @@ export default function SignupPage() {
                 type="password" value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)}
                 placeholder="비밀번호를 다시 입력해주세요"
                 onKeyDown={(e) => e.key === "Enter" && handleSendCode()}
-                className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
+                className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               />
               {confirmPw.length > 0 && !pwMatch && (
-                <p className="text-[11px] text-danger mt-1">비밀번호가 일치하지 않아요</p>
+                <p className="text-xs text-danger mt-1">비밀번호가 일치하지 않아요</p>
               )}
             </div>
 
             {/* 약관 동의 */}
             <div className="pt-1 space-y-2">
-              <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:bg-[#FFE8D6] px-4 py-3 rounded-xl transition-colors">
+              <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:brightness-95 px-4 py-3 rounded-[var(--radius-md)] transition-colors">
                 <input
                   type="checkbox" checked={canSubmitForm}
                   onChange={(e) => { setTerms(e.target.checked); setPrivacy(e.target.checked); }}
-                  className="w-5 h-5 accent-[#FFB38A] flex-shrink-0"
+                  className="w-5 h-5 accent-apricot-strong flex-shrink-0"
                 />
                 <span className="text-sm font-bold text-ink">약관에 모두 동의합니다</span>
               </label>
-              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-xl hover:bg-surface-sunken transition-colors">
+              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-[var(--radius-md)] hover:bg-surface-sunken transition-colors">
                 <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)}
-                  className="w-4 h-4 accent-[#FFB38A] flex-shrink-0" />
+                  className="w-4 h-4 accent-apricot-strong flex-shrink-0" />
                 <span className="text-xs text-ink flex-1">이용약관 동의 <span className="text-apricot-strong">*</span></span>
-                <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[11px] text-apricot-strong hover:underline flex-shrink-0">보기</a>
+                <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-xs text-apricot-strong hover:underline flex-shrink-0">보기</a>
               </label>
-              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-xl hover:bg-surface-sunken transition-colors">
+              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-[var(--radius-md)] hover:bg-surface-sunken transition-colors">
                 <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)}
-                  className="w-4 h-4 accent-[#FFB38A] flex-shrink-0" />
+                  className="w-4 h-4 accent-apricot-strong flex-shrink-0" />
                 <span className="text-xs text-ink flex-1">개인정보 처리방침 동의 <span className="text-apricot-strong">*</span></span>
-                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[11px] text-apricot-strong hover:underline flex-shrink-0">보기</a>
+                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-xs text-apricot-strong hover:underline flex-shrink-0">보기</a>
               </label>
             </div>
 
             {error && (
-              <div className="bg-danger-soft border border-danger/30 rounded-xl px-4 py-3">
-                <p className="text-xs text-danger font-semibold">{error}</p>
+              <div className="bg-danger-soft rounded-[var(--radius-md)] px-4 py-3">
+                <p className="flex items-start gap-1.5 text-xs text-danger font-semibold">
+                  <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+                  {error}
+                </p>
               </div>
             )}
 
@@ -253,7 +257,7 @@ export default function SignupPage() {
               disabled={loading || !canSubmitForm}
               className="w-full"
             >
-              {loading ? "발송 중..." : "인증번호 받기 📧"}
+              {loading ? "발송 중..." : "인증번호 받기"}
             </BubbleButton>
           </div>
         )}
@@ -279,17 +283,20 @@ export default function SignupPage() {
                   onChange={(e) => handleCodeInput(idx, e.target.value)}
                   onKeyDown={(e) => handleCodeKeyDown(idx, e)}
                   className={`
-                    w-11 h-14 text-center text-2xl font-black rounded-2xl border-2 outline-none transition-all
-                    ${digit ? "border-apricot bg-apricot-soft text-apricot-strong" : "border-line bg-white text-ink"}
-                    focus:border-apricot focus:bg-apricot-soft
+                    w-11 h-14 text-center text-2xl font-black rounded-[var(--radius-md)] border outline-none transition-colors
+                    ${digit ? "border-apricot-strong bg-apricot-soft text-apricot-strong" : "border-line-strong bg-surface-raised text-ink"}
+                    focus:border-apricot-strong focus:shadow-[var(--focus-ring)]
                   `}
                 />
               ))}
             </div>
 
             {error && (
-              <div className="bg-danger-soft border border-danger/30 rounded-xl px-4 py-3">
-                <p className="text-xs text-danger font-semibold text-center">{error}</p>
+              <div className="bg-danger-soft rounded-[var(--radius-md)] px-4 py-3">
+                <p className="text-xs text-danger font-semibold text-center">
+                  <CircleAlert className="inline-block w-4 h-4 mr-1 -mt-0.5 align-middle" strokeWidth={1.75} aria-hidden />
+                  {error}
+                </p>
               </div>
             )}
 
@@ -299,7 +306,7 @@ export default function SignupPage() {
               disabled={loading || fullCode.length < 6}
               className="w-full"
             >
-              {loading ? "확인 중..." : "가입 완료 🎉"}
+              {loading ? "확인 중..." : "가입 완료"}
             </BubbleButton>
 
             {/* 재발송 + 이메일 수정 */}
@@ -311,7 +318,7 @@ export default function SignupPage() {
               >
                 {cooldown > 0 ? `재발송 (${cooldown}s)` : "인증번호 재발송"}
               </button>
-              <span className="text-[#F0E8E0]">|</span>
+              <span className="text-line">|</span>
               <button
                 onClick={() => { setStep("form"); setError(""); setCode(["","","","","",""]); }}
                 className="hover:text-apricot-strong transition-colors"

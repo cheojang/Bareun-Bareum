@@ -69,10 +69,10 @@ export function GooglePlayBillingButton({ userId }: Props) {
       <div className="space-y-2">
         <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="block">
           <BubbleButton variant="peach" size="lg" className="w-full">
-            ▶ 플레이 스토어에서 구독하기
+            플레이 스토어에서 구독하기
           </BubbleButton>
         </a>
-        <p className="text-[11px] text-center text-ink-muted leading-relaxed">
+        <p className="text-xs text-center text-ink-muted leading-relaxed">
           구독은 안드로이드 앱에서 진행돼요.
           <br />앱을 설치한 뒤 같은 계정으로 로그인하면 바로 이용할 수 있어요.
         </p>
@@ -136,7 +136,7 @@ export function GooglePlayBillingButton({ userId }: Props) {
       onClick={handleSubscribe}
       disabled={loading}
     >
-      {loading ? "결제 창 여는 중..." : "🎉 구독하고 시작하기"}
+      {loading ? "결제 창 여는 중..." : "구독하고 시작하기"}
     </BubbleButton>
   );
 }

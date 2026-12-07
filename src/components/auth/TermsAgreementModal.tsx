@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Info } from "lucide-react";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 
 interface TermsAgreementModalProps {
@@ -28,7 +29,7 @@ export function TermsAgreementModal({
 
   return (
     <div className="fixed inset-0 bg-black/40 z-50 flex items-end sm:items-center justify-center">
-      <div className="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 max-h-[90dvh] overflow-y-auto">
+      <div className="bg-surface-raised w-full sm:max-w-md rounded-t-[var(--radius-xl)] sm:rounded-[var(--radius-xl)] shadow-[var(--shadow-float)] p-6 sm:p-8 max-h-[90dvh] overflow-y-auto">
         {/* 헤더 */}
         <div className="mb-6">
           <h2 className="text-xl font-bold text-ink mb-2">약관 확인</h2>
@@ -38,9 +39,10 @@ export function TermsAgreementModal({
         </div>
 
         {/* 주의 박스 */}
-        <div className="bg-apricot-soft border-l-4 border-apricot rounded-r-lg px-4 py-3 mb-6">
-          <p className="text-xs font-bold text-ink mb-1">
-            ⚠️ 중요 안내
+        <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 mb-6">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-ink mb-1">
+            <Info className="w-4 h-4 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            중요 안내
           </p>
           <p className="text-xs text-ink-muted leading-relaxed">
             바른발음은 가정 학습 보조 도구이며, 의료 서비스가 아닙니다.
@@ -49,13 +51,13 @@ export function TermsAgreementModal({
         </div>
 
         {/* 전체 동의 */}
-        <div className="mb-4 pb-4 border-b-2 border-apricot/30">
-          <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:bg-[#FFE8D6] p-3 rounded-xl transition-colors">
+        <div className="mb-4 pb-4 border-b border-line">
+          <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:brightness-95 p-3 rounded-[var(--radius-md)] transition-colors">
             <input
               type="checkbox"
               checked={canAgree}
               onChange={(e) => { setAgreedTerms(e.target.checked); setAgreedPrivacy(e.target.checked); }}
-              className="w-5 h-5 rounded accent-[#FFB38A] flex-shrink-0"
+              className="w-5 h-5 rounded accent-apricot-strong flex-shrink-0"
             />
             <p className="text-sm font-bold text-ink">아래 약관에 모두 동의합니다</p>
           </label>
@@ -63,12 +65,12 @@ export function TermsAgreementModal({
 
         {/* 체크박스 1 */}
         <div className="mb-4 pb-4 border-b border-line">
-          <label className="flex items-start gap-3 cursor-pointer hover:bg-surface-sunken p-2 -mx-2 rounded-lg">
+          <label className="flex items-start gap-3 cursor-pointer hover:bg-surface-sunken p-2 -mx-2 rounded-[var(--radius-sm)]">
             <input
               type="checkbox"
               checked={agreedTerms}
               onChange={(e) => setAgreedTerms(e.target.checked)}
-              className="w-5 h-5 rounded accent-[#FFB38A] mt-0.5 flex-shrink-0"
+              className="w-5 h-5 rounded accent-apricot-strong mt-0.5 flex-shrink-0"
             />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-ink">
@@ -88,12 +90,12 @@ export function TermsAgreementModal({
 
         {/* 체크박스 2 */}
         <div className="mb-6 pb-4 border-b border-line">
-          <label className="flex items-start gap-3 cursor-pointer hover:bg-surface-sunken p-2 -mx-2 rounded-lg">
+          <label className="flex items-start gap-3 cursor-pointer hover:bg-surface-sunken p-2 -mx-2 rounded-[var(--radius-sm)]">
             <input
               type="checkbox"
               checked={agreedPrivacy}
               onChange={(e) => setAgreedPrivacy(e.target.checked)}
-              className="w-5 h-5 rounded accent-[#FFB38A] mt-0.5 flex-shrink-0"
+              className="w-5 h-5 rounded accent-apricot-strong mt-0.5 flex-shrink-0"
             />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-ink">

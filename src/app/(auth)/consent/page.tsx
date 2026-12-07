@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Info } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 
@@ -31,12 +32,8 @@ export default function ConsentPage() {
   }
 
   return (
-    <main
-      className="min-h-dvh flex flex-col items-center justify-center px-6 py-12"
-      style={{ background: "linear-gradient(160deg, #FFF5EE 0%, #F0FAF8 60%, #EDE9FE 100%)" }}
-    >
+    <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-12 bg-surface">
       <div className="text-center mb-8">
-        <div className="text-6xl mb-4">📋</div>
         <h1 className="text-2xl font-black text-ink">약관에 동의해주세요</h1>
         <p className="text-ink-muted mt-2 text-sm">
           서비스 이용을 위해 한 번만 동의하면 돼요
@@ -44,8 +41,11 @@ export default function ConsentPage() {
       </div>
 
       <BubbleCard className="w-full max-w-sm">
-        <div className="bg-apricot-soft border-l-4 border-apricot rounded-r-lg px-4 py-3 mb-5">
-          <p className="text-xs font-bold text-ink mb-1">⚠️ 중요 안내</p>
+        <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 mb-5">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-ink mb-1">
+            <Info className="w-4 h-4 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            중요 안내
+          </p>
           <p className="text-xs text-ink-muted leading-relaxed">
             바른발음은 가정 학습 보조 도구이며, 의료 서비스가 아닙니다.
             발음에 우려가 있으면 반드시 언어재활사와 상담하세요.
@@ -53,35 +53,35 @@ export default function ConsentPage() {
         </div>
 
         {/* 전체 동의 */}
-        <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:bg-[#FFE8D6] px-4 py-3 rounded-xl mb-3 transition-colors">
+        <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:brightness-95 px-4 py-3 rounded-[var(--radius-md)] mb-3 transition-colors">
           <input
             type="checkbox"
             checked={canSubmit}
             onChange={(e) => { setTerms(e.target.checked); setPrivacy(e.target.checked); }}
-            className="w-5 h-5 accent-[#FFB38A] flex-shrink-0"
+            className="w-5 h-5 accent-apricot-strong flex-shrink-0"
           />
           <span className="text-sm font-bold text-ink">아래 약관에 모두 동의합니다</span>
         </label>
 
         {/* 이용약관 */}
-        <label className="flex items-center gap-3 cursor-pointer px-4 py-2 rounded-xl mb-2 hover:bg-surface-sunken transition-colors">
+        <label className="flex items-center gap-3 cursor-pointer px-4 py-2 rounded-[var(--radius-md)] mb-2 hover:bg-surface-sunken transition-colors">
           <input
             type="checkbox"
             checked={terms}
             onChange={(e) => setTerms(e.target.checked)}
-            className="w-5 h-5 accent-[#FFB38A] flex-shrink-0"
+            className="w-5 h-5 accent-apricot-strong flex-shrink-0"
           />
           <span className="text-sm text-ink flex-1">이용약관 동의 <span className="text-apricot-strong">*</span></span>
           <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-xs text-apricot-strong hover:underline flex-shrink-0">보기</a>
         </label>
 
         {/* 개인정보 */}
-        <label className="flex items-center gap-3 cursor-pointer px-4 py-2 rounded-xl mb-5 hover:bg-surface-sunken transition-colors">
+        <label className="flex items-center gap-3 cursor-pointer px-4 py-2 rounded-[var(--radius-md)] mb-5 hover:bg-surface-sunken transition-colors">
           <input
             type="checkbox"
             checked={privacy}
             onChange={(e) => setPrivacy(e.target.checked)}
-            className="w-5 h-5 accent-[#FFB38A] flex-shrink-0"
+            className="w-5 h-5 accent-apricot-strong flex-shrink-0"
           />
           <span className="text-sm text-ink flex-1">개인정보 처리방침 동의 <span className="text-apricot-strong">*</span></span>
           <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-xs text-apricot-strong hover:underline flex-shrink-0">보기</a>

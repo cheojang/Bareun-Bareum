@@ -4,8 +4,10 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { signIn, signOut } from "next-auth/react";
 import Link from "next/link";
+import { CircleAlert, Info, Mail } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 // useSearchParams()는 Suspense 경계 안에서만 정적 프리렌더 가능 (Next.js 빌드 요구사항)
 export default function LoginPage() {
@@ -110,32 +112,37 @@ function LoginContent() {
   }
 
   return (
-    <main
-      className="min-h-dvh flex flex-col items-center justify-center px-6 py-12"
-      style={{ background: "linear-gradient(160deg, #FFF5EE 0%, #F0FAF8 60%, #EDE9FE 100%)" }}
-    >
+    <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-12 bg-surface">
       <div className="text-center mb-10">
-        <div className="text-7xl mb-4 animate-float inline-block">🐣</div>
+        <div className="mb-4 flex justify-center">
+          <SoriMascot size={96} />
+        </div>
         <h1 className="text-3xl font-black text-ink">바른발음</h1>
-        <p className="text-ink-muted mt-2">발음 연습, 놀이처럼 즐겁게!</p>
+        <p className="text-ink-muted mt-2">발음 연습, 놀이처럼 즐겁게</p>
       </div>
 
       <BubbleCard className="w-full max-w-sm">
         <h2 className="text-xl font-bold text-ink text-center mb-5">시작하기</h2>
 
         {authError && (
-          <div className="bg-[#FFF0EE] border border-apricot rounded-xl px-4 py-3 mb-4 text-center">
-            <p className="text-xs font-semibold text-danger">{authHint}</p>
+          <div className="bg-danger-soft rounded-[var(--radius-md)] px-4 py-3 mb-4 text-center">
+            <p className="text-xs font-semibold text-danger">
+              <CircleAlert className="inline-block w-4 h-4 mr-1 -mt-0.5 align-middle" strokeWidth={1.75} aria-hidden />
+              {authHint}
+            </p>
             {/* 원인 추적용 오류 코드 — 문의 시 이 코드를 알려주면 빠른 진단 가능 */}
-            <p className="text-[10px] text-ink-subtle mt-1 break-all">
+            <p className="text-xs text-ink-muted mt-1 break-all">
               오류 코드: {authError}
               {authReason ? ` · ${authReason}` : ""}
             </p>
           </div>
         )}
 
-        <div className="bg-apricot-soft border-l-4 border-apricot rounded-r-lg px-4 py-3 mb-5">
-          <p className="text-xs font-bold text-ink mb-1">⚠️ 중요 안내</p>
+        <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 mb-5">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-ink mb-1">
+            <Info className="w-4 h-4 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            중요 안내
+          </p>
           <p className="text-xs text-ink-muted leading-relaxed">
             바른발음은 가정 학습 보조 도구이며, 의료 서비스가 아닙니다.
             발음에 우려가 있으면 반드시 언어재활사와 상담하세요.
@@ -146,7 +153,7 @@ function LoginContent() {
           {/* 카카오 */}
           <button
             onClick={() => socialLogin("kakao")}
-            className="w-full flex items-center justify-center gap-3 rounded-full px-6 py-4 font-bold text-base bubble-btn transition-all border-2 bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] border-[#FEE500]"
+            className="w-full h-[52px] flex items-center justify-center gap-3 rounded-[var(--radius-md)] px-6 font-bold text-base bubble-btn transition-all bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919]"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 3C6.48 3 2 6.58 2 11c0 2.78 1.56 5.22 3.9 6.73-.15.55-.97 3.63-.97 3.63-.02.09.03.18.11.22.08.04.17.02.23-.04l4.24-2.81c.82.13 1.66.2 2.49.2 5.52 0 10-3.58 10-8S17.52 3 12 3z" />
@@ -157,7 +164,7 @@ function LoginContent() {
           {/* 구글 */}
           <button
             onClick={() => socialLogin("google")}
-            className="w-full flex items-center justify-center gap-3 rounded-full px-6 py-4 font-bold text-base bubble-btn transition-all border-2 bg-white hover:bg-gray-50 text-ink border-line"
+            className="w-full h-[52px] flex items-center justify-center gap-3 rounded-[var(--radius-md)] px-6 font-bold text-base bubble-btn transition-all border border-line-strong bg-surface-raised hover:bg-surface-sunken text-ink"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -171,9 +178,9 @@ function LoginContent() {
           {/* 이메일 로그인 토글 */}
           <button
             onClick={() => setShowEmailLogin((v) => !v)}
-            className="w-full flex items-center justify-center gap-3 rounded-full px-6 py-4 font-bold text-base bubble-btn transition-all border-2 bg-surface-sunken hover:bg-surface-sunken text-ink border-line"
+            className="w-full h-[52px] flex items-center justify-center gap-3 rounded-[var(--radius-md)] px-6 font-bold text-base bubble-btn transition-all border border-line-strong bg-surface-raised hover:bg-surface-sunken text-ink"
           >
-            <span className="text-lg">✉️</span>
+            <Mail className="w-5 h-5" strokeWidth={1.75} aria-hidden />
             이메일로 로그인
           </button>
         </div>
@@ -186,14 +193,14 @@ function LoginContent() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="이메일"
-              className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
+              className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
             />
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="비밀번호"
-              className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
+              className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
             />
             {emailError && (
               <p className="text-xs text-danger font-semibold">{emailError}</p>
@@ -211,11 +218,11 @@ function LoginContent() {
         )}
 
         {/* 약관 고지 — 동의 수집은 첫 로그인 후 /consent 에서 1회 */}
-        <p className="text-[11px] text-center text-ink-subtle mt-4 leading-relaxed">
+        <p className="text-xs text-center text-ink-muted mt-4 leading-relaxed">
           로그인 시{" "}
-          <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-muted">이용약관</a>
+          <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">이용약관</a>
           {" "}및{" "}
-          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-muted">개인정보 처리방침</a>
+          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">개인정보 처리방침</a>
           에 동의하게 됩니다
         </p>
 
@@ -232,7 +239,7 @@ function LoginContent() {
               const res = await signIn("guest", { redirect: false });
               if (!res?.error) window.location.href = "/dashboard/answer-note";
             }}
-            className="w-full text-xs text-ink-subtle hover:text-ink-muted py-2 transition-colors"
+            className="w-full min-h-11 text-xs text-ink-muted hover:text-ink py-2 transition-colors"
           >
             비회원으로 체험하기 →
           </button>
