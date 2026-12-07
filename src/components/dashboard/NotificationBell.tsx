@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { Bell, BellOff } from "lucide-react";
 
 interface Announcement {
   id: string;
@@ -79,11 +80,11 @@ export function NotificationBell({ initialUnreadCount }: Props) {
       <button
         onClick={handleToggle}
         aria-label="알림"
-        className="relative p-2 rounded-full hover:bg-apricot-soft transition-colors"
+        className="relative grid place-items-center w-11 h-11 -mr-2 rounded-[var(--radius-md)] text-ink hover:bg-surface-sunken transition-colors"
       >
-        <span className="text-xl leading-none">🔔</span>
+        <Bell className="w-6 h-6" strokeWidth={1.75} aria-hidden />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-danger rounded-full text-white text-[10px] font-black flex items-center justify-center px-1">
+          <span className="absolute top-1 right-1 min-w-[18px] h-[18px] bg-danger rounded-full text-white text-[11px] font-bold flex items-center justify-center px-1">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -92,16 +93,12 @@ export function NotificationBell({ initialUnreadCount }: Props) {
       {/* 드롭다운 패널 */}
       {open && (
         <div
-          className="absolute right-0 top-full mt-2 w-80 rounded-2xl shadow-xl border border-line z-50 overflow-hidden"
-          style={{
-            background: "rgba(253,250,245,0.98)",
-            backdropFilter: "blur(16px)",
-          }}
+          className="absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-[var(--radius-lg)] bg-surface-raised border border-line shadow-[var(--shadow-float)] z-50 overflow-hidden"
         >
           {/* 헤더 */}
           <div className="px-4 py-3 border-b border-line flex items-center justify-between">
-            <p className="font-black text-ink text-sm">🔔 알림</p>
-            <span className="text-[10px] text-ink-subtle">
+            <p className="font-bold text-ink text-base">알림</p>
+            <span className="text-xs text-ink-muted">
               {unreadCount === 0 ? "모두 읽음" : `${unreadCount}개 안읽음`}
             </span>
           </div>
@@ -109,13 +106,12 @@ export function NotificationBell({ initialUnreadCount }: Props) {
           {/* 목록 */}
           <div className="max-h-[420px] overflow-y-auto">
             {loading ? (
-              <div className="py-10 text-center space-y-2">
-                <div className="text-2xl animate-pulse">🔔</div>
-                <p className="text-sm text-ink-muted">불러오는 중...</p>
+              <div className="py-10 text-center">
+                <p className="text-sm text-ink-muted">불러오는 중…</p>
               </div>
             ) : announcements.length === 0 ? (
               <div className="py-10 text-center space-y-2">
-                <p className="text-3xl">🔕</p>
+                <BellOff className="w-7 h-7 mx-auto text-ink-subtle" strokeWidth={1.75} aria-hidden />
                 <p className="text-sm font-semibold text-ink">새로운 알림이 없어요</p>
                 <p className="text-xs text-ink-muted">업데이트나 공지가 있으면 알려드릴게요</p>
               </div>
@@ -130,19 +126,19 @@ export function NotificationBell({ initialUnreadCount }: Props) {
                   <div
                     key={a.id}
                     className={`px-4 py-3.5 border-b border-line last:border-0 transition-colors ${
-                      !a.isRead ? "bg-[#FFFAF7]" : ""
+                      !a.isRead ? "bg-apricot-soft/40" : ""
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1.5">
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${meta.bg} ${meta.textColor}`}
+                        className={`text-xs font-semibold px-2 py-0.5 rounded-full ${meta.bg} ${meta.textColor}`}
                       >
                         {meta.label}
                       </span>
                       {!a.isRead && (
                         <span className="w-1.5 h-1.5 rounded-full bg-danger shrink-0" />
                       )}
-                      <span className="ml-auto text-[10px] text-ink-subtle">{date}</span>
+                      <span className="ml-auto text-xs text-ink-subtle">{date}</span>
                     </div>
                     <p className="text-sm font-bold text-ink leading-snug">{a.title}</p>
                     <p className="text-xs text-ink-muted mt-1 leading-relaxed whitespace-pre-line">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { SoriLogo } from "@/components/ui/SoriMascot";
+import { Lock } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getSelectedChildId } from "@/lib/child-cookie";
 import { hasConsent } from "@/lib/consent";
@@ -51,29 +52,21 @@ export default async function DashboardLayout({
 
   return (
     <div
-      className="min-h-dvh flex flex-col"
-      style={{ backgroundColor: "var(--color-bg-primary)" }}
+      className="min-h-dvh flex flex-col bg-surface"
     >
       <ServiceWorkerRegistrar />
       {/* ── 모바일: 상단 헤더 (md 이상에서 숨김) ─────────────────── */}
+      {/* 디자인 시스템 TopBar: 56px, 흰 바탕 + 1px line, 소리새 로고 + 이름 + 알림 */}
       <header
-        className="sticky top-0 z-40 md:hidden"
-        style={{
-          background: "rgba(253,250,245,0.88)",
-          backdropFilter: "blur(16px)",
-          borderBottom: "1.5px solid #F0E8E0",
-          // 전체화면/translucent 상태바에서 크림 배경이 노치 영역까지 채워 시계와 겹치지 않게 함
-          paddingTop: "env(safe-area-inset-top)",
-        }}
+        className="sticky top-0 z-40 md:hidden bg-surface/95 backdrop-blur border-b border-line"
+        // 전체화면/translucent 상태바에서 바탕이 노치 영역까지 채워 시계와 겹치지 않게 함
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
-        <div className="mx-auto max-w-lg flex items-center gap-3 px-5 py-3">
-          <SoriLogo size={40} />
-          <Link href="/dashboard" className="flex-1">
-            <p className="text-2xl font-black text-ink leading-none">
+        <div className="mx-auto max-w-lg flex items-center gap-2 h-14 px-5">
+          <SoriLogo size={32} />
+          <Link href="/dashboard" className="flex-1 min-w-0">
+            <p className="text-lg font-extrabold text-ink leading-none tracking-[-0.02em]">
               바른발음
-            </p>
-            <p className="text-[10px] text-ink-subtle font-semibold tracking-wide leading-none mt-0.5">
-              발음 홈케어
             </p>
           </Link>
           {childList.length > 0 && (
@@ -90,22 +83,14 @@ export default async function DashboardLayout({
 
         {/* 사이드바 (md 이상에서 표시) */}
         <aside
-          className="hidden md:flex flex-col w-60 lg:w-64 sticky top-0 h-dvh shrink-0 z-40"
-          style={{
-            background: "rgba(253,250,245,0.95)",
-            backdropFilter: "blur(16px)",
-            borderRight: "1.5px solid #F0E8E0",
-          }}
+          className="hidden md:flex flex-col w-60 lg:w-64 sticky top-0 h-dvh shrink-0 z-40 bg-surface border-r border-line"
         >
           {/* 로고 */}
-          <div className="flex items-center gap-3 px-5 py-4 border-b border-line">
-            <SoriLogo size={36} />
+          <div className="flex items-center gap-2 h-14 px-5 border-b border-line">
+            <SoriLogo size={32} />
             <Link href="/dashboard">
-              <p className="text-lg font-black text-ink leading-none">
+              <p className="text-lg font-extrabold text-ink leading-none tracking-[-0.02em]">
                 바른발음
-              </p>
-              <p className="text-[10px] text-ink-subtle font-semibold tracking-wide mt-0.5">
-                발음 홈케어
               </p>
             </Link>
           </div>
@@ -115,7 +100,7 @@ export default async function DashboardLayout({
 
           {/* 하단 버전 표시 */}
           <div className="px-5 py-4 border-t border-line">
-            <p className="text-[10px] text-ink-subtle">바른발음 v{process.env.NEXT_PUBLIC_APP_VERSION}</p>
+            <p className="text-xs text-ink-subtle">바른발음 v{process.env.NEXT_PUBLIC_APP_VERSION}</p>
           </div>
         </aside>
 
@@ -124,12 +109,7 @@ export default async function DashboardLayout({
 
           {/* 데스크탑 상단 바 (md 이상, 우측 상단 아이 선택기) */}
           <div
-            className="hidden md:flex items-center justify-end gap-2 px-6 py-3 sticky top-0 z-30"
-            style={{
-              background: "rgba(253,250,245,0.88)",
-              backdropFilter: "blur(16px)",
-              borderBottom: "1.5px solid #F0E8E0",
-            }}
+            className="hidden md:flex items-center justify-end gap-2 h-14 px-6 sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-line"
           >
             {childList.length > 0 && (
               <ChildSelector children={childList} selectedId={validId} />
@@ -139,11 +119,11 @@ export default async function DashboardLayout({
 
           {/* 게스트 배너 */}
           {isGuest && (
-            <div className="bg-apricot-soft border-b border-[#FFE4D8] px-5 py-2.5 flex items-center justify-between">
-              <p className="text-xs text-ink-muted">
-                <span className="font-bold text-apricot-strong">비회원 모드</span> — 기록이 저장되지 않아요
-              </p>
-              <Link href="/signup" className="text-xs font-bold text-apricot-strong hover:underline flex-shrink-0">
+            // 디자인 시스템 Notice(기본): 잠금 아이콘 + 한 문장 + 링크 하나
+            <div className="bg-surface-sunken border-b border-line px-5 py-2.5 flex items-center gap-3">
+              <Lock className="w-5 h-5 text-ink-muted shrink-0" strokeWidth={1.75} aria-hidden />
+              <p className="flex-1 text-sm text-ink">비회원은 기록이 저장되지 않아요</p>
+              <Link href="/signup" className="text-sm font-bold text-apricot-strong hover:underline shrink-0">
                 회원가입
               </Link>
             </div>
@@ -157,14 +137,9 @@ export default async function DashboardLayout({
       {/* ── 모바일: 하단 탭바 (md 이상에서 숨김) ────────────────────── */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden">
         <div
-          className="mx-auto max-w-lg"
-          style={{
-            background: "rgba(255,255,255,0.94)",
-            backdropFilter: "blur(18px)",
-            borderTop: "1.5px solid #F0E8E0",
-            // 전체화면에서 하단 홈 인디케이터 영역만큼 여백 확보
-            paddingBottom: "env(safe-area-inset-bottom)",
-          }}
+          className="mx-auto max-w-lg bg-surface-raised border-t border-line"
+          // 전체화면에서 하단 홈 인디케이터 영역만큼 여백 확보
+          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         >
           <BottomNavItems />
         </div>
