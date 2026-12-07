@@ -69,10 +69,10 @@ export default async function DashboardLayout({
         <div className="mx-auto max-w-lg flex items-center gap-3 px-5 py-3">
           <SoriLogo size={40} />
           <Link href="/dashboard" className="flex-1">
-            <p className="text-2xl font-black text-[#3D3530] leading-none">
+            <p className="text-2xl font-black text-ink leading-none">
               바른발음
             </p>
-            <p className="text-[10px] text-[#C4B5A8] font-semibold tracking-wide leading-none mt-0.5">
+            <p className="text-[10px] text-ink-subtle font-semibold tracking-wide leading-none mt-0.5">
               발음 홈케어
             </p>
           </Link>
@@ -98,13 +98,13 @@ export default async function DashboardLayout({
           }}
         >
           {/* 로고 */}
-          <div className="flex items-center gap-3 px-5 py-4 border-b border-[#F0E8E0]">
+          <div className="flex items-center gap-3 px-5 py-4 border-b border-line">
             <SoriLogo size={36} />
             <Link href="/dashboard">
-              <p className="text-lg font-black text-[#3D3530] leading-none">
+              <p className="text-lg font-black text-ink leading-none">
                 바른발음
               </p>
-              <p className="text-[10px] text-[#C4B5A8] font-semibold tracking-wide mt-0.5">
+              <p className="text-[10px] text-ink-subtle font-semibold tracking-wide mt-0.5">
                 발음 홈케어
               </p>
             </Link>
@@ -114,8 +114,8 @@ export default async function DashboardLayout({
           <SidebarNavItems hasTherapistLink={hasTherapistLink} />
 
           {/* 하단 버전 표시 */}
-          <div className="px-5 py-4 border-t border-[#F0E8E0]">
-            <p className="text-[10px] text-[#C4B5A8]">바른발음 v{process.env.NEXT_PUBLIC_APP_VERSION}</p>
+          <div className="px-5 py-4 border-t border-line">
+            <p className="text-[10px] text-ink-subtle">바른발음 v{process.env.NEXT_PUBLIC_APP_VERSION}</p>
           </div>
         </aside>
 
@@ -139,11 +139,11 @@ export default async function DashboardLayout({
 
           {/* 게스트 배너 */}
           {isGuest && (
-            <div className="bg-[#FFF5EE] border-b border-[#FFE4D8] px-5 py-2.5 flex items-center justify-between">
-              <p className="text-xs text-[#8B7E74]">
-                <span className="font-bold text-[#FFB38A]">비회원 모드</span> — 기록이 저장되지 않아요
+            <div className="bg-apricot-soft border-b border-[#FFE4D8] px-5 py-2.5 flex items-center justify-between">
+              <p className="text-xs text-ink-muted">
+                <span className="font-bold text-apricot-strong">비회원 모드</span> — 기록이 저장되지 않아요
               </p>
-              <Link href="/signup" className="text-xs font-bold text-[#FFB38A] hover:underline flex-shrink-0">
+              <Link href="/signup" className="text-xs font-bold text-apricot-strong hover:underline flex-shrink-0">
                 회원가입
               </Link>
             </div>

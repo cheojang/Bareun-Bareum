@@ -87,10 +87,10 @@ export default async function MinimalPairsRouter({
       <div className="px-5 pt-10 max-w-lg mx-auto">
         <BubbleCard color="peach">
           <p className="text-4xl text-center mb-3">🎯</p>
-          <p className="font-bold text-[#3D3530] text-lg text-center mb-2">
+          <p className="font-bold text-ink text-lg text-center mb-2">
             최소대립쌍 훈련
           </p>
-          <p className="text-sm text-[#8B7E74] leading-relaxed text-center mb-4">
+          <p className="text-sm text-ink-muted leading-relaxed text-center mb-4">
             {targetPhoneme
               ? <>현재 <strong>{targetPhoneme}</strong> 소리에 해당하는 대립쌍이 준비되지 않았어요.</>
               : <>아직 약점 소리가 충분히 분석되지 않았어요. 발음 분석을 더 많이 해주세요.</>}
@@ -98,13 +98,13 @@ export default async function MinimalPairsRouter({
           <div className="flex gap-2 justify-center">
             <Link
               href="/dashboard/answer-note"
-              className="px-5 py-2.5 bg-[#FFB38A] text-white rounded-full text-sm font-bold"
+              className="px-5 py-2.5 bg-apricot text-on-apricot rounded-full text-sm font-bold"
             >
               발음 분석 →
             </Link>
             <Link
               href="/dashboard"
-              className="px-5 py-2.5 bg-[#F0E8E0] text-[#3D3530] rounded-full text-sm font-bold"
+              className="px-5 py-2.5 bg-surface-sunken text-ink rounded-full text-sm font-bold"
             >
               홈으로
             </Link>

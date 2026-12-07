@@ -81,8 +81,8 @@ export default function ParentHomeworkPage() {
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-8">
       <div>
-        <h1 className="text-2xl font-black text-[#3D3530]">숙제</h1>
-        <p className="text-sm text-[#8B7E74] mt-1">치료사가 배정한 연습 단어예요</p>
+        <h1 className="text-2xl font-black text-ink">숙제</h1>
+        <p className="text-sm text-ink-muted mt-1">치료사가 배정한 연습 단어예요</p>
       </div>
 
       {/* 아이 선택 */}
@@ -90,7 +90,7 @@ export default function ParentHomeworkPage() {
         <select
           value={selectedChildId}
           onChange={(e) => setSelectedChildId(e.target.value)}
-          className="w-full rounded-xl border border-[#F0E8E0] px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#FFB38A]/40 font-semibold text-[#3D3530]"
+          className="w-full rounded-xl border border-line px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40 font-semibold text-ink"
         >
           {children.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
@@ -106,8 +106,8 @@ export default function ParentHomeworkPage() {
         >
           <div className="text-center space-y-1">
             <p className="text-3xl">🏥</p>
-            <p className="font-bold text-[#3D3530]">아직 치료사와 연결되지 않았어요</p>
-            <p className="text-xs text-[#8B7E74]">
+            <p className="font-bold text-ink">아직 치료사와 연결되지 않았어요</p>
+            <p className="text-xs text-ink-muted">
               언어치료센터에서 받은 초대코드를 입력하면 치료사가 숙제를 배정해드려요
             </p>
           </div>
@@ -117,12 +117,12 @@ export default function ParentHomeworkPage() {
               value={inviteCode}
               onChange={(e) => setInviteCode(e.target.value)}
               placeholder="초대코드 입력..."
-              className="flex-1 rounded-xl border border-[#F0E8E0] px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#FFB38A]/40"
+              className="flex-1 rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
             />
             <button
               onClick={joinCenter}
               disabled={joining || !inviteCode.trim()}
-              className="rounded-xl bg-[#FFB38A] text-white font-bold px-4 py-2 text-sm disabled:opacity-50"
+              className="rounded-xl bg-apricot text-on-apricot font-bold px-4 py-2 text-sm disabled:opacity-50"
             >
               {joining ? "연결 중..." : "연결하기"}
             </button>
@@ -137,13 +137,13 @@ export default function ParentHomeworkPage() {
 
       {/* 숙제 목록 */}
       {loading ? (
-        <p className="text-center text-sm text-[#8B7E74] py-8">불러오는 중...</p>
+        <p className="text-center text-sm text-ink-muted py-8">불러오는 중...</p>
       ) : (
         <>
           {/* 진행 중 숙제 */}
           {pending.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-bold text-[#3D3530]">진행 중 ({pending.length})</h2>
+              <h2 className="font-bold text-ink">진행 중 ({pending.length})</h2>
               {pending.map((hw) => {
                 const isOverdue = new Date(hw.dueDate) < new Date();
                 return (
@@ -158,7 +158,7 @@ export default function ParentHomeworkPage() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-1.5 flex-1">
                         {hw.targetPhoneme && (
-                          <span className="inline-block text-xs bg-[#FFF5EE] text-[#FFB38A] font-bold px-2 py-0.5 rounded-full">
+                          <span className="inline-block text-xs bg-apricot-soft text-apricot-strong font-bold px-2 py-0.5 rounded-full">
                             목표 음소: {hw.targetPhoneme}
                           </span>
                         )}
@@ -166,23 +166,23 @@ export default function ParentHomeworkPage() {
                           {hw.targetWords.map((w) => (
                             <span
                               key={w}
-                              className="text-sm font-bold text-[#3D3530] bg-[#F5EDE5] px-2.5 py-1 rounded-xl"
+                              className="text-sm font-bold text-ink bg-[#F5EDE5] px-2.5 py-1 rounded-xl"
                             >
                               {w}
                             </span>
                           ))}
                         </div>
                         {hw.description && (
-                          <p className="text-xs text-[#8B7E74]">{hw.description}</p>
+                          <p className="text-xs text-ink-muted">{hw.description}</p>
                         )}
-                        <p className={`text-xs font-semibold ${isOverdue ? "text-red-500" : "text-[#C4B5A8]"}`}>
+                        <p className={`text-xs font-semibold ${isOverdue ? "text-red-500" : "text-ink-subtle"}`}>
                           {isOverdue ? "기한 초과 · " : ""}마감: {new Date(hw.dueDate).toLocaleDateString("ko-KR", { month: "long", day: "numeric" })}
                         </p>
-                        <p className="text-xs text-[#C4B5A8]">배정: {hw.therapistName} 치료사</p>
+                        <p className="text-xs text-ink-subtle">배정: {hw.therapistName} 치료사</p>
                       </div>
                       <button
                         onClick={() => markDone(hw.id)}
-                        className="shrink-0 rounded-xl bg-[#FFB38A] text-white font-bold px-3 py-2 text-xs"
+                        className="shrink-0 rounded-xl bg-apricot text-on-apricot font-bold px-3 py-2 text-xs"
                       >
                         완료 ✓
                       </button>
@@ -196,7 +196,7 @@ export default function ParentHomeworkPage() {
           {/* 완료된 숙제 */}
           {done.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-bold text-[#3D3530] text-sm text-[#8B7E74]">완료됨 ({done.length})</h2>
+              <h2 className="font-bold text-ink text-sm text-ink-muted">완료됨 ({done.length})</h2>
               {done.map((hw) => (
                 <div
                   key={hw.id}
@@ -205,12 +205,12 @@ export default function ParentHomeworkPage() {
                 >
                   <div className="flex flex-wrap gap-1.5">
                     {hw.targetWords.map((w) => (
-                      <span key={w} className="text-sm font-semibold text-[#0D9488] line-through">
+                      <span key={w} className="text-sm font-semibold text-leaf line-through">
                         {w}
                       </span>
                     ))}
                   </div>
-                  <p className="text-xs text-[#8B7E74] mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     {new Date(hw.dueDate).toLocaleDateString("ko-KR", { month: "long", day: "numeric" })} · {hw.therapistName} 치료사
                   </p>
                 </div>
@@ -221,8 +221,8 @@ export default function ParentHomeworkPage() {
           {homeworks.length === 0 && selectedChild?.therapist && (
             <div className="text-center py-12">
               <p className="text-3xl mb-2">📋</p>
-              <p className="font-bold text-[#3D3530]">아직 숙제가 없어요</p>
-              <p className="text-xs text-[#8B7E74] mt-1">{selectedChild.therapist.name} 치료사가 곧 배정할 거예요</p>
+              <p className="font-bold text-ink">아직 숙제가 없어요</p>
+              <p className="text-xs text-ink-muted mt-1">{selectedChild.therapist.name} 치료사가 곧 배정할 거예요</p>
             </div>
           )}
         </>

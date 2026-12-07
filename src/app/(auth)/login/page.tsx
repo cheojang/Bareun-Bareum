@@ -116,27 +116,27 @@ function LoginContent() {
     >
       <div className="text-center mb-10">
         <div className="text-7xl mb-4 animate-float inline-block">🐣</div>
-        <h1 className="text-3xl font-black text-[#3D3530]">바른발음</h1>
-        <p className="text-[#8B7E74] mt-2">발음 연습, 놀이처럼 즐겁게!</p>
+        <h1 className="text-3xl font-black text-ink">바른발음</h1>
+        <p className="text-ink-muted mt-2">발음 연습, 놀이처럼 즐겁게!</p>
       </div>
 
       <BubbleCard className="w-full max-w-sm">
-        <h2 className="text-xl font-bold text-[#3D3530] text-center mb-5">시작하기</h2>
+        <h2 className="text-xl font-bold text-ink text-center mb-5">시작하기</h2>
 
         {authError && (
-          <div className="bg-[#FFF0EE] border border-[#FFB38A] rounded-xl px-4 py-3 mb-4 text-center">
-            <p className="text-xs font-semibold text-[#EF4444]">{authHint}</p>
+          <div className="bg-[#FFF0EE] border border-apricot rounded-xl px-4 py-3 mb-4 text-center">
+            <p className="text-xs font-semibold text-danger">{authHint}</p>
             {/* 원인 추적용 오류 코드 — 문의 시 이 코드를 알려주면 빠른 진단 가능 */}
-            <p className="text-[10px] text-[#C4B5A8] mt-1 break-all">
+            <p className="text-[10px] text-ink-subtle mt-1 break-all">
               오류 코드: {authError}
               {authReason ? ` · ${authReason}` : ""}
             </p>
           </div>
         )}
 
-        <div className="bg-[#FFF5EE] border-l-4 border-[#FFB38A] rounded-r-lg px-4 py-3 mb-5">
-          <p className="text-xs font-bold text-[#3D3530] mb-1">⚠️ 중요 안내</p>
-          <p className="text-xs text-[#8B7E74] leading-relaxed">
+        <div className="bg-apricot-soft border-l-4 border-apricot rounded-r-lg px-4 py-3 mb-5">
+          <p className="text-xs font-bold text-ink mb-1">⚠️ 중요 안내</p>
+          <p className="text-xs text-ink-muted leading-relaxed">
             바른발음은 가정 학습 보조 도구이며, 의료 서비스가 아닙니다.
             발음에 우려가 있으면 반드시 언어재활사와 상담하세요.
           </p>
@@ -157,7 +157,7 @@ function LoginContent() {
           {/* 구글 */}
           <button
             onClick={() => socialLogin("google")}
-            className="w-full flex items-center justify-center gap-3 rounded-full px-6 py-4 font-bold text-base bubble-btn transition-all border-2 bg-white hover:bg-gray-50 text-[#3D3530] border-[#F0E8E0]"
+            className="w-full flex items-center justify-center gap-3 rounded-full px-6 py-4 font-bold text-base bubble-btn transition-all border-2 bg-white hover:bg-gray-50 text-ink border-line"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -171,7 +171,7 @@ function LoginContent() {
           {/* 이메일 로그인 토글 */}
           <button
             onClick={() => setShowEmailLogin((v) => !v)}
-            className="w-full flex items-center justify-center gap-3 rounded-full px-6 py-4 font-bold text-base bubble-btn transition-all border-2 bg-[#FAFAF8] hover:bg-[#F0E8E0] text-[#3D3530] border-[#F0E8E0]"
+            className="w-full flex items-center justify-center gap-3 rounded-full px-6 py-4 font-bold text-base bubble-btn transition-all border-2 bg-surface-sunken hover:bg-surface-sunken text-ink border-line"
           >
             <span className="text-lg">✉️</span>
             이메일로 로그인
@@ -180,23 +180,23 @@ function LoginContent() {
 
         {/* 이메일/비밀번호 로그인 폼 */}
         {showEmailLogin && (
-          <form onSubmit={handleEmailLogin} className="mt-4 pt-4 border-t border-[#F0E8E0] space-y-3">
+          <form onSubmit={handleEmailLogin} className="mt-4 pt-4 border-t border-line space-y-3">
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="이메일"
-              className="w-full px-4 py-3 rounded-xl border-2 border-[#F0E8E0] focus:border-[#FFB38A] outline-none text-sm text-[#3D3530] placeholder:text-[#C4B5A8] transition-colors"
+              className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
             />
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="비밀번호"
-              className="w-full px-4 py-3 rounded-xl border-2 border-[#F0E8E0] focus:border-[#FFB38A] outline-none text-sm text-[#3D3530] placeholder:text-[#C4B5A8] transition-colors"
+              className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
             />
             {emailError && (
-              <p className="text-xs text-[#EF4444] font-semibold">{emailError}</p>
+              <p className="text-xs text-danger font-semibold">{emailError}</p>
             )}
             <BubbleButton
               type="submit"
@@ -211,19 +211,19 @@ function LoginContent() {
         )}
 
         {/* 약관 고지 — 동의 수집은 첫 로그인 후 /consent 에서 1회 */}
-        <p className="text-[11px] text-center text-[#C4B5A8] mt-4 leading-relaxed">
+        <p className="text-[11px] text-center text-ink-subtle mt-4 leading-relaxed">
           로그인 시{" "}
-          <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#8B7E74]">이용약관</a>
+          <a href="/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-muted">이용약관</a>
           {" "}및{" "}
-          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#8B7E74]">개인정보 처리방침</a>
+          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink-muted">개인정보 처리방침</a>
           에 동의하게 됩니다
         </p>
 
         {/* 회원가입 + 비회원 */}
-        <div className="mt-5 pt-4 border-t border-[#F0E8E0] text-center space-y-3">
-          <p className="text-xs text-[#8B7E74]">
+        <div className="mt-5 pt-4 border-t border-line text-center space-y-3">
+          <p className="text-xs text-ink-muted">
             아직 계정이 없으신가요?{" "}
-            <Link href="/signup" className="text-[#FFB38A] font-bold hover:underline">
+            <Link href="/signup" className="text-apricot-strong font-bold hover:underline">
               회원가입
             </Link>
           </p>
@@ -232,7 +232,7 @@ function LoginContent() {
               const res = await signIn("guest", { redirect: false });
               if (!res?.error) window.location.href = "/dashboard/answer-note";
             }}
-            className="w-full text-xs text-[#C4B5A8] hover:text-[#8B7E74] py-2 transition-colors"
+            className="w-full text-xs text-ink-subtle hover:text-ink-muted py-2 transition-colors"
           >
             비회원으로 체험하기 →
           </button>

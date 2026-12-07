@@ -20,18 +20,18 @@ export default function DashboardError({
       <div className="max-w-md w-full space-y-6">
 
         {/* 에러 메시지 */}
-        <BubbleCard className="bg-white border-2 border-[#FFB38A] text-center space-y-3">
+        <BubbleCard className="bg-white border-2 border-apricot text-center space-y-3">
           <div className="text-6xl">🛑</div>
-          <h1 className="text-2xl font-black text-[#3D3530]">앗, 문제가 생겼어요!</h1>
-          <p className="text-sm text-[#8B7E74] leading-relaxed">
+          <h1 className="text-2xl font-black text-ink">앗, 문제가 생겼어요!</h1>
+          <p className="text-sm text-ink-muted leading-relaxed">
             대시보드를 불러오는 중에 예상치 못한 오류가 발생했습니다.
           </p>
         </BubbleCard>
 
         {/* 상세 에러 (개발 환경에서만) */}
         {process.env.NODE_ENV === 'development' && (
-          <BubbleCard className="bg-[#FFF5EE] border-2 border-[#FFB38A]">
-            <p className="text-xs font-bold text-[#8B7E74] mb-2">🔧 개발자 정보:</p>
+          <BubbleCard className="bg-apricot-soft border-2 border-apricot">
+            <p className="text-xs font-bold text-ink-muted mb-2">🔧 개발자 정보:</p>
             <pre className="text-[10px] text-red-600 overflow-auto bg-white rounded p-2">
               {error.message}
             </pre>
@@ -59,9 +59,9 @@ export default function DashboardError({
         </div>
 
         {/* 도움말 */}
-        <BubbleCard className="bg-[#F0FAF8] border-2 border-[#7EDFD0]">
-          <p className="text-sm font-bold text-[#128670] mb-2">✨ 이렇게 시도해보세요:</p>
-          <ul className="text-xs text-[#128670] space-y-1.5">
+        <BubbleCard className="bg-leaf-soft border-2 border-line">
+          <p className="text-sm font-bold text-leaf mb-2">✨ 이렇게 시도해보세요:</p>
+          <ul className="text-xs text-leaf space-y-1.5">
             <li>✓ 페이지를 새로고침(F5) 해보세요</li>
             <li>✓ 브라우저 캐시를 지우고 다시 접속해보세요</li>
             <li>✓ 잠시 후 다시 시도해보세요</li>

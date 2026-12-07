@@ -76,8 +76,8 @@ export function PuzzleGame({ pool, onDone }: Props) {
       <div className="animate-float mb-1">
         <SoriMascot size={72} variant="full" animated />
       </div>
-      <h2 className="text-xl font-black text-[#3D3530] mb-1">그림 조각을 맞춰봐요 🧩</h2>
-      <p className="text-sm text-[#8B7E74] mb-5">두 조각을 톡톡 눌러 바꿔요</p>
+      <h2 className="text-xl font-black text-ink mb-1">그림 조각을 맞춰봐요 🧩</h2>
+      <p className="text-sm text-ink-muted mb-5">두 조각을 톡톡 눌러 바꿔요</p>
 
       {/* 퍼즐 보드 */}
       <div
@@ -110,10 +110,10 @@ export function PuzzleGame({ pool, onDone }: Props) {
 
       {/* 완성 시 단어 공개 */}
       <div className="h-8 mt-3">
-        {solved && <span className="font-black text-[#0D9488] text-xl animate-bounce-in">{card.word} 완성! 🎉</span>}
+        {solved && <span className="font-black text-leaf text-xl animate-bounce-in">{card.word} 완성! 🎉</span>}
       </div>
 
-      <button type="button" onClick={onDone} className="mt-4 text-xs text-[#8B7E74] underline underline-offset-2">
+      <button type="button" onClick={onDone} className="mt-4 text-xs text-ink-muted underline underline-offset-2">
         건너뛰기 →
       </button>
     </div>

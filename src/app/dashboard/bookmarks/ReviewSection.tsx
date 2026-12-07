@@ -30,7 +30,7 @@ const STEP_COLORS = [
   "text-[#7C6FCD]",
   "text-[#0284C7]",
   "text-[#059669]",
-  "text-[#D97706]",
+  "text-apricot-strong",
 ];
 
 function truncate(text: string, max = 40) {
@@ -131,22 +131,22 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
       {/* 섹션 헤더 */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <p className="text-sm font-bold text-[#3D3530]">🔔 오늘 복습할 단어</p>
+          <p className="text-sm font-bold text-ink">🔔 오늘 복습할 단어</p>
           {doneCount < items.length && (
-            <span className="text-[10px] font-bold px-1.5 py-0.5 bg-[#FEE2E2] text-[#EF4444] rounded-full">
+            <span className="text-[10px] font-bold px-1.5 py-0.5 bg-danger-soft text-danger rounded-full">
               {items.length - doneCount}개 남음
             </span>
           )}
         </div>
-        <p className="text-[10px] text-[#8B7E74]">망각 곡선 복습</p>
+        <p className="text-[10px] text-ink-muted">망각 곡선 복습</p>
       </div>
 
       {/* 전체 완료 상태 */}
       {allDone ? (
         <BubbleCard color="mint" className="text-center py-4">
           <div className="text-3xl mb-1">🎉</div>
-          <p className="text-sm font-bold text-[#3D3530]">오늘 복습 완료!</p>
-          <p className="text-xs text-[#8B7E74] mt-0.5">{childName}이(가) 열심히 했어요</p>
+          <p className="text-sm font-bold text-ink">오늘 복습 완료!</p>
+          <p className="text-xs text-ink-muted mt-0.5">{childName}이(가) 열심히 했어요</p>
         </BubbleCard>
       ) : (
         <div className="space-y-2">
@@ -165,8 +165,8 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                   <div className="flex items-center gap-2">
                     <span className="text-lg">{result.quality >= 3 ? "✅" : "💪"}</span>
                     <div className="flex-1">
-                      <p className="text-sm font-bold text-[#3D3530]">{item.targetWord}</p>
-                      <p className="text-[11px] text-[#8B7E74] mt-0.5 leading-relaxed">
+                      <p className="text-sm font-bold text-ink">{item.targetWord}</p>
+                      <p className="text-[11px] text-ink-muted mt-0.5 leading-relaxed">
                         {result.message}
                       </p>
                     </div>
@@ -176,25 +176,25 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-1.5">
                       <span className="text-base">🎓</span>
-                      <p className="text-sm font-black text-[#3D3530]">졸업 시험</p>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 bg-[#EDE9FE] text-[#7C3AED] rounded-full">
+                      <p className="text-sm font-black text-ink">졸업 시험</p>
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 bg-sky-soft text-sky-strong rounded-full">
                         {probe.phoneme} 소리
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#8B7E74] leading-relaxed">
+                    <p className="text-[11px] text-ink-muted leading-relaxed">
                       &lsquo;{item.targetWord}&rsquo;를 잘하게 됐어요! 이번엔 <b>처음 보는 단어</b>도 잘 말하는지 확인해요.
                       아이에게 아래 단어를 하나씩 말하게 해주세요.
                     </p>
                     <div className="space-y-1.5">
                       {probe.words.map((w, wi) => (
                         <div key={w} className="flex items-center gap-2 bg-[#FAF8F5] rounded-xl px-3 py-2">
-                          <span className="text-base font-black text-[#3D3530] flex-1">{w}</span>
+                          <span className="text-base font-black text-ink flex-1">{w}</span>
                           <button
                             onClick={() => markProbeWord(item.id, wi, true)}
                             className={`text-xs font-bold px-2.5 py-1 rounded-full border-2 transition ${
                               probe.results[wi] === true
-                                ? "bg-[#7EDFD0] border-[#5EC9B8] text-white"
-                                : "bg-white border-[#E8DDD5] text-[#8B7E74]"
+                                ? "bg-leaf border-[#5EC9B8] text-white"
+                                : "bg-white border-line text-ink-muted"
                             }`}
                           >
                             잘함
@@ -204,7 +204,7 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                             className={`text-xs font-bold px-2.5 py-1 rounded-full border-2 transition ${
                               probe.results[wi] === false
                                 ? "bg-[#F9A8D4] border-[#F472B6] text-white"
-                                : "bg-white border-[#E8DDD5] text-[#8B7E74]"
+                                : "bg-white border-line text-ink-muted"
                             }`}
                           >
                             어려움
@@ -231,9 +231,9 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                   <div className="space-y-2">
                     {/* 단어 정보 */}
                     <div className="flex items-center gap-2">
-                      <span className="text-lg font-black text-[#3D3530]">{item.targetWord}</span>
-                      <span className="text-[#C4B5A8] text-xs">→</span>
-                      <span className="text-base font-bold text-[#FCA5A5]">{item.childPronunciation}</span>
+                      <span className="text-lg font-black text-ink">{item.targetWord}</span>
+                      <span className="text-ink-subtle text-xs">→</span>
+                      <span className="text-base font-bold text-danger">{item.childPronunciation}</span>
                       <div className="flex gap-1 flex-wrap ml-auto">
                         <PastelBadge color="lavender">{item.phoneme}</PastelBadge>
                         <PastelBadge color="pink">{item.errorPattern}</PastelBadge>
@@ -246,7 +246,7 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                     {/* 4단계 훈련법 요약 */}
                     {hasSteps && (
                       <div className="bg-[#FAF8F5] rounded-xl px-3 py-2 space-y-1">
-                        <p className="text-[10px] font-black text-[#8B7E74] mb-1">📋 훈련 가이드</p>
+                        <p className="text-[10px] font-black text-ink-muted mb-1">📋 훈련 가이드</p>
                         {steps.map((step, i) =>
                           step ? (
                             <div key={i} className="flex gap-1.5 items-start">

@@ -1,59 +1,102 @@
 @import "tailwindcss";
 
+/* =====================================================================
+   바른발음 디자인 시스템 토큰 (2026-12)
+   원본: 디자인 시스템 artifact "바른발음" tokens.json — 값을 바꿀 땐 둘 다 맞춘다.
+   "부모에게는 차분한 도구, 아이에게는 그림책."
+   - 색은 의미가 있을 때만: apricot = 지금 할 일·아이가 낸 소리, sky = 목표 소리
+   - apricot 면 위 글자는 on-apricot(진한 글씨). 흰 글씨는 대비 2.3:1이라 금지.
+   ===================================================================== */
 :root {
-  /* ===== 바른발음 Pastel Design System ===== */
+  --surface: #ffffff;          /* 화면 바탕 */
+  --surface-raised: #ffffff;   /* 카드·시트 (line 테두리로 구분) */
+  --surface-sunken: #f6f3f0;   /* 묶음 배경, 비활성 버튼 */
+  --line: #ece6e0;             /* 카드 테두리·구분선 */
+  --line-strong: #958a81;      /* 입력창·보조 버튼 테두리 (3:1 이상) */
+  --ink: #1f1a17;              /* 본문·제목 */
+  --ink-muted: #6b625b;        /* 보조 설명 (흰 바탕 6.0:1) */
+  --ink-subtle: #7d736b;       /* placeholder·비활성 (흰 바탕 4.6:1) */
+  --apricot: #ff8a4c;          /* 주 버튼·선택 표시의 면 */
+  --on-apricot: #1f1a17;       /* apricot 면 위 글자 */
+  --apricot-strong: #b04209;   /* 살구색 글자·아이콘·링크 */
+  --apricot-soft: #ffeee4;     /* 선택 칩·아이 소리 타일 바탕 */
+  --sky: #5aaad8;              /* 소리새 몸통색 — 아이 모드 면 */
+  --on-sky: #1f1a17;
+  --sky-strong: #2a5fa8;       /* 목표 소리·정보 글자 */
+  --sky-soft: #e6f3fc;         /* 목표 소리 타일·정보 안내 바탕 */
+  --leaf: #1e7a4e;             /* 성공 글자·아이콘 */
+  --leaf-soft: #e4f4ea;
+  --danger: #c2341f;           /* 오류 글자·아이콘 */
+  --danger-soft: #fdecea;
+  --sun: #ffc53d;              /* 아이 모드 별·보상 면 (글자 금지) */
 
-  /* Background tones */
-  --color-bg-primary: #FDFAF5;      /* warm ivory */
-  --color-bg-secondary: #FFF5EE;    /* peach tint */
-  --color-bg-mint: #F0FAF8;         /* mint tint */
+  --shadow-float: 0 1px 2px #1f1a170f, 0 8px 24px #1f1a171a;  /* 탭바·시트·토스트만 */
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #b04209;
 
-  /* Accent colors */
-  --color-peach: #FFB38A;           /* peach */
-  --color-peach-light: #FFD4B8;     /* light peach */
-  --color-mint: #7EDFD0;            /* mint */
-  --color-mint-light: #B8EDE3;      /* light mint */
-  --color-lavender: #C4B5FD;        /* lavender */
-  --color-lavender-light: #EDE9FE;  /* light lavender */
-  --color-yellow: #FDE68A;          /* sunny yellow */
-  --color-pink: #FCA5A5;            /* soft pink */
-
-  /* Text */
-  --color-text-primary: #3D3530;    /* warm dark */
-  --color-text-secondary: #8B7E74;  /* warm gray */
-  --color-text-light: #C4B5A8;      /* very light */
-
-  /* Marshmallow borders */
-  --color-border: #F0E8E0;
-
-  /* Shadows */
-  --shadow-bubble: 0 4px 20px rgba(180, 120, 80, 0.10), 0 1px 4px rgba(180, 120, 80, 0.08);
-  --shadow-bubble-hover: 0 8px 32px rgba(180, 120, 80, 0.15), 0 2px 8px rgba(180, 120, 80, 0.10);
-  --shadow-card: 0 2px 12px rgba(180, 120, 80, 0.08);
-  --shadow-inset: inset 0 2px 8px rgba(180, 120, 80, 0.06);
-
-  /* Glow shadows — 버튼이 자기 색으로 은은하게 빛나는 효과 (색상별 tinted shadow) */
-  --shadow-glow-peach: 0 14px 28px rgba(255, 179, 138, 0.38);
-  --shadow-glow-peach-hover: 0 18px 34px rgba(255, 179, 138, 0.48);
-  --shadow-glow-mint: 0 14px 28px rgba(126, 223, 208, 0.38);
-  --shadow-glow-mint-hover: 0 18px 34px rgba(126, 223, 208, 0.48);
-  --shadow-glow-lavender: 0 14px 28px rgba(196, 181, 253, 0.38);
-  --shadow-glow-lavender-hover: 0 18px 34px rgba(196, 181, 253, 0.48);
-
-  /* Border radius — marshmallow style (아이마음 톤에 맞춰 살짝 정돈: 28→24, 36→28) */
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 28px;
+  --radius-sm: 8px;    /* 작은 버튼·작은 타일 */
+  --radius-md: 12px;   /* 버튼·입력창 */
+  --radius-lg: 16px;   /* 카드 */
+  --radius-xl: 24px;   /* 시트·아이 모드 큰 카드 */
   --radius-full: 9999px;
 
-  /* Spacing */
-  --spacing-page: 1rem;
+  --control-sm: 36px;
+  --control-md: 44px;  /* 누르는 것은 모두 44px 이상 */
+  --control-lg: 52px;
+
+  /* ── 예전 이름 → 새 토큰 (아직 var()로 참조하는 곳 호환용) ── */
+  --color-bg-primary: var(--surface);
+  --color-bg-secondary: var(--apricot-soft);
+  --color-bg-mint: var(--leaf-soft);
+  --color-peach: var(--apricot);
+  --color-peach-light: var(--apricot-soft);
+  --color-mint: var(--leaf);
+  --color-mint-light: var(--leaf-soft);
+  --color-lavender: var(--sky);
+  --color-lavender-light: var(--sky-soft);
+  --color-yellow: var(--sun);
+  --color-pink: var(--danger-soft);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-muted);
+  --color-text-light: var(--ink-subtle);
+  --color-border: var(--line);
+  --shadow-bubble: none;
+  --shadow-bubble-hover: none;
+  --shadow-card: none;
+  --shadow-inset: none;
+  --shadow-glow-peach: none;
+  --shadow-glow-peach-hover: none;
+  --shadow-glow-mint: none;
+  --shadow-glow-mint-hover: none;
+  --shadow-glow-lavender: none;
+  --shadow-glow-lavender-hover: none;
+  --spacing-page: 1.25rem;
 }
 
+/* Tailwind 유틸리티로 노출: bg-apricot, text-ink-muted, border-line … */
 @theme inline {
-  --color-background: var(--color-bg-primary);
-  --color-foreground: var(--color-text-primary);
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-apricot: var(--apricot);
+  --color-on-apricot: var(--on-apricot);
+  --color-apricot-strong: var(--apricot-strong);
+  --color-apricot-soft: var(--apricot-soft);
+  --color-sky: var(--sky);
+  --color-on-sky: var(--on-sky);
+  --color-sky-strong: var(--sky-strong);
+  --color-sky-soft: var(--sky-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-sun: var(--sun);
 }
 
 /* Base reset */
@@ -66,13 +109,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  /* 아이마음 톤: 전체 타이포를 살짝 촘촘하게 (rem 기준 15px → 앱 전반이 균일하게 컴팩트해짐) */
-  font-size: 15px;
+  /* 본문 16px 기준 (예전 15px 축소는 보조 글씨가 너무 작아져 되돌림) */
+  font-size: 16px;
 }
 
 body {
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
+  background-color: var(--surface);
+  color: var(--ink);
   font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   font-size: 1rem;
@@ -84,49 +127,51 @@ body {
   overflow-wrap: break-word;
 }
 
-/* 아이마음 톤: 굵은 제목은 자간을 좁히고 줄간격을 조여 또렷하게 (브랜드 색·서체는 유지) */
-.font-black,
+/* 굵기: 가장 굵은 900(font-black)은 쓰지 않는다 → 제목 굵기 700으로.
+   800(font-extrabold)은 큰 제목·자모·로고에만. */
+.font-black {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
 .font-extrabold {
   letter-spacing: -0.02em;
   line-height: 1.28;
 }
 
-/* 아이마음 톤(강): 제목 스케일 자체를 컴팩트하게 축소.
-   Tailwind text-* 유틸리티를 전역 오버라이드 (무레이어 규칙이 @layer utilities보다 우선).
-   본문(sm/base/lg)은 건드리지 않고 제목 구간만 조인다. */
-.text-2xl { font-size: 1.2rem;  line-height: 1.3;  }
-.text-3xl { font-size: 1.45rem; line-height: 1.26; }
-.text-4xl { font-size: 1.7rem;  line-height: 1.2;  }
-.text-5xl { font-size: 2.1rem;  line-height: 1.14; }
-.text-6xl { font-size: 2.6rem;  line-height: 1.1;  }
+/* 제목 크기 단계: display 28 · title-1 22 · title-2 18 (Tailwind text-* 전역 재정의).
+   캡션 최소 13px — text-xs(12px)를 13px로 올린다. */
+.text-xs  { font-size: 0.8125rem; line-height: 1.125rem; }
+.text-2xl { font-size: 1.375rem;  line-height: 1.875rem; }
+.text-3xl { font-size: 1.75rem;   line-height: 2.25rem; }
+.text-4xl { font-size: 2rem;      line-height: 2.5rem; }
+.text-5xl { font-size: 2.5rem;    line-height: 1.15; }
+.text-6xl { font-size: 3rem;      line-height: 1.1; }
 
-/* ===== Bubble design utilities ===== */
+/* ===== 카드·버튼 기본 모양 (BubbleCard / BubbleButton이 사용) ===== */
 .bubble-card {
-  background: #fff;
+  background: var(--surface-raised);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-bubble);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--line);
+  box-shadow: none;
 }
 
 .bubble-btn {
-  /* 아이마음 톤(강): 마시멜로 pill → 각진 12px radius */
-  border-radius: 12px;
-  box-shadow: var(--btn-shadow, var(--shadow-bubble));
-  transition: all 0.15s ease;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  transition: background-color 0.15s ease-out, transform 0.1s ease-out, filter 0.15s ease-out;
   cursor: pointer;
   font-weight: 700;
-  border: none;
   outline: none;
-}
-
-.bubble-btn:hover {
-  box-shadow: var(--btn-shadow-hover, var(--shadow-bubble-hover));
-  transform: translateY(-1px);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .bubble-btn:active {
-  transform: scale(0.96) translateY(0);
-  box-shadow: var(--btn-shadow, var(--shadow-card));
+  transform: scale(0.98);
+}
+
+.bubble-btn:focus-visible {
+  box-shadow: var(--focus-ring);
 }
 
 /* ===== Child play mode ===== */
@@ -151,9 +196,8 @@ body {
 
 /* ===== Focus ring ===== */
 :focus-visible {
-  outline: 2px solid var(--color-mint);
+  outline: 2px solid var(--apricot-strong);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
 /* ===== Animation keyframes ===== */

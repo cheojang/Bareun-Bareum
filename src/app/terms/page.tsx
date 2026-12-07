@@ -12,19 +12,19 @@ const CONTACT_EMAIL = "support@sori-app.kr";
 
 export default function TermsPage() {
   return (
-    <div className="max-w-2xl mx-auto px-5 py-10 text-[#3D3530]" style={{ fontFamily: "Pretendard, sans-serif" }}>
+    <div className="max-w-2xl mx-auto px-5 py-10 text-ink" style={{ fontFamily: "Pretendard, sans-serif" }}>
 
       {/* 헤더 */}
       <div className="mb-8">
-        <Link href="/" className="text-sm text-[#FFB38A] hover:underline">← 홈으로</Link>
+        <Link href="/" className="text-sm text-apricot-strong hover:underline">← 홈으로</Link>
         <h1 className="text-2xl font-black mt-4 mb-1">이용약관</h1>
-        <p className="text-sm text-[#8B7E74]">시행일: {EFFECTIVE_DATE}</p>
+        <p className="text-sm text-ink-muted">시행일: {EFFECTIVE_DATE}</p>
       </div>
 
       {/* 핵심 고지 박스 */}
-      <div className="bg-[#FFF5EE] border-l-4 border-[#FFB38A] rounded-r-2xl px-5 py-4 mb-8">
-        <p className="font-bold text-sm text-[#3D3530] mb-1">⚠️ 중요 안내 — 반드시 읽어주세요</p>
-        <p className="text-sm text-[#8B7E74] leading-relaxed">
+      <div className="bg-apricot-soft border-l-4 border-apricot rounded-r-2xl px-5 py-4 mb-8">
+        <p className="font-bold text-sm text-ink mb-1">⚠️ 중요 안내 — 반드시 읽어주세요</p>
+        <p className="text-sm text-ink-muted leading-relaxed">
           {SERVICE_NAME}은 <strong>가정에서의 언어 발달 보조 학습 도구</strong>입니다.
           의료기기·의료 서비스·언어재활 치료가 아니며, 전문 언어재활사의 진단·처방·치료를
           대체할 수 없습니다. 아이의 발음 또는 언어 발달에 우려가 있으시면 반드시
@@ -46,7 +46,7 @@ export default function TermsPage() {
         {/* 제2조 */}
         <section>
           <h2 className="font-bold text-base mb-2">제2조 (서비스의 성격 및 한계)</h2>
-          <ol className="list-decimal pl-5 space-y-2 text-[#3D3530]">
+          <ol className="list-decimal pl-5 space-y-2 text-ink">
             <li>
               서비스는 아동의 발음 연습을 돕기 위한 <strong>교육·학습 보조 소프트웨어</strong>입니다.
             </li>
@@ -167,21 +167,21 @@ export default function TermsPage() {
         </section>
 
         {/* 문의 */}
-        <section className="bg-[#F5F5F5] rounded-2xl px-5 py-4">
+        <section className="bg-surface-sunken rounded-2xl px-5 py-4">
           <p className="font-bold text-sm mb-1">문의</p>
-          <p className="text-[#8B7E74]">이메일: <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a></p>
+          <p className="text-ink-muted">이메일: <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a></p>
         </section>
 
         {/* 사업자 정보 (전자상거래법 제10조 필수 표시 사항) */}
-        <section className="bg-[#F5F5F5] rounded-2xl px-5 py-4 text-xs text-[#8B7E74] leading-relaxed">
-          <p className="font-bold text-sm text-[#3D3530] mb-1.5">사업자 정보</p>
+        <section className="bg-surface-sunken rounded-2xl px-5 py-4 text-xs text-ink-muted leading-relaxed">
+          <p className="font-bold text-sm text-ink mb-1.5">사업자 정보</p>
           <p><BusinessInfoLines /></p>
         </section>
 
       </div>
 
       {/* 하단 링크 */}
-      <div className="mt-10 pt-6 border-t border-[#F0E8E0] flex gap-4 text-xs text-[#8B7E74]">
+      <div className="mt-10 pt-6 border-t border-line flex gap-4 text-xs text-ink-muted">
         <Link href="/privacy" className="hover:underline">개인정보 처리방침</Link>
         <Link href="/" className="hover:underline">홈으로</Link>
       </div>

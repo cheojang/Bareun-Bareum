@@ -3,7 +3,7 @@ export function LoadingSpinner({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
     <div className="flex items-center justify-center">
       <div
-        className={`${sizeMap[size]} rounded-full border-4 border-[#FFD4B8] border-t-[#FFB38A] animate-spin`}
+        className={`${sizeMap[size]} rounded-full border-4 border-apricot border-t-apricot animate-spin`}
       />
     </div>
   );

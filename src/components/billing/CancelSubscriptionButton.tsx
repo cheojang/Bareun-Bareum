@@ -46,7 +46,7 @@ export function CancelSubscriptionButton({ periodEnd }: Props) {
     <button
       onClick={handleCancel}
       disabled={loading}
-      className="text-xs text-[#B0A89E] underline underline-offset-2 hover:text-[#8B7E74] transition-colors disabled:opacity-50"
+      className="text-xs text-ink-subtle underline underline-offset-2 hover:text-ink-muted transition-colors disabled:opacity-50"
     >
       {loading ? "처리 중..." : "구독 취소"}
     </button>

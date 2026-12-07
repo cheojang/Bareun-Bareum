@@ -100,8 +100,8 @@ export function PushNotificationCard() {
         <div className="flex items-center gap-3 min-w-0">
           <span className="text-2xl">🔔</span>
           <div className="min-w-0">
-            <p className="font-bold text-[#3D3530]">연습 알림</p>
-            <p className="text-xs text-[#8B7E74]">매일 저녁 7시, 오늘의 루틴을 알려드려요</p>
+            <p className="font-bold text-ink">연습 알림</p>
+            <p className="text-xs text-ink-muted">매일 저녁 7시, 오늘의 루틴을 알려드려요</p>
           </div>
         </div>
 
@@ -111,7 +111,7 @@ export function PushNotificationCard() {
             disabled={busy}
             aria-label={state === "on" ? "알림 끄기" : "알림 켜기"}
             className={`relative w-12 h-7 rounded-full transition-colors flex-shrink-0 disabled:opacity-50 ${
-              state === "on" ? "bg-[#FFB38A]" : "bg-[#E5DDD4]"
+              state === "on" ? "bg-apricot" : "bg-[#E5DDD4]"
             }`}
           >
             <span
@@ -124,9 +124,9 @@ export function PushNotificationCard() {
       </div>
 
       {state === "ios-install" && (
-        <div className="mt-3 p-3 bg-[#FFF5EE] rounded-2xl">
-          <p className="text-xs text-[#8B7E74] leading-relaxed">
-            아이폰에서는 <span className="font-bold text-[#3D3530]">홈 화면에 추가</span>해야 알림을 받을 수 있어요.
+        <div className="mt-3 p-3 bg-apricot-soft rounded-2xl">
+          <p className="text-xs text-ink-muted leading-relaxed">
+            아이폰에서는 <span className="font-bold text-ink">홈 화면에 추가</span>해야 알림을 받을 수 있어요.
             <br />
             Safari 하단 <span className="font-bold">공유 버튼 (□↑)</span> →{" "}
             <span className="font-bold">&ldquo;홈 화면에 추가&rdquo;</span> 후 추가된 앱에서 켜주세요.
@@ -135,16 +135,16 @@ export function PushNotificationCard() {
       )}
 
       {state === "denied" && (
-        <div className="mt-3 p-3 bg-[#FFF5EE] rounded-2xl">
-          <p className="text-xs text-[#8B7E74] leading-relaxed">
+        <div className="mt-3 p-3 bg-apricot-soft rounded-2xl">
+          <p className="text-xs text-ink-muted leading-relaxed">
             알림이 차단되어 있어요. 브라우저 설정에서{" "}
-            <span className="font-bold text-[#3D3530]">알림 허용</span>으로 변경해주세요.
+            <span className="font-bold text-ink">알림 허용</span>으로 변경해주세요.
           </p>
         </div>
       )}
 
       {state === "unsupported" && (
-        <p className="mt-3 text-xs text-[#A89B8E]">이 브라우저는 알림을 지원하지 않아요.</p>
+        <p className="mt-3 text-xs text-ink-muted">이 브라우저는 알림을 지원하지 않아요.</p>
       )}
     </BubbleCard>
   );

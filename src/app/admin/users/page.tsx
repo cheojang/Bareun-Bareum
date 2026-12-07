@@ -88,8 +88,8 @@ export default async function AdminUsersPage({
     <div className="px-4 pt-6 pb-16 max-w-5xl mx-auto space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#3D3530]">👥 회원 관리</h1>
-          <p className="text-xs text-[#C4B5A8] mt-0.5">
+          <h1 className="text-2xl font-black text-ink">👥 회원 관리</h1>
+          <p className="text-xs text-ink-subtle mt-0.5">
             총 {total.toLocaleString()}명{q && ` · "${q}" 검색 결과`} · {page}/{totalPages}페이지
           </p>
         </div>
@@ -101,11 +101,11 @@ export default async function AdminUsersPage({
             name="q"
             defaultValue={q}
             placeholder="이메일 또는 이름 검색"
-            className="px-4 py-2 rounded-2xl border-2 border-[#F0E8E0] text-sm bg-white/85 focus:outline-none focus:border-[#FFB38A] w-56"
+            className="px-4 py-2 rounded-2xl border-2 border-line text-sm bg-white/85 focus:outline-none focus:border-apricot w-56"
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-2xl text-sm font-bold bg-[#FFB38A] text-white hover:bg-[#FF9A6C] transition-colors"
+            className="px-4 py-2 rounded-2xl text-sm font-bold bg-apricot text-on-apricot hover:bg-[#FF9A6C] transition-colors"
           >
             검색
           </button>
@@ -113,24 +113,24 @@ export default async function AdminUsersPage({
       </div>
 
       <div
-        className="rounded-3xl border-2 border-[#F0E8E0] overflow-x-auto"
+        className="rounded-3xl border-2 border-line overflow-x-auto"
         style={{ background: "rgba(255,255,255,0.85)" }}
       >
         <table className="w-full text-sm min-w-[640px]">
           <thead>
-            <tr className="border-b border-[#F0E8E0]">
-              <th className="text-left py-3 px-4 text-xs font-bold text-[#8B7E74]">이메일</th>
-              <th className="text-left py-3 px-2 text-xs font-bold text-[#8B7E74]">이름</th>
-              <th className="text-left py-3 px-2 text-xs font-bold text-[#8B7E74]">플랜</th>
-              <th className="text-center py-3 px-2 text-xs font-bold text-[#8B7E74]">아이</th>
-              <th className="text-left py-3 px-2 text-xs font-bold text-[#8B7E74]">가입일</th>
-              <th className="text-left py-3 px-4 text-xs font-bold text-[#8B7E74]">마지막 연습</th>
+            <tr className="border-b border-line">
+              <th className="text-left py-3 px-4 text-xs font-bold text-ink-muted">이메일</th>
+              <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">이름</th>
+              <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">플랜</th>
+              <th className="text-center py-3 px-2 text-xs font-bold text-ink-muted">아이</th>
+              <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">가입일</th>
+              <th className="text-left py-3 px-4 text-xs font-bold text-ink-muted">마지막 연습</th>
             </tr>
           </thead>
           <tbody>
             {users.length === 0 && (
               <tr>
-                <td colSpan={6} className="py-10 text-center text-xs text-[#C4B5A8]">
+                <td colSpan={6} className="py-10 text-center text-xs text-ink-subtle">
                   {q ? "검색 결과가 없어요" : "회원이 없어요"}
                 </td>
               </tr>
@@ -138,14 +138,14 @@ export default async function AdminUsersPage({
             {users.map((u) => {
               const plan = planLabel(u);
               return (
-                <tr key={u.id} className="border-b border-[#F5F0EB] hover:bg-[#FDFAF7]">
-                  <td className="py-2.5 px-4 font-semibold text-[#3D3530]">
+                <tr key={u.id} className="border-b border-line hover:bg-[#FDFAF7]">
+                  <td className="py-2.5 px-4 font-semibold text-ink">
                     {u.email}
                     {u.email.endsWith("@test.com") && (
-                      <span className="ml-1.5 text-[10px] text-[#C4B5A8] font-bold">DEV</span>
+                      <span className="ml-1.5 text-[10px] text-ink-subtle font-bold">DEV</span>
                     )}
                   </td>
-                  <td className="py-2.5 px-2 text-[#8B7E74]">{u.name ?? "—"}</td>
+                  <td className="py-2.5 px-2 text-ink-muted">{u.name ?? "—"}</td>
                   <td className="py-2.5 px-2">
                     <span
                       className="text-[11px] font-bold px-2 py-0.5 rounded-full"
@@ -154,14 +154,14 @@ export default async function AdminUsersPage({
                       {plan.label}
                     </span>
                     {u.role === "therapist" && (
-                      <span className="ml-1 text-[10px] text-[#8B7EFF] font-bold">치료사</span>
+                      <span className="ml-1 text-[10px] text-sky-strong font-bold">치료사</span>
                     )}
                   </td>
-                  <td className="py-2.5 px-2 text-center text-[#3D3530] font-bold">
+                  <td className="py-2.5 px-2 text-center text-ink font-bold">
                     {u._count.children}
                   </td>
-                  <td className="py-2.5 px-2 text-[#8B7E74]">{fmtDate(u.createdAt)}</td>
-                  <td className="py-2.5 px-4 text-[#8B7E74]">
+                  <td className="py-2.5 px-2 text-ink-muted">{fmtDate(u.createdAt)}</td>
+                  <td className="py-2.5 px-4 text-ink-muted">
                     {fmtDate(u.practiceHistory[0]?.startedAt)}
                   </td>
                 </tr>
@@ -175,7 +175,7 @@ export default async function AdminUsersPage({
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-2 text-sm">
           <PageLink page={page - 1} q={q} disabled={page <= 1}>← 이전</PageLink>
-          <span className="text-[#8B7E74] font-semibold px-2">{page} / {totalPages}</span>
+          <span className="text-ink-muted font-semibold px-2">{page} / {totalPages}</span>
           <PageLink page={page + 1} q={q} disabled={page >= totalPages}>다음 →</PageLink>
         </div>
       )}
@@ -184,37 +184,37 @@ export default async function AdminUsersPage({
           (이 기능 추가 이전에 탈퇴한 회원은 데이터가 남아있지 않아 조회 불가) */}
       {!q && (
         <div className="pt-2">
-          <h2 className="text-base font-black text-[#3D3530] mb-1">🚪 탈퇴 회원</h2>
-          <p className="text-xs text-[#C4B5A8] mb-3">
+          <h2 className="text-base font-black text-ink mb-1">🚪 탈퇴 회원</h2>
+          <p className="text-xs text-ink-subtle mb-3">
             총 {deletedTotal.toLocaleString()}명 · 최근 탈퇴순 최대 100명 표시 · 탈퇴 시 계정 정보는 삭제되며 아래는 탈퇴 시점 스냅샷입니다
           </p>
           <div
-            className="rounded-3xl border-2 border-[#F0E8E0] overflow-x-auto"
+            className="rounded-3xl border-2 border-line overflow-x-auto"
             style={{ background: "rgba(255,255,255,0.85)" }}
           >
             <table className="w-full text-sm min-w-[480px]">
               <thead>
-                <tr className="border-b border-[#F0E8E0]">
-                  <th className="text-left py-3 px-4 text-xs font-bold text-[#8B7E74]">이메일</th>
-                  <th className="text-left py-3 px-2 text-xs font-bold text-[#8B7E74]">이름</th>
-                  <th className="text-left py-3 px-2 text-xs font-bold text-[#8B7E74]">가입일</th>
-                  <th className="text-left py-3 px-4 text-xs font-bold text-[#8B7E74]">탈퇴일</th>
+                <tr className="border-b border-line">
+                  <th className="text-left py-3 px-4 text-xs font-bold text-ink-muted">이메일</th>
+                  <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">이름</th>
+                  <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">가입일</th>
+                  <th className="text-left py-3 px-4 text-xs font-bold text-ink-muted">탈퇴일</th>
                 </tr>
               </thead>
               <tbody>
                 {deletedUsers.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="py-10 text-center text-xs text-[#C4B5A8]">
+                    <td colSpan={4} className="py-10 text-center text-xs text-ink-subtle">
                       탈퇴한 회원이 없어요
                     </td>
                   </tr>
                 )}
                 {deletedUsers.map((u) => (
-                  <tr key={u.id} className="border-b border-[#F5F0EB] hover:bg-[#FDFAF7]">
-                    <td className="py-2.5 px-4 font-semibold text-[#3D3530]">{u.email}</td>
-                    <td className="py-2.5 px-2 text-[#8B7E74]">{u.name ?? "—"}</td>
-                    <td className="py-2.5 px-2 text-[#8B7E74]">{fmtDate(u.createdAt)}</td>
-                    <td className="py-2.5 px-4 text-[#8B7E74]">{fmtDate(u.deletedAt)}</td>
+                  <tr key={u.id} className="border-b border-line hover:bg-[#FDFAF7]">
+                    <td className="py-2.5 px-4 font-semibold text-ink">{u.email}</td>
+                    <td className="py-2.5 px-2 text-ink-muted">{u.name ?? "—"}</td>
+                    <td className="py-2.5 px-2 text-ink-muted">{fmtDate(u.createdAt)}</td>
+                    <td className="py-2.5 px-4 text-ink-muted">{fmtDate(u.deletedAt)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -239,7 +239,7 @@ function PageLink({
 }) {
   if (disabled) {
     return (
-      <span className="px-3 py-1.5 rounded-xl text-[#C4B5A8] font-semibold cursor-not-allowed">
+      <span className="px-3 py-1.5 rounded-xl text-ink-subtle font-semibold cursor-not-allowed">
         {children}
       </span>
     );
@@ -250,7 +250,7 @@ function PageLink({
   return (
     <a
       href={`/admin/users?${params.toString()}`}
-      className="px-3 py-1.5 rounded-xl text-[#3D3530] font-semibold hover:bg-[#FFF5EE] transition-colors"
+      className="px-3 py-1.5 rounded-xl text-ink font-semibold hover:bg-apricot-soft transition-colors"
     >
       {children}
     </a>

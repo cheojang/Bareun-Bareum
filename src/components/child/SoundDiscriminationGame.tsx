@@ -180,7 +180,7 @@ export function SoundDiscriminationGame({ pairs, onDone, rounds = 2 }: Props) {
         </span>
         {revealed && (
           <>
-            <span className="mt-0.5 font-black text-[#0D9488] text-base animate-bounce-in">{round.pair.word}</span>
+            <span className="mt-0.5 font-black text-leaf text-base animate-bounce-in">{round.pair.word}</span>
             <span className="absolute -top-2 -right-2 text-2xl animate-bounce-in">⭐</span>
           </>
         )}
@@ -214,8 +214,8 @@ export function SoundDiscriminationGame({ pairs, onDone, rounds = 2 }: Props) {
       <div className="animate-float mb-1">
         <SoriMascot size={80} variant="full" animated />
       </div>
-      <h2 className="text-xl font-black text-[#3D3530] mb-1">어떤 소리가 맞을까요? 🎧</h2>
-      <p className="text-sm text-[#8B7E74] mb-4">그림에 <b className="text-[#FFB38A]">맞는 소리</b>를 골라요</p>
+      <h2 className="text-xl font-black text-ink mb-1">어떤 소리가 맞을까요? 🎧</h2>
+      <p className="text-sm text-ink-muted mb-4">그림에 <b className="text-apricot-strong">맞는 소리</b>를 골라요</p>
 
       {/* 목표 그림 */}
       <div className="mb-5">
@@ -254,12 +254,12 @@ export function SoundDiscriminationGame({ pairs, onDone, rounds = 2 }: Props) {
           await new Promise((r) => setTimeout(r, 250));
           await playWithHighlight("right", sound2!);
         }}
-        className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-full bg-white shadow-sm border border-[#7EDFD0] text-[#0D9488] font-black transition-all active:scale-95"
+        className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-full bg-white shadow-sm border border-line text-leaf font-black transition-all active:scale-95"
       >
         <span className="text-lg">🔊</span> 두 소리 다시 듣기
       </button>
 
-      <button type="button" onClick={onDone} className="mt-5 text-xs text-[#8B7E74] underline underline-offset-2">
+      <button type="button" onClick={onDone} className="mt-5 text-xs text-ink-muted underline underline-offset-2">
         건너뛰기 →
       </button>
     </div>

@@ -51,7 +51,7 @@ export function GrassCalendar({ data, weeks = 12 }: GrassCalendarProps) {
         ))}
       </div>
       {/* Legend */}
-      <div className="flex items-center gap-2 mt-3 text-xs text-[#8B7E74]">
+      <div className="flex items-center gap-2 mt-3 text-xs text-ink-muted">
         <span>적음</span>
         {["#F0E8E0", "#FFD4B8", "#FFB38A", "#FF8A50"].map((c) => (
           <div key={c} className="grass-cell w-4 h-4" style={{ backgroundColor: c }} />

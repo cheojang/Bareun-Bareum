@@ -14,9 +14,9 @@ export const dynamic = "force-dynamic";
 /** 증감 화살표 + 색 */
 function Delta({ now, prev, unit }: { now: number; prev: number; unit: string }) {
   const diff = now - prev;
-  if (diff === 0) return <span className="text-[11px] text-[#A89B8E]">지난주와 같아요</span>;
+  if (diff === 0) return <span className="text-[11px] text-ink-muted">지난주와 같아요</span>;
   return diff > 0 ? (
-    <span className="text-[11px] font-bold text-[#0D9488]">▲ {diff}{unit} 늘었어요</span>
+    <span className="text-[11px] font-bold text-leaf">▲ {diff}{unit} 늘었어요</span>
   ) : (
     <span className="text-[11px] font-bold text-[#EC4899]">▼ {Math.abs(diff)}{unit} 줄었어요</span>
   );
@@ -127,8 +127,8 @@ export default async function WeeklyReportPage() {
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-8">
       <div>
-        <h2 className="text-2xl font-black text-[#3D3530]">주간 리포트 📊</h2>
-        <p className="text-sm text-[#8B7E74] mt-1">
+        <h2 className="text-2xl font-black text-ink">주간 리포트 📊</h2>
+        <p className="text-sm text-ink-muted mt-1">
           {kstNow.getUTCMonth() + 1}월 {weekOfMonth}주차 · {fmt(thisWeekStart)} ~ {fmt(weekEnd)} · {child.name}
         </p>
       </div>
@@ -136,32 +136,32 @@ export default async function WeeklyReportPage() {
       {/* 핵심 지표 — 지난주 대비 */}
       <div className="grid grid-cols-3 gap-2.5">
         <BubbleCard padding="sm" className="text-center">
-          <p className="text-2xl font-black text-[#3D3530]">{stats.days}<span className="text-sm text-[#A89B8E]">/7일</span></p>
-          <p className="text-[11px] text-[#8B7E74] mb-1">연습한 날</p>
+          <p className="text-2xl font-black text-ink">{stats.days}<span className="text-sm text-ink-muted">/7일</span></p>
+          <p className="text-[11px] text-ink-muted mb-1">연습한 날</p>
           <Delta now={stats.days} prev={stats.prevDays} unit="일" />
         </BubbleCard>
         <BubbleCard padding="sm" className="text-center">
-          <p className="text-2xl font-black text-[#3D3530]">{stats.words}<span className="text-sm text-[#A89B8E]">개</span></p>
-          <p className="text-[11px] text-[#8B7E74] mb-1">연습 단어</p>
+          <p className="text-2xl font-black text-ink">{stats.words}<span className="text-sm text-ink-muted">개</span></p>
+          <p className="text-[11px] text-ink-muted mb-1">연습 단어</p>
           <Delta now={stats.words} prev={stats.prevWords} unit="개" />
         </BubbleCard>
         <BubbleCard padding="sm" className="text-center">
-          <p className="text-2xl font-black text-[#3D3530]">
+          <p className="text-2xl font-black text-ink">
             {stats.accuracy === null ? "—" : `${stats.accuracy}`}
-            {stats.accuracy !== null && <span className="text-sm text-[#A89B8E]">%</span>}
+            {stats.accuracy !== null && <span className="text-sm text-ink-muted">%</span>}
           </p>
-          <p className="text-[11px] text-[#8B7E74] mb-1">정확도</p>
+          <p className="text-[11px] text-ink-muted mb-1">정확도</p>
           {stats.accuracy !== null && stats.prevAccuracy !== null ? (
             <Delta now={stats.accuracy} prev={stats.prevAccuracy} unit="%p" />
           ) : (
-            <span className="text-[11px] text-[#A89B8E]">비교 기록 없음</span>
+            <span className="text-[11px] text-ink-muted">비교 기록 없음</span>
           )}
         </BubbleCard>
       </div>
 
       {/* 이번 주 졸업한 단어 */}
       <BubbleCard color="mint">
-        <p className="font-bold text-[#3D3530] mb-2">🎓 이번 주 졸업한 단어</p>
+        <p className="font-bold text-ink mb-2">🎓 이번 주 졸업한 단어</p>
         {graduatedThisWeek.length > 0 ? (
           <div className="flex flex-wrap gap-1.5">
             {graduatedThisWeek.map((g) => (
@@ -169,7 +169,7 @@ export default async function WeeklyReportPage() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-[#8B7E74]">
+          <p className="text-sm text-ink-muted">
             아직 없어요. 복습에서 5번 연속 성공하면 단어가 졸업해요!
           </p>
         )}
@@ -178,37 +178,37 @@ export default async function WeeklyReportPage() {
       {/* 집중 필요 음소 + 현재 난이도 */}
       <BubbleCard>
         <div className="flex items-center justify-between mb-2">
-          <p className="font-bold text-[#3D3530]">🎯 다음 주 집중 포인트</p>
+          <p className="font-bold text-ink">🎯 다음 주 집중 포인트</p>
           <PastelBadge color="lavender">난이도 {DIFFICULTY_LABEL[difficulty]}</PastelBadge>
         </div>
         {weakPhonemes.length > 0 ? (
           <div className="space-y-2">
             {weakPhonemes.map((w) => (
               <div key={w.phoneme} className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-xl bg-[#FFF5EE] flex items-center justify-center font-black text-[#FF9B6A]">
+                <span className="w-9 h-9 rounded-xl bg-apricot-soft flex items-center justify-center font-black text-[#FF9B6A]">
                   {w.phoneme}
                 </span>
                 <div className="flex-1">
-                  <div className="h-2 bg-[#F0E8E0] rounded-full overflow-hidden">
+                  <div className="h-2 bg-surface-sunken rounded-full overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#FFB38A]"
+                      className="h-full rounded-full bg-apricot"
                       style={{ width: `${Math.min(100, Math.round(w.errorRate))}%` }}
                     />
                   </div>
                 </div>
-                <span className="text-xs text-[#8B7E74] w-20 text-right">{w.weaknessLevel}</span>
+                <span className="text-xs text-ink-muted w-20 text-right">{w.weaknessLevel}</span>
               </div>
             ))}
           </div>
         ) : (
-          <p className="text-sm text-[#8B7E74]">집중 교정이 필요한 음소가 없어요. 잘하고 있어요! 🌟</p>
+          <p className="text-sm text-ink-muted">집중 교정이 필요한 음소가 없어요. 잘하고 있어요! 🌟</p>
         )}
       </BubbleCard>
 
       {/* 코칭 한 줄 */}
       <BubbleCard color="peach">
-        <p className="font-bold text-[#3D3530] mb-1">💌 다음 주를 위한 한마디</p>
-        <p className="text-sm text-[#8B7E74] leading-relaxed">{coaching}</p>
+        <p className="font-bold text-ink mb-1">💌 다음 주를 위한 한마디</p>
+        <p className="text-sm text-ink-muted leading-relaxed">{coaching}</p>
       </BubbleCard>
 
       <Link href="/dashboard/routine" className="block">

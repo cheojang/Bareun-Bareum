@@ -76,7 +76,7 @@ export function MascotLoader({
         />
       </div>
 
-      <p className="text-sm font-bold text-[#8B7E74] animate-pulse">{message}</p>
+      <p className="text-sm font-bold text-ink-muted animate-pulse">{message}</p>
     </div>
   );
 }

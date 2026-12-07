@@ -31,8 +31,8 @@ export default async function AdminLayout({
       >
         <div className="px-6 py-3 flex items-center gap-3">
           <span className="text-lg">🛡️</span>
-          <p className="font-black text-[#3D3530]">관리자 패널</p>
-          <span className="text-xs text-[#C4B5A8] ml-auto">{session?.user?.email}</span>
+          <p className="font-black text-ink">관리자 패널</p>
+          <span className="text-xs text-ink-subtle ml-auto">{session?.user?.email}</span>
         </div>
         <AdminNav />
       </header>

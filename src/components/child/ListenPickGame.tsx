@@ -97,14 +97,14 @@ export function ListenPickGame({ pool, onDone, rounds = 2 }: Props) {
       <div className="animate-float mb-1">
         <SoriMascot size={84} variant="full" animated />
       </div>
-      <h2 className="text-xl font-black text-[#3D3530] mb-1">잠깐! 소리 듣고 맞춰봐요 🎧</h2>
-      <p className="text-sm text-[#8B7E74] mb-4">어떤 그림일까요?</p>
+      <h2 className="text-xl font-black text-ink mb-1">잠깐! 소리 듣고 맞춰봐요 🎧</h2>
+      <p className="text-sm text-ink-muted mb-4">어떤 그림일까요?</p>
 
       {/* 다시 듣기 */}
       <button
         type="button"
         onClick={() => play(round.target.word).catch(() => {})}
-        className="flex items-center gap-2 px-5 py-2.5 mb-6 rounded-full bg-white shadow-sm border border-[#7EDFD0] text-[#0D9488] font-black transition-all active:scale-95"
+        className="flex items-center gap-2 px-5 py-2.5 mb-6 rounded-full bg-white shadow-sm border border-line text-leaf font-black transition-all active:scale-95"
       >
         <span className="text-lg">🔊</span> 다시 듣기
       </button>
@@ -129,7 +129,7 @@ export function ListenPickGame({ pool, onDone, rounds = 2 }: Props) {
               <WordImage word={card.word} imageSlug={card.imageSlug} size="xl" />
               {/* 정답 맞히면 단어 공개 */}
               {isCorrect && (
-                <span className="mt-1 font-black text-[#0D9488] text-lg animate-bounce-in">{card.word}</span>
+                <span className="mt-1 font-black text-leaf text-lg animate-bounce-in">{card.word}</span>
               )}
               {isCorrect && (
                 <span className="absolute -top-2 -right-2 text-2xl animate-bounce-in">⭐</span>
@@ -143,7 +143,7 @@ export function ListenPickGame({ pool, onDone, rounds = 2 }: Props) {
       <button
         type="button"
         onClick={onDone}
-        className="mt-7 text-xs text-[#8B7E74] underline underline-offset-2"
+        className="mt-7 text-xs text-ink-muted underline underline-offset-2"
       >
         건너뛰기 →
       </button>

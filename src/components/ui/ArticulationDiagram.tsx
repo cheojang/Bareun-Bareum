@@ -50,8 +50,8 @@ export function ArticulationDiagram({ phoneme, size = "md", showHint = true, cla
         className="rounded-2xl"
       />
       {showHint && (
-        <p className="text-xs font-semibold text-[#8B7E74] text-center leading-snug px-2">
-          <span className="text-[#FFB38A] font-black">{ph}</span> {articulationHint(slug)}
+        <p className="text-xs font-semibold text-ink-muted text-center leading-snug px-2">
+          <span className="text-apricot-strong font-black">{ph}</span> {articulationHint(slug)}
         </p>
       )}
     </div>

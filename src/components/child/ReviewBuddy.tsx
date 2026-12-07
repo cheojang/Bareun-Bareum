@@ -52,9 +52,9 @@ export function ReviewBuddy({ reactionType, reactionId }: Props) {
     <div className="relative flex flex-col items-center" style={{ width: 96 }}>
       {/* 말풍선 */}
       {bubble && (
-        <div className="absolute -top-9 px-3 py-1.5 rounded-2xl bg-white shadow-md border border-[#F0E8E0] text-sm font-black text-[#3D3530] whitespace-nowrap animate-bounce-in z-10">
+        <div className="absolute -top-9 px-3 py-1.5 rounded-2xl bg-white shadow-md border border-line text-sm font-black text-ink whitespace-nowrap animate-bounce-in z-10">
           {bubble}
-          <span className="absolute left-1/2 -translate-x-1/2 -bottom-[5px] w-2.5 h-2.5 bg-white border-r border-b border-[#F0E8E0] rotate-45" />
+          <span className="absolute left-1/2 -translate-x-1/2 -bottom-[5px] w-2.5 h-2.5 bg-white border-r border-b border-line rotate-45" />
         </div>
       )}
 

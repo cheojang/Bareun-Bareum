@@ -186,16 +186,16 @@ export default async function ComprehensivePage({
       <div className="px-5 pt-10 max-w-lg mx-auto text-center">
         <BubbleCard color="peach">
           <p className="text-4xl mb-3">📋</p>
-          <p className="font-bold text-[#3D3530] text-lg mb-2">데이터를 조금 더 모아봐요!</p>
-          <p className="text-sm text-[#8B7E74] leading-relaxed">
-            현재 <span className="font-bold text-[#FFB38A]">{totalCount}개</span> 기록이 있어요.
+          <p className="font-bold text-ink text-lg mb-2">데이터를 조금 더 모아봐요!</p>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            현재 <span className="font-bold text-apricot-strong">{totalCount}개</span> 기록이 있어요.
             <br />10개 이상 입력하면 종합 분석이 가능해요.
           </p>
-          <div className="h-3 bg-[#F0E8E0] rounded-full mt-4 overflow-hidden">
-            <div className="h-full bg-[#FFB38A] rounded-full" style={{ width: `${(totalCount / 10) * 100}%` }} />
+          <div className="h-3 bg-surface-sunken rounded-full mt-4 overflow-hidden">
+            <div className="h-full bg-apricot rounded-full" style={{ width: `${(totalCount / 10) * 100}%` }} />
           </div>
-          <p className="text-xs text-[#8B7E74] mt-2">{totalCount} / 10개</p>
-          <Link href="/dashboard/answer-note" className="inline-block mt-5 px-6 py-2.5 bg-[#FFB38A] text-white rounded-full text-sm font-bold">
+          <p className="text-xs text-ink-muted mt-2">{totalCount} / 10개</p>
+          <Link href="/dashboard/answer-note" className="inline-block mt-5 px-6 py-2.5 bg-apricot text-on-apricot rounded-full text-sm font-bold">
             발음 분석 하러 가기 →
           </Link>
         </BubbleCard>
@@ -260,61 +260,61 @@ export default async function ComprehensivePage({
 
       {/* ── 헤더 ── */}
       <div>
-        <Link href="/dashboard/answer-note" className="inline-flex items-center gap-1 text-xs text-[#8B7E74] mb-3 hover:text-[#FFB38A] transition-colors">
+        <Link href="/dashboard/answer-note" className="inline-flex items-center gap-1 text-xs text-ink-muted mb-3 hover:text-apricot-strong transition-colors">
           ← 발음 분석으로
         </Link>
-        <h2 className="text-2xl font-black text-[#3D3530]">📊 종합 발음 리포트</h2>
-        <p className="text-sm text-[#8B7E74] mt-1">{child.name} · {totalCount}개 기록 기준 · {today}</p>
+        <h2 className="text-2xl font-black text-ink">📊 종합 발음 리포트</h2>
+        <p className="text-sm text-ink-muted mt-1">{child.name} · {totalCount}개 기록 기준 · {today}</p>
       </div>
 
       {/* ── 섹션 1: 발음 분석 요약 ── */}
       <BubbleCard>
-        <p className="font-bold text-[#3D3530] mb-4">📊 발음 분석 요약</p>
+        <p className="font-bold text-ink mb-4">📊 발음 분석 요약</p>
         <div className="grid grid-cols-3 gap-3">
-          <div className="bg-[#FFF5EE] rounded-2xl p-3 text-center">
-            <p className="text-2xl font-black text-[#FFB38A]">{weakPhonemes.length}</p>
-            <p className="text-[11px] font-semibold text-[#3D3530] mt-1">분석한 소리</p>
-            <p className="text-[10px] text-[#8B7E74]">종류</p>
+          <div className="bg-apricot-soft rounded-2xl p-3 text-center">
+            <p className="text-2xl font-black text-apricot-strong">{weakPhonemes.length}</p>
+            <p className="text-[11px] font-semibold text-ink mt-1">분석한 소리</p>
+            <p className="text-[10px] text-ink-muted">종류</p>
           </div>
-          <div className="bg-[#FEF2F2] rounded-2xl p-3 text-center">
-            <p className="text-2xl font-black text-[#FCA5A5]">{grouped["집중교정필요"].length}</p>
-            <p className="text-[11px] font-semibold text-[#3D3530] mt-1">집중 연습</p>
-            <p className="text-[10px] text-[#8B7E74]">필요한 소리</p>
+          <div className="bg-danger-soft rounded-2xl p-3 text-center">
+            <p className="text-2xl font-black text-danger">{grouped["집중교정필요"].length}</p>
+            <p className="text-[11px] font-semibold text-ink mt-1">집중 연습</p>
+            <p className="text-[10px] text-ink-muted">필요한 소리</p>
           </div>
           <div className="bg-[#F0FDFB] rounded-2xl p-3 text-center">
-            <p className="text-2xl font-black text-[#7EDFD0]">{grouped["관찰중"].length + grouped["정상범위"].length}</p>
-            <p className="text-[11px] font-semibold text-[#3D3530] mt-1">잘 따라오는</p>
-            <p className="text-[10px] text-[#8B7E74]">소리</p>
+            <p className="text-2xl font-black text-leaf">{grouped["관찰중"].length + grouped["정상범위"].length}</p>
+            <p className="text-[11px] font-semibold text-ink mt-1">잘 따라오는</p>
+            <p className="text-[10px] text-ink-muted">소리</p>
           </div>
         </div>
-        <p className="text-[11px] text-[#8B7E74] mt-3 text-center">총 {totalCount}개 기록 기준</p>
+        <p className="text-[11px] text-ink-muted mt-3 text-center">총 {totalCount}개 기록 기준</p>
       </BubbleCard>
 
       {/* ── 섹션 2: 오류 유형 분석 ── */}
       {categoryStats.length > 0 && (
         <BubbleCard>
-          <p className="font-bold text-[#3D3530] mb-1">🔎 발음 오류 유형 분석</p>
-          <p className="text-xs text-[#8B7E74] mb-4 leading-relaxed">
+          <p className="font-bold text-ink mb-1">🔎 발음 오류 유형 분석</p>
+          <p className="text-xs text-ink-muted mb-4 leading-relaxed">
             아이가 어떤 방식으로 소리를 틀리는지 분류한 결과예요.
             가장 많은 유형에 집중하면 효과적으로 도울 수 있어요.
           </p>
           <div className="space-y-4">
             {categoryStats.map((cat, i) => (
-              <div key={cat.key} className={`rounded-2xl p-3 ${i === 0 ? "bg-[#FFF5EE] border border-[#FFE4D8]" : "bg-[#FAFAF8]"}`}>
+              <div key={cat.key} className={`rounded-2xl p-3 ${i === 0 ? "bg-apricot-soft border border-[#FFE4D8]" : "bg-surface-sunken"}`}>
                 {/* 제목 행 */}
                 <div className="flex items-start justify-between mb-1 gap-1">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {i === 0 && (
-                        <span className="text-[10px] font-black bg-[#FFB38A] text-white px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
+                        <span className="text-[10px] font-black bg-apricot text-on-apricot px-2 py-0.5 rounded-full whitespace-nowrap flex-shrink-0">
                           가장 많아요
                         </span>
                       )}
-                      <span className="text-sm font-bold text-[#3D3530] whitespace-nowrap">{cat.parentLabel}</span>
+                      <span className="text-sm font-bold text-ink whitespace-nowrap">{cat.parentLabel}</span>
                     </div>
-                    <span className="text-xs text-[#8B7E74] whitespace-nowrap">— {cat.label}</span>
+                    <span className="text-xs text-ink-muted whitespace-nowrap">— {cat.label}</span>
                   </div>
-                  <span className="text-sm font-black text-[#3D3530] flex-shrink-0 ml-1">{cat.pct}%</span>
+                  <span className="text-sm font-black text-ink flex-shrink-0 ml-1">{cat.pct}%</span>
                 </div>
                 {/* 바 */}
                 <div className="h-2.5 bg-white/60 rounded-full overflow-hidden mb-2">
@@ -322,7 +322,7 @@ export default async function ComprehensivePage({
                 </div>
                 {/* 예시 + 설명 */}
                 <p className="text-[11px] font-semibold text-[#5B4E45] mb-0.5">{cat.example}</p>
-                <p className="text-[11px] text-[#8B7E74] leading-relaxed">{cat.tip}</p>
+                <p className="text-[11px] text-ink-muted leading-relaxed">{cat.tip}</p>
               </div>
             ))}
           </div>
@@ -332,8 +332,8 @@ export default async function ComprehensivePage({
       {/* ── 섹션 3: 조음 발달 현황 ── */}
       {hasAnyPhoneme && (
         <BubbleCard>
-          <p className="font-bold text-[#3D3530] mb-1">🗺️ 조음 발달 현황</p>
-          <p className="text-xs text-[#8B7E74] mb-4 leading-relaxed">
+          <p className="font-bold text-ink mb-1">🗺️ 조음 발달 현황</p>
+          <p className="text-xs text-ink-muted mb-4 leading-relaxed">
             부모님이 기록한 오답에서 각 소리가 얼마나 자주 나왔는지로 분류했어요.
             (발음 실패율이 아니라 오답 중 비중이에요.)
             언어재활사는 이 목록을 참고해 어디서부터 연습할지 판단해요.
@@ -347,7 +347,7 @@ export default async function ComprehensivePage({
                 <div key={level} className="rounded-2xl p-3" style={{ backgroundColor: meta.bgColor }}>
                   <div className="flex items-center gap-2 mb-2">
                     <PastelBadge color={meta.color}>{meta.label}</PastelBadge>
-                    <span className="text-[10px] text-[#8B7E74]">{meta.sublabel}</span>
+                    <span className="text-[10px] text-ink-muted">{meta.sublabel}</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     {group.map((w) => {
@@ -355,9 +355,9 @@ export default async function ComprehensivePage({
                       const acc = practiceStats[w.phoneme];
                       const card = (
                         <div className="bg-white rounded-2xl px-3.5 py-3 shadow-sm border border-[#EFE7DE] h-full">
-                          <p className="text-xl font-black text-[#3D3530] leading-none mb-1.5">{w.phoneme}</p>
+                          <p className="text-xl font-black text-ink leading-none mb-1.5">{w.phoneme}</p>
                           {PHONEME_AGE[w.phoneme] && (
-                            <p className="text-[10px] text-[#8B7E74] font-bold leading-none mb-1">
+                            <p className="text-[10px] text-ink-muted font-bold leading-none mb-1">
                               습득 {PHONEME_AGE[w.phoneme]}
                             </p>
                           )}
@@ -374,7 +374,7 @@ export default async function ComprehensivePage({
                             </p>
                           )}
                           {isTrainable && (
-                            <p className="text-[10px] font-bold text-[#FFB38A] mt-1.5 leading-none">
+                            <p className="text-[10px] font-bold text-apricot-strong mt-1.5 leading-none">
                               🎯 대립쌍 훈련 →
                             </p>
                           )}
@@ -397,20 +397,20 @@ export default async function ComprehensivePage({
               );
             })}
           </div>
-          <p className="text-xs text-[#C4B5A8] text-right mt-2">최근 {Math.min(totalCount, 300)}개 기록 기준</p>
+          <p className="text-xs text-ink-subtle text-right mt-2">최근 {Math.min(totalCount, 300)}개 기록 기준</p>
         </BubbleCard>
       )}
 
       {/* ── 섹션 4: 집중 훈련 처방전 ── */}
       {(prescriptionContext || templates.length > 0) && (
         <BubbleCard color="lavender">
-          <p className="font-bold text-[#3D3530] mb-2">📋 집중 훈련 처방전</p>
+          <p className="font-bold text-ink mb-2">📋 집중 훈련 처방전</p>
 
           {/* 종합 소견 — 오류 유형 + 약점 음소를 연결해서 설명 */}
           {prescriptionContext && (
             <div className="bg-white/60 rounded-2xl px-4 py-3 mb-4 border border-[#E8E0F0]">
               <p className="text-[10px] font-bold text-[#7C6BA0] mb-1">📌 종합 소견</p>
-              <p className="text-xs text-[#3D3530] leading-relaxed">
+              <p className="text-xs text-ink leading-relaxed">
                 {prescriptionContext.split("**").map((part, i) =>
                   i % 2 === 1 ? <strong key={i}>{part}</strong> : part
                 )}
@@ -436,20 +436,20 @@ export default async function ComprehensivePage({
                     </div>
                     {/* 이 소리가 왜 어려운지 */}
                     {how && (
-                      <p className="text-[11px] text-[#8B7E74] mb-2 pl-8">{how}</p>
+                      <p className="text-[11px] text-ink-muted mb-2 pl-8">{how}</p>
                     )}
                     {t.parentHint && (
-                      <p className="text-xs font-semibold text-[#5B4E9B] mb-2 pl-8">💡 {t.parentHint}</p>
+                      <p className="text-xs font-semibold text-sky-strong mb-2 pl-8">💡 {t.parentHint}</p>
                     )}
-                    <p className="text-xs text-[#3D3530] leading-relaxed mb-2 pl-8">{t.rootCause}</p>
+                    <p className="text-xs text-ink leading-relaxed mb-2 pl-8">{t.rootCause}</p>
                     <div className="bg-white/60 rounded-xl px-3 py-2 ml-8">
-                      <p className="text-[10px] font-bold text-[#FFB38A] mb-1">첫 번째 연습 단계</p>
-                      <p className="text-xs text-[#3D3530] leading-relaxed">{t.trainingStep1?.replace(/^【[^】]*】\s*/, "")}</p>
+                      <p className="text-[10px] font-bold text-apricot-strong mb-1">첫 번째 연습 단계</p>
+                      <p className="text-xs text-ink leading-relaxed">{t.trainingStep1?.replace(/^【[^】]*】\s*/, "")}</p>
                     </div>
                     {words.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2 ml-8">
                         {words.map((w) => (
-                          <span key={w} className="text-xs bg-white/80 text-[#5B4E9B] font-semibold px-2.5 py-1 rounded-full">
+                          <span key={w} className="text-xs bg-white/80 text-sky-strong font-semibold px-2.5 py-1 rounded-full">
                             {w}
                           </span>
                         ))}
@@ -460,7 +460,7 @@ export default async function ComprehensivePage({
               })}
             </div>
           ) : (
-            <p className="text-xs text-[#8B7E74] text-center py-3">
+            <p className="text-xs text-ink-muted text-center py-3">
               발음 분석을 더 많이 입력하면 맞춤 처방이 생성돼요
             </p>
           )}

@@ -92,8 +92,8 @@ export function CenterEnrollCard({ children }: { children: ChildWithCenter[] }) 
               onClick={() => { setSelectedChildId(c.id); setMsg(null); }}
               className={`px-3 py-1.5 rounded-full text-sm font-bold transition-colors ${
                 selectedChildId === c.id
-                  ? "bg-[#FFB38A] text-white"
-                  : "bg-[#F0E8E0] text-[#8B7E74]"
+                  ? "bg-apricot text-on-apricot"
+                  : "bg-surface-sunken text-ink-muted"
               }`}
             >
               {c.name}
@@ -104,15 +104,15 @@ export function CenterEnrollCard({ children }: { children: ChildWithCenter[] }) 
 
       {/* 연결 상태 */}
       {connectedCenter ? (
-        <div className="flex items-center justify-between bg-[#F0FAF8] rounded-2xl px-4 py-3">
+        <div className="flex items-center justify-between bg-leaf-soft rounded-2xl px-4 py-3">
           <div>
-            <p className="text-xs text-[#8B7E74]">연결된 센터</p>
-            <p className="font-bold text-[#3D3530]">🏥 {connectedCenter.name}</p>
+            <p className="text-xs text-ink-muted">연결된 센터</p>
+            <p className="font-bold text-ink">🏥 {connectedCenter.name}</p>
           </div>
           <button
             onClick={handleDisconnect}
             disabled={loading}
-            className="text-xs text-[#C4B5A8] hover:text-[#EF4444] font-semibold transition-colors disabled:opacity-50"
+            className="text-xs text-ink-subtle hover:text-danger font-semibold transition-colors disabled:opacity-50"
           >
             연결 해제
           </button>
@@ -126,7 +126,7 @@ export function CenterEnrollCard({ children }: { children: ChildWithCenter[] }) 
             onKeyDown={(e) => e.key === "Enter" && handleEnroll()}
             placeholder="초대코드 입력 (예: DEVTEST)"
             maxLength={20}
-            className="flex-1 px-4 py-3 rounded-2xl border-2 border-[#F0E8E0] focus:border-[#FFB38A] outline-none text-sm font-mono font-bold text-[#3D3530] placeholder:text-[#C4B5A8] placeholder:font-normal transition-colors"
+            className="flex-1 px-4 py-3 rounded-2xl border-2 border-line focus:border-apricot outline-none text-sm font-mono font-bold text-ink placeholder:text-ink-subtle placeholder:font-normal transition-colors"
           />
           <BubbleButton
             variant="peach"
@@ -140,12 +140,12 @@ export function CenterEnrollCard({ children }: { children: ChildWithCenter[] }) 
       )}
 
       {msg && (
-        <p className={`text-xs font-semibold ${msg.ok ? "text-[#0D9488]" : "text-[#EF4444]"}`}>
+        <p className={`text-xs font-semibold ${msg.ok ? "text-leaf" : "text-danger"}`}>
           {msg.text}
         </p>
       )}
 
-      <p className="text-xs text-[#C4B5A8] leading-relaxed">
+      <p className="text-xs text-ink-subtle leading-relaxed">
         초대코드는 언어재활사 선생님께 받을 수 있어요. 연결하면 선생님이 아이의 발음 기록을 확인하고 숙제를 배정할 수 있어요.
       </p>
     </div>

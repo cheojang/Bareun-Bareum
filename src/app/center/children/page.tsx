@@ -74,7 +74,7 @@ export default function TherapistChildrenPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <p className="text-[#8B7E74]">불러오는 중...</p>
+        <p className="text-ink-muted">불러오는 중...</p>
       </div>
     );
   }
@@ -82,8 +82,8 @@ export default function TherapistChildrenPage() {
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-[#3D3530]">담당 아이 목록</h1>
-        <p className="text-sm text-[#8B7E74] mt-1">배정된 아이 {children.length}명</p>
+        <h1 className="text-2xl font-black text-ink">담당 아이 목록</h1>
+        <p className="text-sm text-ink-muted mt-1">배정된 아이 {children.length}명</p>
       </div>
 
       {/* 아이 배정 섹션 */}
@@ -91,8 +91,8 @@ export default function TherapistChildrenPage() {
         className="rounded-2xl p-4 space-y-3"
         style={{ background: "#FFF5EE", border: "1.5px solid #FFE4D8" }}
       >
-        <p className="font-bold text-[#3D3530] text-sm">새 아이 담당 배정</p>
-        <p className="text-xs text-[#8B7E74]">
+        <p className="font-bold text-ink text-sm">새 아이 담당 배정</p>
+        <p className="text-xs text-ink-muted">
           센터에 등록된 아이의 ID를 입력하세요. (아이 ID는 부모 앱 설정에서 확인)
         </p>
         <div className="flex gap-2">
@@ -101,12 +101,12 @@ export default function TherapistChildrenPage() {
             value={childIdInput}
             onChange={(e) => setChildIdInput(e.target.value)}
             placeholder="아이 ID 입력..."
-            className="flex-1 rounded-xl border border-[#F0E8E0] px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#FFB38A]/40"
+            className="flex-1 rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
           />
           <button
             onClick={assignChild}
             disabled={assigning}
-            className="rounded-xl bg-[#FFB38A] text-white font-bold px-4 py-2 text-sm disabled:opacity-50"
+            className="rounded-xl bg-apricot text-on-apricot font-bold px-4 py-2 text-sm disabled:opacity-50"
           >
             배정
           </button>
@@ -122,8 +122,8 @@ export default function TherapistChildrenPage() {
       {children.length === 0 ? (
         <div className="text-center py-16">
           <p className="text-4xl mb-3">👦</p>
-          <p className="font-bold text-[#3D3530]">담당 아이가 없습니다</p>
-          <p className="text-sm text-[#8B7E74] mt-1">위에서 아이를 배정해주세요</p>
+          <p className="font-bold text-ink">담당 아이가 없습니다</p>
+          <p className="text-sm text-ink-muted mt-1">위에서 아이를 배정해주세요</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -136,14 +136,14 @@ export default function TherapistChildrenPage() {
               {/* 헤더 */}
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="font-black text-[#3D3530] text-base">{child.name}</p>
-                  <p className="text-xs text-[#8B7E74]">
+                  <p className="font-black text-ink text-base">{child.name}</p>
+                  <p className="text-xs text-ink-muted">
                     보호자: {child.parentName ?? child.parentEmail}
                   </p>
                 </div>
                 <button
                   onClick={() => unassign(child.id, child.name)}
-                  className="text-xs text-[#C4B5A8] hover:text-red-400 font-semibold"
+                  className="text-xs text-ink-subtle hover:text-red-400 font-semibold"
                 >
                   담당 해제
                 </button>
@@ -152,7 +152,7 @@ export default function TherapistChildrenPage() {
               {/* 약점 음소 */}
               {child.weakPhonemes.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-[#8B7E74] mb-1.5">취약 음소</p>
+                  <p className="text-xs font-semibold text-ink-muted mb-1.5">취약 음소</p>
                   <div className="flex flex-wrap gap-1.5">
                     {child.weakPhonemes.map((w) => (
                       <span
@@ -167,7 +167,7 @@ export default function TherapistChildrenPage() {
               )}
 
               {/* 메타 정보 */}
-              <div className="flex gap-4 text-xs text-[#8B7E74]">
+              <div className="flex gap-4 text-xs text-ink-muted">
                 {child.lastSession && (
                   <div className="flex items-center gap-1">
                     <span>📓</span>

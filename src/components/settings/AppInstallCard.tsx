@@ -64,15 +64,15 @@ export function AppInstallCard() {
       <div className="flex items-center gap-3 mb-1">
         <span className="text-2xl">📲</span>
         <div>
-          <p className="font-bold text-[#3D3530]">
-            앱으로 설치 {state === "installed" && <span className="text-[#0D9488]">✓ 설치됨</span>}
+          <p className="font-bold text-ink">
+            앱으로 설치 {state === "installed" && <span className="text-leaf">✓ 설치됨</span>}
           </p>
-          <p className="text-xs text-[#8B7E74]">홈 화면에서 바로 열고, 알림도 받아요</p>
+          <p className="text-xs text-ink-muted">홈 화면에서 바로 열고, 알림도 받아요</p>
         </div>
       </div>
 
       {state === "installed" && (
-        <p className="mt-2 text-xs text-[#8B7E74]">
+        <p className="mt-2 text-xs text-ink-muted">
           지금 홈 화면 앱으로 사용 중이에요. 업데이트는 앱을 다시 열 때 자동 적용돼요.
         </p>
       )}
@@ -84,25 +84,25 @@ export function AppInstallCard() {
       )}
 
       {state === "ios" && (
-        <div className="mt-3 p-3 bg-[#FFF5EE] rounded-2xl">
-          <p className="text-xs text-[#8B7E74] leading-relaxed">
-            <span className="font-bold text-[#3D3530]">1.</span> Safari 하단의{" "}
-            <span className="font-bold text-[#3D3530]">공유 버튼 (□↑)</span>을 누르고
+        <div className="mt-3 p-3 bg-apricot-soft rounded-2xl">
+          <p className="text-xs text-ink-muted leading-relaxed">
+            <span className="font-bold text-ink">1.</span> Safari 하단의{" "}
+            <span className="font-bold text-ink">공유 버튼 (□↑)</span>을 누르고
             <br />
-            <span className="font-bold text-[#3D3530]">2.</span>{" "}
-            <span className="font-bold text-[#3D3530]">&ldquo;홈 화면에 추가&rdquo;</span>를 선택하면 끝!
+            <span className="font-bold text-ink">2.</span>{" "}
+            <span className="font-bold text-ink">&ldquo;홈 화면에 추가&rdquo;</span>를 선택하면 끝!
             <br />
-            <span className="text-[#A89B8E]">추가된 앱에서 알림도 켤 수 있어요 (iOS 16.4+)</span>
+            <span className="text-ink-muted">추가된 앱에서 알림도 켤 수 있어요 (iOS 16.4+)</span>
           </p>
         </div>
       )}
 
       {state === "manual" && (
-        <div className="mt-3 p-3 bg-[#FFF5EE] rounded-2xl">
-          <p className="text-xs text-[#8B7E74] leading-relaxed">
+        <div className="mt-3 p-3 bg-apricot-soft rounded-2xl">
+          <p className="text-xs text-ink-muted leading-relaxed">
             브라우저 메뉴(⋮ 또는 ⋯)에서{" "}
-            <span className="font-bold text-[#3D3530]">&ldquo;홈 화면에 추가&rdquo;</span> 또는{" "}
-            <span className="font-bold text-[#3D3530]">&ldquo;앱 설치&rdquo;</span>를 선택해주세요.
+            <span className="font-bold text-ink">&ldquo;홈 화면에 추가&rdquo;</span> 또는{" "}
+            <span className="font-bold text-ink">&ldquo;앱 설치&rdquo;</span>를 선택해주세요.
           </p>
         </div>
       )}

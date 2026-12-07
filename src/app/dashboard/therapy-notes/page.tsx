@@ -46,8 +46,8 @@ export default function ParentTherapyNotesPage() {
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-8">
       <div>
-        <h1 className="text-2xl font-black text-[#3D3530]">치료 일지</h1>
-        <p className="text-sm text-[#8B7E74] mt-1">치료사가 공유한 회기 기록이에요</p>
+        <h1 className="text-2xl font-black text-ink">치료 일지</h1>
+        <p className="text-sm text-ink-muted mt-1">치료사가 공유한 회기 기록이에요</p>
       </div>
 
       {/* 아이 선택 */}
@@ -55,7 +55,7 @@ export default function ParentTherapyNotesPage() {
         <select
           value={selectedChildId}
           onChange={(e) => setSelectedChildId(e.target.value)}
-          className="w-full rounded-xl border border-[#F0E8E0] px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#FFB38A]/40 font-semibold text-[#3D3530]"
+          className="w-full rounded-xl border border-line px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40 font-semibold text-ink"
         >
           {children.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
@@ -67,8 +67,8 @@ export default function ParentTherapyNotesPage() {
       {selectedChild && !selectedChild.therapist && !loading && (
         <div className="text-center py-12 space-y-2">
           <p className="text-4xl">📓</p>
-          <p className="font-bold text-[#3D3530]">아직 치료사와 연결되지 않았어요</p>
-          <p className="text-xs text-[#8B7E74]">
+          <p className="font-bold text-ink">아직 치료사와 연결되지 않았어요</p>
+          <p className="text-xs text-ink-muted">
             숙제 탭에서 초대코드를 입력해 센터와 연결하세요
           </p>
         </div>
@@ -76,12 +76,12 @@ export default function ParentTherapyNotesPage() {
 
       {/* 일지 목록 */}
       {loading ? (
-        <p className="text-center text-sm text-[#8B7E74] py-8">불러오는 중...</p>
+        <p className="text-center text-sm text-ink-muted py-8">불러오는 중...</p>
       ) : notes.length === 0 && selectedChild?.therapist ? (
         <div className="text-center py-12">
           <p className="text-3xl mb-2">📓</p>
-          <p className="font-bold text-[#3D3530]">공유된 일지가 없어요</p>
-          <p className="text-xs text-[#8B7E74] mt-1">치료사가 일지를 공유하면 여기에 표시돼요</p>
+          <p className="font-bold text-ink">공유된 일지가 없어요</p>
+          <p className="text-xs text-ink-muted mt-1">치료사가 일지를 공유하면 여기에 표시돼요</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -93,7 +93,7 @@ export default function ParentTherapyNotesPage() {
             >
               {/* 헤더 */}
               <div className="flex items-center justify-between">
-                <p className="font-bold text-[#3D3530] text-sm">
+                <p className="font-bold text-ink text-sm">
                   {new Date(note.sessionDate).toLocaleDateString("ko-KR", {
                     year: "numeric", month: "long", day: "numeric",
                   })}
@@ -110,7 +110,7 @@ export default function ParentTherapyNotesPage() {
                 {note.targetPhonemes.map((p) => (
                   <span
                     key={p}
-                    className="text-xs bg-[#FFF5EE] text-[#FFB38A] font-bold px-2 py-0.5 rounded-full"
+                    className="text-xs bg-apricot-soft text-apricot-strong font-bold px-2 py-0.5 rounded-full"
                   >
                     {p}
                   </span>
@@ -119,13 +119,13 @@ export default function ParentTherapyNotesPage() {
 
               {/* 메모 */}
               <div
-                className="rounded-xl p-3 text-sm text-[#3D3530] leading-relaxed"
+                className="rounded-xl p-3 text-sm text-ink leading-relaxed"
                 style={{ background: "#FAFAF8" }}
               >
                 {note.memo}
               </div>
 
-              <p className="text-xs text-[#C4B5A8] text-right">
+              <p className="text-xs text-ink-subtle text-right">
                 {note.therapistName} 치료사
               </p>
             </div>

@@ -72,7 +72,7 @@ export function GooglePlayBillingButton({ userId }: Props) {
             ▶ 플레이 스토어에서 구독하기
           </BubbleButton>
         </a>
-        <p className="text-[11px] text-center text-[#A89B8E] leading-relaxed">
+        <p className="text-[11px] text-center text-ink-muted leading-relaxed">
           구독은 안드로이드 앱에서 진행돼요.
           <br />앱을 설치한 뒤 같은 계정으로 로그인하면 바로 이용할 수 있어요.
         </p>

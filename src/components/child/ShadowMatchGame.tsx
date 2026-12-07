@@ -78,15 +78,15 @@ export function ShadowMatchGame({ pool, onDone, rounds = 2 }: Props) {
       <div className="animate-float mb-1">
         <SoriMascot size={72} variant="full" animated />
       </div>
-      <h2 className="text-xl font-black text-[#3D3530] mb-1">그림자는 누구일까요? 🌗</h2>
-      <p className="text-sm text-[#8B7E74] mb-4">같은 모양을 찾아봐요</p>
+      <h2 className="text-xl font-black text-ink mb-1">그림자는 누구일까요? 🌗</h2>
+      <p className="text-sm text-ink-muted mb-4">같은 모양을 찾아봐요</p>
 
       {/* 정답 실루엣(그림자) — 맞히면 컬러로 변신 */}
       <div className="bg-white rounded-3xl p-6 mb-6 shadow-inner">
         {solved ? (
           <div className="wordimg-pop flex flex-col items-center">
             <WordImage word={round.target.word} imageSlug={round.target.imageSlug} size="xl" />
-            <span className="mt-1 font-black text-[#0D9488] text-lg animate-bounce-in">{round.target.word}</span>
+            <span className="mt-1 font-black text-leaf text-lg animate-bounce-in">{round.target.word}</span>
           </div>
         ) : (
           <WordImage word={round.target.word} imageSlug={round.target.imageSlug} size="xl" silhouette />
@@ -116,7 +116,7 @@ export function ShadowMatchGame({ pool, onDone, rounds = 2 }: Props) {
         })}
       </div>
 
-      <button type="button" onClick={onDone} className="mt-7 text-xs text-[#8B7E74] underline underline-offset-2">
+      <button type="button" onClick={onDone} className="mt-7 text-xs text-ink-muted underline underline-offset-2">
         건너뛰기 →
       </button>
     </div>

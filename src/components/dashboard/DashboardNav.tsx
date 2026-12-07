@@ -33,14 +33,14 @@ export function SidebarNavItems({ hasTherapistLink = false }: { hasTherapistLink
         href={item.href}
         className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl transition-colors font-semibold ${
           active
-            ? "bg-[#FFF5EE] text-[#FFB38A]"
-            : "text-[#3D3530] hover:bg-[#FFF5EE]"
+            ? "bg-apricot-soft text-apricot-strong"
+            : "text-ink hover:bg-apricot-soft"
         }`}
       >
         <span className="text-xl w-7 text-center">{item.icon}</span>
         <span className="text-sm">{item.label}</span>
         {active && (
-          <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#FFB38A]" />
+          <span className="ml-auto w-1.5 h-1.5 rounded-full bg-apricot" />
         )}
       </Link>
     );
@@ -50,8 +50,8 @@ export function SidebarNavItems({ hasTherapistLink = false }: { hasTherapistLink
     <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
       {NAV_ITEMS.map(renderItem)}
       {hasTherapistLink && (
-        <div className="pt-3 border-t border-[#F0E8E0] mt-3 space-y-1">
-          <p className="text-[10px] font-bold text-[#C4B5A8] px-4 pb-1 uppercase tracking-wide">
+        <div className="pt-3 border-t border-line mt-3 space-y-1">
+          <p className="text-[10px] font-bold text-ink-subtle px-4 pb-1 uppercase tracking-wide">
             치료사 연계
           </p>
           {B2B_NAV_ITEMS.map(renderItem)}
@@ -74,14 +74,14 @@ export function BottomNavItems() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB38A] focus-visible:ring-offset-2 min-w-0 flex-1 ${
-              active ? "bg-[#FFF5EE]" : "hover:bg-[#FFF5EE]"
+            className={`flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-2xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-apricot focus-visible:ring-offset-2 min-w-0 flex-1 ${
+              active ? "bg-apricot-soft" : "hover:bg-apricot-soft"
             }`}
           >
             <span className="text-xl">{item.icon}</span>
             <span
               className={`text-[10px] font-semibold whitespace-nowrap ${
-                active ? "text-[#FFB38A]" : "text-[#8B7E74]"
+                active ? "text-apricot-strong" : "text-ink-muted"
               }`}
             >
               {item.label}

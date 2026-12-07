@@ -22,8 +22,8 @@ export default function GlobalError({
             {/* 에러 헤더 */}
             <div className="text-center space-y-2">
               <div className="text-5xl">🚨</div>
-              <h1 className="text-2xl font-black text-[#3D3530]">시스템 오류</h1>
-              <p className="text-sm text-[#8B7E74]">
+              <h1 className="text-2xl font-black text-ink">시스템 오류</h1>
+              <p className="text-sm text-ink-muted">
                 앱 전체에 예상치 못한 오류가 발생했습니다.
               </p>
             </div>
@@ -38,7 +38,7 @@ export default function GlobalError({
               </div>
             ) : (
               error.digest && (
-                <p className="text-[10px] text-[#C4B5A8] text-center font-mono">오류 코드: {error.digest}</p>
+                <p className="text-[10px] text-ink-subtle text-center font-mono">오류 코드: {error.digest}</p>
               )
             )}
 
@@ -46,22 +46,22 @@ export default function GlobalError({
             <div className="space-y-3">
               <button
                 onClick={() => reset()}
-                className="w-full bg-[#FFB38A] text-white font-bold py-3 px-4 rounded-2xl hover:bg-[#FF9D6C] transition-colors text-base"
+                className="w-full bg-apricot text-on-apricot font-bold py-3 px-4 rounded-2xl hover:bg-[#FF9D6C] transition-colors text-base"
               >
                 🔄 다시 시도
               </button>
               <button
                 onClick={() => window.location.href = '/'}
-                className="w-full bg-[#C4B5FD] text-white font-bold py-3 px-4 rounded-2xl hover:bg-[#A89CFF] transition-colors text-base"
+                className="w-full bg-sky text-on-sky font-bold py-3 px-4 rounded-2xl hover:bg-[#A89CFF] transition-colors text-base"
               >
                 🏠 처음으로 이동
               </button>
             </div>
 
             {/* 도움말 */}
-            <div className="bg-[#F0FAF8] border-2 border-[#7EDFD0] rounded-2xl p-4">
-              <p className="text-sm font-bold text-[#128670] mb-2">문제 해결:</p>
-              <ul className="text-xs text-[#128670] space-y-1">
+            <div className="bg-leaf-soft border-2 border-line rounded-2xl p-4">
+              <p className="text-sm font-bold text-leaf mb-2">문제 해결:</p>
+              <ul className="text-xs text-leaf space-y-1">
                 <li>• F5로 새로고침 해보세요</li>
                 <li>• 브라우저 캐시를 지워보세요</li>
                 <li>• 잠시 후 다시 방문하세요</li>

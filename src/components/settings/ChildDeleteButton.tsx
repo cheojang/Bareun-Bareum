@@ -47,7 +47,7 @@ export function ChildDeleteButton({ childId, childName }: ChildDeleteButtonProps
       {/* 🗑️ 휴지통 버튼 */}
       <button
         onClick={() => setIsOpen(true)}
-        className="w-8 h-8 rounded-full flex items-center justify-center text-[#C4B5A8] hover:bg-[#FEE2E2] hover:text-[#EF4444] transition-colors"
+        className="w-8 h-8 rounded-full flex items-center justify-center text-ink-subtle hover:bg-danger-soft hover:text-danger transition-colors"
         title="아이 삭제"
       >
         🗑️
@@ -72,24 +72,24 @@ export function ChildDeleteButton({ childId, childName }: ChildDeleteButtonProps
             <div className="text-5xl text-center mb-4">⚠️</div>
 
             {/* 제목 */}
-            <h3 className="text-lg font-black text-[#3D3530] text-center mb-2">
+            <h3 className="text-lg font-black text-ink text-center mb-2">
               정말 삭제하시겠어요?
             </h3>
 
             {/* 경고 문구 */}
-            <p className="text-sm text-center text-[#8B7E74] mb-1">
-              <span className="font-bold text-[#EF4444]">'{childName}'</span>의 모든 기록이
+            <p className="text-sm text-center text-ink-muted mb-1">
+              <span className="font-bold text-danger">'{childName}'</span>의 모든 기록이
             </p>
-            <p className="text-sm text-center text-[#8B7E74] mb-1">
-              <span className="font-bold text-[#EF4444]">영구적으로 삭제</span>됩니다.
+            <p className="text-sm text-center text-ink-muted mb-1">
+              <span className="font-bold text-danger">영구적으로 삭제</span>됩니다.
             </p>
-            <p className="text-xs text-center text-[#C4B5A8] mt-2 mb-5">
+            <p className="text-xs text-center text-ink-subtle mt-2 mb-5">
               🚨 삭제 후에는 절대 복구할 수 없습니다.
             </p>
 
             {/* 오류 메시지 */}
             {error && (
-              <p className="text-xs text-center text-[#EF4444] mb-3 font-semibold">
+              <p className="text-xs text-center text-danger mb-3 font-semibold">
                 {error}
               </p>
             )}
@@ -100,7 +100,7 @@ export function ChildDeleteButton({ childId, childName }: ChildDeleteButtonProps
               <button
                 onClick={() => setIsOpen(false)}
                 disabled={isDeleting}
-                className="flex-1 py-3 rounded-2xl font-bold text-[#8B7E74] bg-[#F0E8E0] hover:bg-[#E8DDD5] transition-colors disabled:opacity-50"
+                className="flex-1 py-3 rounded-2xl font-bold text-ink-muted bg-surface-sunken hover:bg-surface-sunken transition-colors disabled:opacity-50"
               >
                 취소
               </button>

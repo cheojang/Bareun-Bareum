@@ -84,11 +84,11 @@ export function SavedWordsList({
   return (
     <section>
       <div className="flex items-center justify-between mb-2">
-        <p className="font-bold text-[#3D3530]">
+        <p className="font-bold text-ink">
           저장한 단어
-          <span className="ml-2 text-sm font-normal text-[#8B7E74]">{words.length}개</span>
+          <span className="ml-2 text-sm font-normal text-ink-muted">{words.length}개</span>
           {selected.size > 0 && (
-            <span className="ml-2 text-sm font-semibold text-[#FFB38A]">{selected.size}개 선택</span>
+            <span className="ml-2 text-sm font-semibold text-apricot-strong">{selected.size}개 선택</span>
           )}
         </p>
         <div className="flex items-center gap-3">
@@ -103,7 +103,7 @@ export function SavedWordsList({
               </button>
               <button
                 onClick={() => setSelected(new Set())}
-                className="text-xs font-semibold text-[#8B7E74] leading-none"
+                className="text-xs font-semibold text-ink-muted leading-none"
               >
                 취소
               </button>
@@ -112,7 +112,7 @@ export function SavedWordsList({
             <>
               <button
                 onClick={toggleAll}
-                className="text-xs font-semibold text-[#FFB38A] leading-none"
+                className="text-xs font-semibold text-apricot-strong leading-none"
               >
                 {allChecked ? "전체 해제" : "전체 선택"}
               </button>
@@ -126,11 +126,11 @@ export function SavedWordsList({
         {groups.map((group, gi) => (
           <div key={group.dateLabel}>
             <div className={`flex items-center gap-3 ${gi > 0 ? "mt-1" : ""} py-2`}>
-              <div className="h-[1px] flex-1 bg-[#F0E8E0]" />
-              <span className="text-[11px] font-black text-[#C4B5A8] tracking-wider">
+              <div className="h-[1px] flex-1 bg-surface-sunken" />
+              <span className="text-[11px] font-black text-ink-subtle tracking-wider">
                 {group.dateLabel}
               </span>
-              <div className="h-[1px] flex-1 bg-[#F0E8E0]" />
+              <div className="h-[1px] flex-1 bg-surface-sunken" />
             </div>
             {group.words.map((sw, wi) => {
               const isLast = gi === groups.length - 1 && wi === group.words.length - 1;
@@ -139,7 +139,7 @@ export function SavedWordsList({
                 <label
                   key={sw.id}
                   className={`flex items-center gap-3 py-3 px-1 cursor-pointer ${
-                    !isLast ? "border-b border-[#F5F0EB]" : ""
+                    !isLast ? "border-b border-line" : ""
                   }`}
                 >
                   <input
@@ -148,7 +148,7 @@ export function SavedWordsList({
                     onChange={() => toggle(sw.word)}
                     className="w-5 h-5 rounded-md accent-[#FFB38A] flex-shrink-0 cursor-pointer"
                   />
-                  <span className="text-base font-black text-[#3D3530] flex-1 truncate">
+                  <span className="text-base font-black text-ink flex-1 truncate">
                     {sw.word}
                   </span>
                 </label>
@@ -163,7 +163,7 @@ export function SavedWordsList({
         <button
           onClick={practiceSelected}
           disabled={selected.size === 0}
-          className="w-full py-3.5 rounded-2xl text-sm font-black shadow-sm transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed bg-[#FFB38A] text-white"
+          className="w-full py-3.5 rounded-2xl text-sm font-black shadow-sm transition-all active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed bg-apricot text-on-apricot"
         >
           {selected.size === 0
             ? "연습할 단어를 선택해주세요"

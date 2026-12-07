@@ -105,17 +105,17 @@ export function ActivityCalendar({ data }: { data: Day[] }) {
       {/* 선택 툴팁 */}
       <div className="h-5 mt-0.5 px-0.5">
         {selectedDay ? (
-          <p className="text-[11px] text-[#8B7E74] animate-fade-in">
-            <span className="font-bold text-[#3D3530]">
+          <p className="text-[11px] text-ink-muted animate-fade-in">
+            <span className="font-bold text-ink">
               {selectedDay.month}월 {selectedDay.dayNum}일
             </span>
             {" — "}
             {selectedDay.count > 0
-              ? <span className="text-[#FFB38A] font-semibold">{selectedDay.count}회 연습 ✅</span>
-              : <span className="text-[#C4B5A8]">연습 안 했어요</span>}
+              ? <span className="text-apricot-strong font-semibold">{selectedDay.count}회 연습 ✅</span>
+              : <span className="text-ink-subtle">연습 안 했어요</span>}
           </p>
         ) : (
-          <p className="text-[10px] text-[#C4B5A8]">날짜를 탭하면 자세히 볼 수 있어요</p>
+          <p className="text-[10px] text-ink-subtle">날짜를 탭하면 자세히 볼 수 있어요</p>
         )}
       </div>
     </div>

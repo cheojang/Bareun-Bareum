@@ -59,21 +59,21 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
         <button
           onClick={openModal}
           aria-label="회원 탈퇴"
-          className="flex items-center gap-1 text-xs font-semibold text-[#C4B5A8] hover:text-[#EF4444] transition-colors leading-none"
+          className="flex items-center gap-1 text-xs font-semibold text-ink-subtle hover:text-danger transition-colors leading-none"
         >
           🗑 회원탈퇴
         </button>
       ) : side ? (
         <button
           onClick={openModal}
-          className="flex-1 py-3 rounded-2xl text-sm font-bold text-[#EF4444] border border-[#FCA5A5] hover:bg-[#FEE2E2] transition-colors"
+          className="flex-1 py-3 rounded-2xl text-sm font-bold text-danger border border-danger hover:bg-danger-soft transition-colors"
         >
           회원 탈퇴
         </button>
       ) : (
         <button
           onClick={openModal}
-          className="w-full py-3 rounded-2xl text-sm font-bold text-[#EF4444] hover:bg-[#FEE2E2] transition-colors"
+          className="w-full py-3 rounded-2xl text-sm font-bold text-danger hover:bg-danger-soft transition-colors"
         >
           회원 탈퇴
         </button>
@@ -91,10 +91,10 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
           >
             <div className="text-4xl text-center mb-2">😢</div>
 
-            <h3 className="text-lg font-black text-[#3D3530] text-center mb-1">
+            <h3 className="text-lg font-black text-ink text-center mb-1">
               정말 탈퇴하시겠어요?
             </h3>
-            <p className="text-sm text-center text-[#8B7E74] mb-3">
+            <p className="text-sm text-center text-ink-muted mb-3">
               바른발음을 이용해 주셔서 감사했어요.
             </p>
 
@@ -102,7 +102,7 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
               className="rounded-2xl px-4 py-3 mb-3 space-y-1.5"
               style={{ backgroundColor: "#FEF2F2", border: "1px solid #FCA5A5" }}
             >
-              <p className="text-xs font-black text-[#EF4444] mb-1.5">탈퇴 시 삭제되는 정보</p>
+              <p className="text-xs font-black text-danger mb-1.5">탈퇴 시 삭제되는 정보</p>
               {[
                 "계정 정보 (이름, 이메일)",
                 "아이 프로필 전체",
@@ -112,11 +112,11 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
                 "구독 정보",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-2">
-                  <span className="text-[#EF4444] text-xs">✕</span>
-                  <span className="text-xs text-[#EF4444]">{item}</span>
+                  <span className="text-danger text-xs">✕</span>
+                  <span className="text-xs text-danger">{item}</span>
                 </div>
               ))}
-              <p className="text-[11px] text-[#EF4444] font-bold mt-2">
+              <p className="text-[11px] text-danger font-bold mt-2">
                 삭제된 데이터는 복구할 수 없습니다.
               </p>
             </div>
@@ -129,21 +129,21 @@ export function DeleteAccountButton({ compact = false, side = false }: { compact
                 onChange={(e) => setConfirmed(e.target.checked)}
                 className="mt-0.5 w-4 h-4 accent-[#EF4444] flex-shrink-0"
               />
-              <span className="text-xs text-[#3D3530] leading-relaxed">
+              <span className="text-xs text-ink leading-relaxed">
                 위 내용을 확인했으며, 모든 기록이{" "}
-                <span className="font-bold text-[#EF4444]">영구 삭제</span>됨에 동의합니다.
+                <span className="font-bold text-danger">영구 삭제</span>됨에 동의합니다.
               </span>
             </label>
 
             {error && (
-              <p className="text-xs text-center text-[#EF4444] mb-3 font-semibold">{error}</p>
+              <p className="text-xs text-center text-danger mb-3 font-semibold">{error}</p>
             )}
 
             <div className="flex gap-3">
               <button
                 onClick={closeModal}
                 disabled={isDeleting}
-                className="flex-1 py-3 rounded-2xl font-bold text-[#8B7E74] bg-[#F0E8E0] hover:bg-[#E8DDD5] transition-colors disabled:opacity-50"
+                className="flex-1 py-3 rounded-2xl font-bold text-ink-muted bg-surface-sunken hover:bg-surface-sunken transition-colors disabled:opacity-50"
               >
                 취소
               </button>

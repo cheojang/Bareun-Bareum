@@ -25,8 +25,8 @@ async function SuccessContent({ searchParams }: Props) {
       style={{ backgroundColor: "var(--color-bg-primary)" }}
     >
       <div className="text-8xl mb-6 animate-bounce-in">🎉</div>
-      <h2 className="text-3xl font-black text-[#3D3530] mb-3">구독 완료!</h2>
-      <p className="text-[#8B7E74] mb-8 max-w-xs leading-relaxed">
+      <h2 className="text-3xl font-black text-ink mb-3">구독 완료!</h2>
+      <p className="text-ink-muted mb-8 max-w-xs leading-relaxed">
         바른발음 프리미엄을 시작했어요. 매달 자동으로 결제되며, 설정에서 언제든 해지할 수 있어요.
       </p>
       <Link href="/dashboard">
@@ -40,7 +40,7 @@ export default function SuccessPage(props: Props) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-dvh flex items-center justify-center text-[#8B7E74]">
+        <div className="min-h-dvh flex items-center justify-center text-ink-muted">
           결제 처리 중...
         </div>
       }

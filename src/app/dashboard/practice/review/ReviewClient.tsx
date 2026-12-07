@@ -194,8 +194,8 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
         style={{ background: "linear-gradient(135deg, #F0FAF8 0%, #EDE9FE 100%)" }}
       >
         <div className="text-7xl mb-5 animate-float">🎉</div>
-        <h2 className="text-2xl font-black text-[#3D3530] mb-2">오늘 복습할 단어가 없어요!</h2>
-        <p className="text-[#8B7E74] mb-6 leading-relaxed">
+        <h2 className="text-2xl font-black text-ink mb-2">오늘 복습할 단어가 없어요!</h2>
+        <p className="text-ink-muted mb-6 leading-relaxed">
           분석단어 훈련 후 평가를 매기면<br />
           망각 곡선에 맞춰 복습 일정이 잡혀요.
         </p>
@@ -216,12 +216,12 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
       >
         <ConfettiEffect trigger />
         <div className="text-8xl mb-4 animate-bounce-in">🎊</div>
-        <h2 className="text-3xl font-black text-[#3D3530] mb-2">{childName} 잘했어요!</h2>
-        <p className="text-[#8B7E74] mb-6">
+        <h2 className="text-3xl font-black text-ink mb-2">{childName} 잘했어요!</h2>
+        <p className="text-ink-muted mb-6">
           {routineMode ? "루틴 1단계 · 복습" : "오늘의 복습"} {masteredCount}개를 완료했어요
         </p>
         <div className="flex flex-wrap justify-center gap-2 mb-8">
-          <span className="px-4 py-2 bg-[#7EDFD0]/20 rounded-full text-sm font-bold text-[#0D9488]">
+          <span className="px-4 py-2 bg-leaf/20 rounded-full text-sm font-bold text-leaf">
             ⭐ {totalGood}번 성공
           </span>
         </div>
@@ -230,7 +230,7 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
             <Link href="/dashboard/practice?routine=1">
               <BubbleButton variant="peach" size="xl">다음: 집중 연습 →</BubbleButton>
             </Link>
-            <Link href="/dashboard" className="text-xs text-[#8B7E74] underline">
+            <Link href="/dashboard" className="text-xs text-ink-muted underline">
               오늘은 여기까지 할래요
             </Link>
           </div>
@@ -255,10 +255,10 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
       {/* 진행 표시 바 */}
       <div className="max-w-lg mx-auto w-full px-5 py-2">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#F0FAF8] text-[#0D9488]">
+          <span className="text-xs font-bold px-3 py-1 rounded-full bg-leaf-soft text-leaf">
             {routineMode ? "🌞 오늘의 루틴 1/2 · 복습" : "🔁 오늘의 복습"}
           </span>
-          <span className="text-xs text-[#8B7E74] font-semibold">
+          <span className="text-xs text-ink-muted font-semibold">
             {currentIndex + 1} / {items.length}
           </span>
         </div>
@@ -290,10 +290,10 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
               aria-label="이전"
               className="group absolute left-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-90"
             >
-              <span className="w-10 h-10 rounded-full bg-white border-2 border-[#F0E8E0] flex items-center justify-center text-xl font-bold text-[#8B7E74] group-enabled:group-hover:bg-[#F0FAF8] group-enabled:group-hover:border-[#7EDFD0] group-enabled:group-hover:text-[#0D9488] transition-colors shadow-sm">
+              <span className="w-10 h-10 rounded-full bg-white border-2 border-line flex items-center justify-center text-xl font-bold text-ink-muted group-enabled:group-hover:bg-leaf-soft group-enabled:group-hover:border-line group-enabled:group-hover:text-leaf transition-colors shadow-sm">
                 ←
               </span>
-              <span className="text-[10px] text-[#8B7E74] font-semibold">이전</span>
+              <span className="text-[10px] text-ink-muted font-semibold">이전</span>
             </button>
 
             {/* → 다음 */}
@@ -302,10 +302,10 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
               aria-label="다음"
               className="group absolute right-3 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5 transition-all active:scale-90"
             >
-              <span className="w-10 h-10 rounded-full bg-white border-2 border-[#F0E8E0] flex items-center justify-center text-xl font-bold text-[#8B7E74] group-hover:bg-[#F0FAF8] group-hover:border-[#7EDFD0] group-hover:text-[#0D9488] transition-colors shadow-sm">
+              <span className="w-10 h-10 rounded-full bg-white border-2 border-line flex items-center justify-center text-xl font-bold text-ink-muted group-hover:bg-leaf-soft group-hover:border-line group-hover:text-leaf transition-colors shadow-sm">
                 →
               </span>
-              <span className="text-[10px] text-[#8B7E74] font-semibold">다음</span>
+              <span className="text-[10px] text-ink-muted font-semibold">다음</span>
             </button>
 
             {/* 음소 배지 (+ 유사단어면 출처) — 항상 한 줄, 높이 고정 */}
@@ -317,8 +317,8 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
                 {currentItem.phoneme}
               </span>
               {currentItem.kind === "similar" && currentItem.sourceWord && (
-                <span className="text-[11px] text-[#8B7E74]">
-                  🔗 <b className="text-[#FFB38A]">{currentItem.sourceWord}</b>의 유사패턴 단어
+                <span className="text-[11px] text-ink-muted">
+                  🔗 <b className="text-apricot-strong">{currentItem.sourceWord}</b>의 유사패턴 단어
                 </span>
               )}
             </div>
@@ -337,7 +337,7 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
                         size="xl"
                         className={goodCount === MAX_DOTS ? "wordimg-pop" : ""}
                       />
-                      <p className="font-black text-[#3D3530] whitespace-nowrap leading-none" style={{ fontSize: size }}>
+                      <p className="font-black text-ink whitespace-nowrap leading-none" style={{ fontSize: size }}>
                         {w}
                       </p>
                     </>
@@ -353,15 +353,15 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
                   return (
                     <div className="flex items-center justify-center gap-3">
                       <div className="text-center min-w-0">
-                        <p className="text-[10px] text-[#8B7E74] mb-0.5">아이 발음</p>
-                        <p className="font-bold text-[#FCA5A5] whitespace-nowrap" style={{ fontSize: left }}>
+                        <p className="text-[10px] text-ink-muted mb-0.5">아이 발음</p>
+                        <p className="font-bold text-danger whitespace-nowrap" style={{ fontSize: left }}>
                           {childPron}
                         </p>
                       </div>
-                      <span className="text-2xl text-[#C4B5A8] flex-shrink-0">→</span>
+                      <span className="text-2xl text-ink-subtle flex-shrink-0">→</span>
                       <div className="text-center min-w-0">
-                        <p className="text-[10px] text-[#8B7E74] mb-0.5">옳은 표현</p>
-                        <p className="font-black text-[#3D3530] whitespace-nowrap" style={{ fontSize: right }}>
+                        <p className="text-[10px] text-ink-muted mb-0.5">옳은 표현</p>
+                        <p className="font-black text-ink whitespace-nowrap" style={{ fontSize: right }}>
                           {text}
                         </p>
                       </div>
@@ -376,7 +376,7 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
               <button
                 type="button"
                 onClick={handleReplay}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#F0FAF8] hover:bg-[#D8EFEA] border border-[#7EDFD0] text-[#0D9488] font-bold text-sm transition-all active:scale-95"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-leaf-soft hover:bg-[#D8EFEA] border border-line text-leaf font-bold text-sm transition-all active:scale-95"
                 aria-label="단어 다시 듣기"
               >
                 <span className="text-base">🔊</span>
@@ -385,7 +385,7 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
             </div>
 
             {/* 안내 문구 — 항상 한 줄, 높이 고정 */}
-            <p className="text-xs text-[#C4B5A8] mt-3 leading-relaxed h-4">
+            <p className="text-xs text-ink-subtle mt-3 leading-relaxed h-4">
               {currentItem.kind === "analysis"
                 ? `💡 ${currentItem.reviewCount}회째 복습이에요`
                 : "🔗 비슷한 소리 단어로 연습해요"}
@@ -407,8 +407,8 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
 
           {!isSlotsFull && (
             <div className="text-center space-y-1">
-              <p className="text-xs text-[#C4B5A8]">소리내어 읽으면 부모님이 판단해주세요</p>
-              <p className="text-xs text-[#C4B5A8]">
+              <p className="text-xs text-ink-subtle">소리내어 읽으면 부모님이 판단해주세요</p>
+              <p className="text-xs text-ink-subtle">
                 아이 발음을 듣고 버튼을 눌러주세요 ({filledCount}/{MAX_DOTS})
               </p>
             </div>

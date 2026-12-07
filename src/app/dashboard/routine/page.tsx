@@ -50,8 +50,8 @@ export default async function RoutinePage() {
     <div className="px-5 pt-10 max-w-lg mx-auto">
       <BubbleCard color="peach" className="text-center">
         <p className="text-4xl mb-3">🌱</p>
-        <p className="font-bold text-[#3D3530] text-lg mb-2">먼저 발음 분석을 해주세요</p>
-        <p className="text-sm text-[#8B7E74] leading-relaxed mb-5">
+        <p className="font-bold text-ink text-lg mb-2">먼저 발음 분석을 해주세요</p>
+        <p className="text-sm text-ink-muted leading-relaxed mb-5">
           {child.name}의 발음을 분석하면<br />
           매일 5분 맞춤 루틴이 자동으로 만들어져요
         </p>

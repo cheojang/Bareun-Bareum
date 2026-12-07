@@ -12,9 +12,9 @@ interface Announcement {
 }
 
 const TYPE_OPTIONS = [
-  { value: "notice", label: "📢 공지",      textColor: "text-[#FFB38A]", bg: "bg-[#FFF5EE]" },
-  { value: "update", label: "✨ 업데이트",  textColor: "text-[#8B7EFF]", bg: "bg-[#F5F3FF]" },
-  { value: "event",  label: "🎉 이벤트",    textColor: "text-[#0D9488]", bg: "bg-[#F0FAF8]" },
+  { value: "notice", label: "📢 공지",      textColor: "text-apricot-strong", bg: "bg-apricot-soft" },
+  { value: "update", label: "✨ 업데이트",  textColor: "text-sky-strong", bg: "bg-sky-soft" },
+  { value: "event",  label: "🎉 이벤트",    textColor: "text-leaf", bg: "bg-leaf-soft" },
 ];
 
 const EMPTY_FORM = { title: "", content: "", type: "notice" };
@@ -129,19 +129,19 @@ export default function AdminAnnouncementsPage() {
 
       {/* 페이지 제목 */}
       <div>
-        <h1 className="text-2xl font-black text-[#3D3530]">📢 공지사항 관리</h1>
-        <p className="text-sm text-[#8B7E74] mt-1">업데이트, 공지, 이벤트를 작성하고 관리해요</p>
+        <h1 className="text-2xl font-black text-ink">📢 공지사항 관리</h1>
+        <p className="text-sm text-ink-muted mt-1">업데이트, 공지, 이벤트를 작성하고 관리해요</p>
       </div>
 
       {/* 글로벌 메시지 */}
       {error && (
-        <div className="bg-[#FEF2F2] border border-[#FCA5A5] rounded-2xl px-4 py-3">
-          <p className="text-sm text-[#EF4444] font-bold">🚨 {error}</p>
+        <div className="bg-danger-soft border border-danger rounded-2xl px-4 py-3">
+          <p className="text-sm text-danger font-bold">🚨 {error}</p>
         </div>
       )}
       {success && (
-        <div className="bg-[#F0FAF8] border border-[#7EDFD0] rounded-2xl px-4 py-3">
-          <p className="text-sm text-[#0D9488] font-bold">✅ {success}</p>
+        <div className="bg-leaf-soft border border-line rounded-2xl px-4 py-3">
+          <p className="text-sm text-leaf font-bold">✅ {success}</p>
         </div>
       )}
 
@@ -153,14 +153,14 @@ export default function AdminAnnouncementsPage() {
           borderColor: editingId ? "#C4B5FD" : "#F0E8E0",
         }}
       >
-        <p className="font-black text-[#3D3530] text-lg">
+        <p className="font-black text-ink text-lg">
           {editingId ? "✏️ 공지 수정" : "➕ 새 공지사항 작성"}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* 유형 선택 */}
           <div>
-            <label className="block text-sm font-bold text-[#3D3530] mb-2">유형</label>
+            <label className="block text-sm font-bold text-ink mb-2">유형</label>
             <div className="flex gap-2 flex-wrap">
               {TYPE_OPTIONS.map((t) => (
                 <button
@@ -170,7 +170,7 @@ export default function AdminAnnouncementsPage() {
                   className={`px-4 py-1.5 rounded-full text-sm font-bold border-2 transition-all ${
                     form.type === t.value
                       ? `${t.bg} ${t.textColor} border-current`
-                      : "bg-white text-[#8B7E74] border-[#F0E8E0]"
+                      : "bg-white text-ink-muted border-line"
                   }`}
                 >
                   {t.label}
@@ -181,7 +181,7 @@ export default function AdminAnnouncementsPage() {
 
           {/* 제목 */}
           <div>
-            <label className="block text-sm font-bold text-[#3D3530] mb-2">
+            <label className="block text-sm font-bold text-ink mb-2">
               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full mr-1 ${selectedTypeMeta.bg} ${selectedTypeMeta.textColor}`}>
                 {selectedTypeMeta.label}
               </span>
@@ -193,19 +193,19 @@ export default function AdminAnnouncementsPage() {
               onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
               placeholder="예) 바른발음 v1.1 업데이트 안내"
               maxLength={100}
-              className="w-full px-4 py-3 rounded-2xl border-2 border-[#F0E8E0] text-[#3D3530] font-semibold placeholder:text-[#C4B5A8] focus:outline-none focus:border-[#FFB38A] transition-colors"
+              className="w-full px-4 py-3 rounded-2xl border-2 border-line text-ink font-semibold placeholder:text-ink-subtle focus:outline-none focus:border-apricot transition-colors"
             />
           </div>
 
           {/* 내용 */}
           <div>
-            <label className="block text-sm font-bold text-[#3D3530] mb-2">내용</label>
+            <label className="block text-sm font-bold text-ink mb-2">내용</label>
             <textarea
               value={form.content}
               onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
               placeholder="공지 내용을 입력해주세요. 줄바꿈이 그대로 표시돼요."
               rows={5}
-              className="w-full px-4 py-3 rounded-2xl border-2 border-[#F0E8E0] text-[#3D3530] text-sm font-medium placeholder:text-[#C4B5A8] focus:outline-none focus:border-[#FFB38A] transition-colors resize-none"
+              className="w-full px-4 py-3 rounded-2xl border-2 border-line text-ink text-sm font-medium placeholder:text-ink-subtle focus:outline-none focus:border-apricot transition-colors resize-none"
             />
           </div>
 
@@ -223,7 +223,7 @@ export default function AdminAnnouncementsPage() {
               <button
                 type="button"
                 onClick={cancelEdit}
-                className="px-6 py-3 rounded-2xl font-bold text-sm text-[#8B7E74] bg-[#F0E8E0] transition-all hover:bg-[#E8DDD5]"
+                className="px-6 py-3 rounded-2xl font-bold text-sm text-ink-muted bg-surface-sunken transition-all hover:bg-surface-sunken"
               >
                 취소
               </button>
@@ -234,18 +234,18 @@ export default function AdminAnnouncementsPage() {
 
       {/* ── 기존 공지 목록 ─────────────────────────────────────── */}
       <div>
-        <h2 className="font-black text-[#3D3530] mb-4">
+        <h2 className="font-black text-ink mb-4">
           등록된 공지사항{" "}
-          <span className="text-[#FFB38A]">{announcements.length}</span>개
+          <span className="text-apricot-strong">{announcements.length}</span>개
         </h2>
 
         {loading ? (
-          <p className="text-sm text-[#8B7E74] py-6 text-center">불러오는 중...</p>
+          <p className="text-sm text-ink-muted py-6 text-center">불러오는 중...</p>
         ) : announcements.length === 0 ? (
           <div className="text-center py-10">
             <p className="text-4xl mb-3">📭</p>
-            <p className="text-sm font-semibold text-[#3D3530]">등록된 공지가 없어요</p>
-            <p className="text-xs text-[#8B7E74] mt-1">위 폼에서 첫 공지를 작성해보세요!</p>
+            <p className="text-sm font-semibold text-ink">등록된 공지가 없어요</p>
+            <p className="text-xs text-ink-muted mt-1">위 폼에서 첫 공지를 작성해보세요!</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -255,7 +255,7 @@ export default function AdminAnnouncementsPage() {
                 <div
                   key={a.id}
                   className={`rounded-2xl border-2 p-4 transition-all ${
-                    !a.isPublished ? "opacity-50 border-dashed border-[#F0E8E0]" : "border-[#F0E8E0]"
+                    !a.isPublished ? "opacity-50 border-dashed border-line" : "border-line"
                   }`}
                   style={{ background: "rgba(255,255,255,0.85)" }}
                 >
@@ -266,11 +266,11 @@ export default function AdminAnnouncementsPage() {
                           {meta.label}
                         </span>
                         {!a.isPublished && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F5F5F5] text-[#8B7E74]">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-surface-sunken text-ink-muted">
                             비공개
                           </span>
                         )}
-                        <span className="text-[10px] text-[#C4B5A8]">
+                        <span className="text-[10px] text-ink-subtle">
                           {new Date(a.createdAt).toLocaleDateString("ko-KR", {
                             year: "numeric",
                             month: "long",
@@ -278,8 +278,8 @@ export default function AdminAnnouncementsPage() {
                           })}
                         </span>
                       </div>
-                      <p className="font-bold text-[#3D3530] text-sm leading-snug">{a.title}</p>
-                      <p className="text-xs text-[#8B7E74] mt-1 leading-relaxed line-clamp-2">
+                      <p className="font-bold text-ink text-sm leading-snug">{a.title}</p>
+                      <p className="text-xs text-ink-muted mt-1 leading-relaxed line-clamp-2">
                         {a.content}
                       </p>
                     </div>
@@ -288,7 +288,7 @@ export default function AdminAnnouncementsPage() {
                     <div className="flex flex-col gap-1.5 shrink-0">
                       <button
                         onClick={() => startEdit(a)}
-                        className="text-xs px-3 py-1.5 rounded-xl font-bold bg-[#F5F3FF] text-[#8B7EFF] hover:bg-[#EDE9FE] transition-colors"
+                        className="text-xs px-3 py-1.5 rounded-xl font-bold bg-sky-soft text-sky-strong hover:bg-sky-soft transition-colors"
                       >
                         수정
                       </button>
@@ -296,15 +296,15 @@ export default function AdminAnnouncementsPage() {
                         onClick={() => handleTogglePublish(a)}
                         className={`text-xs px-3 py-1.5 rounded-xl font-bold transition-colors ${
                           a.isPublished
-                            ? "bg-[#FEF3C7] text-[#D97706] hover:bg-[#FDE68A]"
-                            : "bg-[#F0FAF8] text-[#0D9488] hover:bg-[#CCFBF1]"
+                            ? "bg-[#FEF3C7] text-apricot-strong hover:bg-[#FDE68A]"
+                            : "bg-leaf-soft text-leaf hover:bg-[#CCFBF1]"
                         }`}
                       >
                         {a.isPublished ? "숨기기" : "공개"}
                       </button>
                       <button
                         onClick={() => handleDelete(a.id)}
-                        className="text-xs px-3 py-1.5 rounded-xl font-bold bg-[#FEF2F2] text-[#EF4444] hover:bg-[#FEE2E2] transition-colors"
+                        className="text-xs px-3 py-1.5 rounded-xl font-bold bg-danger-soft text-danger hover:bg-danger-soft transition-colors"
                       >
                         삭제
                       </button>

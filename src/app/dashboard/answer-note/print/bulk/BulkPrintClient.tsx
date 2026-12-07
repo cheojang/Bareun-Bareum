@@ -247,7 +247,7 @@ export function BulkPrintClient({ childName, records }: Props) {
         <button
           onClick={handleDownloadPdf}
           disabled={generating}
-          className="px-4 py-1.5 bg-[#FFB38A] text-[#3D3530] rounded-full text-sm font-bold hover:bg-[#FFA070] transition-colors disabled:opacity-60"
+          className="px-4 py-1.5 bg-apricot text-ink rounded-full text-sm font-bold hover:bg-apricot transition-colors disabled:opacity-60"
         >
           {generating ? "생성 중..." : `⬇ PDF 저장 (${records.length}장)`}
         </button>
@@ -266,7 +266,7 @@ export function BulkPrintClient({ childName, records }: Props) {
       </div>
 
       {/* A4 미리보기 — 레코드별 분리 */}
-      <div className="no-print bg-[#F5F0EB] min-h-screen py-8 px-4 flex flex-col items-center gap-8">
+      <div className="no-print bg-surface-sunken min-h-screen py-8 px-4 flex flex-col items-center gap-8">
         {records.map((record, i) => (
           <div
             key={record.id}

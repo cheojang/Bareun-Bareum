@@ -79,20 +79,20 @@ interface Props {
 // ─── 카테고리 색상 매핑 ────────────────────────────────────────────────────────
 
 const CATEGORY_STYLE: Record<string, { bg: string; text: string }> = {
-  대치:     { bg: "bg-[#FFF5EE]", text: "text-[#FFB38A]" },
-  동화:     { bg: "bg-[#F5F3FF]", text: "text-[#C4B5FD]" },
-  탈락:     { bg: "bg-[#FFF8DC]", text: "text-[#D97706]" },
-  첨가:     { bg: "bg-[#F0FAF8]", text: "text-[#7EDFD0]" },
-  미판정:   { bg: "bg-[#F5F5F5]", text: "text-[#8B7E74]" },
+  대치:     { bg: "bg-apricot-soft", text: "text-apricot-strong" },
+  동화:     { bg: "bg-sky-soft", text: "text-[#C4B5FD]" },
+  탈락:     { bg: "bg-[#FFF8DC]", text: "text-apricot-strong" },
+  첨가:     { bg: "bg-leaf-soft", text: "text-leaf" },
+  미판정:   { bg: "bg-surface-sunken", text: "text-ink-muted" },
   개별습관: { bg: "bg-[#F0FDF4]", text: "text-[#4ADE80]" },
 };
-const DEFAULT_STYLE = { bg: "bg-[#F5F5F5]", text: "text-[#8B7E74]" };
+const DEFAULT_STYLE = { bg: "bg-surface-sunken", text: "text-ink-muted" };
 
 const STEP_LABELS = [
-  { label: "조음 감각", color: "bg-[#FFB38A]", textColor: "text-[#FFB38A]" },
-  { label: "소리 느끼기", color: "bg-[#C4B5FD]", textColor: "text-[#C4B5FD]" },
-  { label: "연결하기", color: "bg-[#7EDFD0]", textColor: "text-[#7EDFD0]" },
-  { label: "일상 적용", color: "bg-[#FDE68A]", textColor: "text-[#D97706]" },
+  { label: "조음 감각", color: "bg-apricot", textColor: "text-apricot-strong" },
+  { label: "소리 느끼기", color: "bg-sky", textColor: "text-[#C4B5FD]" },
+  { label: "연결하기", color: "bg-leaf", textColor: "text-leaf" },
+  { label: "일상 적용", color: "bg-[#FDE68A]", textColor: "text-apricot-strong" },
 ];
 
 function parsePartialJson(jsonString: string): any {
@@ -162,10 +162,10 @@ function RecordRow({
   } catch {}
 
   return (
-    <div className={!isLast ? "border-b border-[#F5F0EB]" : ""}>
+    <div className={!isLast ? "border-b border-line" : ""}>
       {/* 요약 행 */}
       <div
-        className="flex items-center gap-2 py-3 px-1 cursor-pointer hover:bg-[#FAFAF8] rounded-xl transition-colors"
+        className="flex items-center gap-2 py-3 px-1 cursor-pointer hover:bg-surface-sunken rounded-xl transition-colors"
         onClick={() => setExpanded((v) => !v)}
       >
         {/* 체크박스 */}
@@ -179,29 +179,29 @@ function RecordRow({
 
         {/* 단어 비교 */}
         <div className="flex items-center gap-2 flex-1 min-w-0">
-          <span className="text-base font-black text-[#3D3530] truncate">{record.targetWord}</span>
-          <span className="text-[#C4B5A8] text-xs flex-shrink-0">→</span>
-          <span className="text-base font-bold text-[#FCA5A5] truncate">{record.childPronunciation}</span>
+          <span className="text-base font-black text-ink truncate">{record.targetWord}</span>
+          <span className="text-ink-subtle text-xs flex-shrink-0">→</span>
+          <span className="text-base font-bold text-danger truncate">{record.childPronunciation}</span>
         </div>
 
         {/* AI 완료 여부 */}
         <span className="text-xs flex-shrink-0">{gemini ? "✅" : "⏳"}</span>
 
         {/* 펼치기 화살표 */}
-        <span className={`text-[#C4B5A8] text-xs flex-shrink-0 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}>▾</span>
+        <span className={`text-ink-subtle text-xs flex-shrink-0 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}>▾</span>
       </div>
 
       {/* 펼친 상세 내용 */}
       {expanded && (
-        <div className="mx-1 mb-3 rounded-2xl bg-[#FAFAF8] px-4 py-3 space-y-3">
+        <div className="mx-1 mb-3 rounded-2xl bg-surface-sunken px-4 py-3 space-y-3">
           {gemini ? (
             <>
               <div>
-                <p className="text-[11px] font-bold text-[#8B7E74] mb-1">💡 왜 이런 발음이 나올까요?</p>
-                <p className="text-xs text-[#5B4E9B] leading-relaxed">{gemini.rootCause}</p>
+                <p className="text-[11px] font-bold text-ink-muted mb-1">💡 왜 이런 발음이 나올까요?</p>
+                <p className="text-xs text-sky-strong leading-relaxed">{gemini.rootCause}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-[#8B7E74] mb-2">📚 부모님께서 해주시는 훈련법</p>
+                <p className="text-[11px] font-bold text-ink-muted mb-2">📚 부모님께서 해주시는 훈련법</p>
                 {(() => {
                   const ph = record.phoneme ?? phonemeFromPattern(record.errorPattern);
                   return ph && getArticulationSlug(ph) ? (
@@ -218,7 +218,7 @@ function RecordRow({
                         <span className={`w-4 h-4 rounded-full ${meta.color} text-white text-[10px] font-black flex items-center justify-center flex-shrink-0 mt-0.5`}>
                           {i + 1}
                         </span>
-                        <p className="text-xs text-[#3D3530] leading-relaxed">{step}</p>
+                        <p className="text-xs text-ink leading-relaxed">{step}</p>
                       </div>
                     );
                   })}
@@ -226,10 +226,10 @@ function RecordRow({
               </div>
               {recWords.length > 0 && (
                 <div>
-                  <p className="text-[11px] font-bold text-[#8B7E74] mb-2">🌟 유사 패턴 연습 단어</p>
+                  <p className="text-[11px] font-bold text-ink-muted mb-2">🌟 유사 패턴 연습 단어</p>
                   <div className="flex flex-wrap gap-1.5">
                     {recWords.map((word, i) => (
-                      <span key={i} className="px-2.5 py-0.5 bg-white rounded-full text-[11px] font-bold text-[#3D3530] border border-[#7EDFD0]/40">
+                      <span key={i} className="px-2.5 py-0.5 bg-white rounded-full text-[11px] font-bold text-ink border border-line/40">
                         {word}
                       </span>
                     ))}
@@ -238,7 +238,7 @@ function RecordRow({
               )}
             </>
           ) : (
-            <p className="text-xs text-[#8B7E74]">⏳ AI 처방전이 저장되지 않았어요. 위 입력창에 같은 단어를 다시 입력하면 분석됩니다.</p>
+            <p className="text-xs text-ink-muted">⏳ AI 처방전이 저장되지 않았어요. 위 입력창에 같은 단어를 다시 입력하면 분석됩니다.</p>
           )}
         </div>
       )}
@@ -274,17 +274,17 @@ function CurrentAnalysisCard({
   return (
     <div className="space-y-4">
       {/* 오류 유형 카드 */}
-      <BubbleCard className={`${categoryStyle.bg} border-2 border-[#F0E8E0]`}>
+      <BubbleCard className={`${categoryStyle.bg} border-2 border-line`}>
         <div className="flex items-center gap-3 mb-3">
           <div>
-            <p className="text-xs font-semibold text-[#8B7E74]">오류 유형</p>
-            <p className="text-xl font-black text-[#3D3530]">
+            <p className="text-xs font-semibold text-ink-muted">오류 유형</p>
+            <p className="text-xl font-black text-ink">
               {(geminiResult as any)?.patternName ? (
                 stripEnglishParens((geminiResult as any).patternName)
               ) : (
                 <>
                   {stripEnglishParens(localResult.errorPattern)}
-                  {geminiLoading && <span className="text-sm font-semibold text-[#8B7E74] ml-2 animate-pulse">(상세 분석중...)</span>}
+                  {geminiLoading && <span className="text-sm font-semibold text-ink-muted ml-2 animate-pulse">(상세 분석중...)</span>}
                 </>
               )}
             </p>
@@ -297,13 +297,13 @@ function CurrentAnalysisCard({
         {/* 단어 비교 */}
         <div className="flex items-center gap-3 bg-white/50 rounded-2xl px-4 py-3 mb-3">
           <div className="text-center">
-            <p className="text-xs text-[#8B7E74]">목표</p>
-            <p className="text-xl font-black text-[#3D3530]">{targetWord}</p>
+            <p className="text-xs text-ink-muted">목표</p>
+            <p className="text-xl font-black text-ink">{targetWord}</p>
           </div>
           <span className="text-2xl flex-1 text-center">→</span>
           <div className="text-center">
-            <p className="text-xs text-[#8B7E74]">{childName} 발음</p>
-            <p className="text-xl font-black text-[#FCA5A5]">{childPronunciation}</p>
+            <p className="text-xs text-ink-muted">{childName} 발음</p>
+            <p className="text-xl font-black text-danger">{childPronunciation}</p>
           </div>
         </div>
 
@@ -332,7 +332,7 @@ function CurrentAnalysisCard({
               {localResult.developmental.badge}
             </span>
             {localResult.developmental.expectedAge && (
-              <span className="text-[11px] text-[#8B7E74]">
+              <span className="text-[11px] text-ink-muted">
                 보통 {localResult.developmental.expectedAge}에 완성돼요
               </span>
             )}
@@ -358,8 +358,8 @@ function CurrentAnalysisCard({
           <div className="flex items-center gap-3 mb-3">
             <div className="text-2xl animate-spin">🤖</div>
             <div>
-              <p className="font-bold text-[#3D3530] text-sm">AI 선생님이 처방전을 작성 중이에요</p>
-              <p className="text-xs text-[#8B7E74]">원인 분석부터 순서대로 보여드릴게요...</p>
+              <p className="font-bold text-ink text-sm">AI 선생님이 처방전을 작성 중이에요</p>
+              <p className="text-xs text-ink-muted">원인 분석부터 순서대로 보여드릴게요...</p>
             </div>
           </div>
           <div className="space-y-2">
@@ -376,22 +376,22 @@ function CurrentAnalysisCard({
       {/* Gemini 에러 */}
       {geminiError && !geminiLoading && (
         <BubbleCard color="peach">
-          <p className="text-sm text-[#EF4444] whitespace-pre-line">⚠️ {geminiError}</p>
+          <p className="text-sm text-danger whitespace-pre-line">⚠️ {geminiError}</p>
         </BubbleCard>
       )}
 
       {/* 원인 카드 - rootCause가 있을 때 */}
       {geminiResult?.rootCause && (
         <BubbleCard color="lavender">
-          <p className="text-sm font-bold text-[#3D3530] mb-2">💡 왜 이런 발음이 나올까요?</p>
-          <p className="text-sm text-[#5B4E9B] leading-relaxed">{geminiResult.rootCause}</p>
+          <p className="text-sm font-bold text-ink mb-2">💡 왜 이런 발음이 나올까요?</p>
+          <p className="text-sm text-sky-strong leading-relaxed">{geminiResult.rootCause}</p>
         </BubbleCard>
       )}
 
       {/* 4단계 훈련법 - 단계가 1개 이상 도착했거나 원인이 끝났고 다음을 기다리는 중일 때 */}
       {geminiResult && (geminiResult.trainingSteps.length > 0 || (geminiResult.rootCause && geminiLoading)) && (
         <BubbleCard>
-          <p className="text-sm font-bold text-[#3D3530] mb-3">📚 부모님께서 해주시는 훈련법</p>
+          <p className="text-sm font-bold text-ink mb-3">📚 부모님께서 해주시는 훈련법</p>
           {(() => {
             const ph = phonemeFromPattern(localResult.errorPattern);
             return ph && getArticulationSlug(ph) ? (
@@ -409,11 +409,11 @@ function CurrentAnalysisCard({
                     <span className={`w-7 h-7 rounded-full ${meta.color} text-white text-xs font-black flex items-center justify-center`}>
                       {i + 1}
                     </span>
-                    {i < 3 && <div className="w-0.5 h-4 bg-[#F0E8E0]" />}
+                    {i < 3 && <div className="w-0.5 h-4 bg-surface-sunken" />}
                   </div>
                   <div className="flex-1 pb-1">
                     <span className={`text-xs font-bold ${meta.textColor} mb-1 block`}>{meta.label}</span>
-                    <p className="text-sm text-[#3D3530] leading-relaxed whitespace-pre-line">{step.replace(/^【[^】]*】\s*/, "")}</p>
+                    <p className="text-sm text-ink leading-relaxed whitespace-pre-line">{step.replace(/^【[^】]*】\s*/, "")}</p>
                   </div>
                 </div>
               );
@@ -426,7 +426,7 @@ function CurrentAnalysisCard({
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B5A6E3] animate-bounce [animation-delay:0.15s]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B5A6E3] animate-bounce [animation-delay:0.3s]" />
                 </div>
-                <span className="text-xs text-[#8B7E74]">다음 단계 작성 중...</span>
+                <span className="text-xs text-ink-muted">다음 단계 작성 중...</span>
               </div>
             )}
           </div>
@@ -436,11 +436,11 @@ function CurrentAnalysisCard({
       {/* 추천 단어 */}
       {geminiResult && geminiResult.recommendedWords.length > 0 && (
         <BubbleCard color="mint">
-          <p className="text-sm font-bold text-[#3D3530] mb-1">🌟 유사 패턴 연습 단어</p>
-          <p className="text-xs text-[#8B7E74] mb-3">이 발음도 비슷하게 틀릴 수 있어요 — 함께 연습해보세요!</p>
+          <p className="text-sm font-bold text-ink mb-1">🌟 유사 패턴 연습 단어</p>
+          <p className="text-xs text-ink-muted mb-3">이 발음도 비슷하게 틀릴 수 있어요 — 함께 연습해보세요!</p>
           <div className="flex flex-wrap gap-2">
             {geminiResult.recommendedWords.map((word, i) => (
-              <span key={i} className="px-4 py-2 bg-white/70 rounded-full text-sm font-bold text-[#3D3530] border border-[#7EDFD0]/40">
+              <span key={i} className="px-4 py-2 bg-white/70 rounded-full text-sm font-bold text-ink border border-line/40">
                 {word}
               </span>
             ))}
@@ -450,9 +450,9 @@ function CurrentAnalysisCard({
 
       {/* 아이와 연습하기 버튼 — 게스트는 가입 유도 CTA로 대체 */}
       {isGuest ? (
-        <BubbleCard className="border-2 border-dashed border-[#FFB38A]/50 bg-[#FFF9F4]">
-          <p className="text-sm font-bold text-[#3D3530] mb-1">💾 이 분석은 저장되지 않아요</p>
-          <p className="text-xs text-[#8B7E74] mb-3 leading-relaxed">
+        <BubbleCard className="border-2 border-dashed border-apricot/50 bg-[#FFF9F4]">
+          <p className="text-sm font-bold text-ink mb-1">💾 이 분석은 저장되지 않아요</p>
+          <p className="text-xs text-ink-muted mb-3 leading-relaxed">
             회원가입하면 분석 기록이 차곡차곡 쌓이고, 단계별 연습·복습·종합 리포트까지 모두 이용할 수 있어요.
           </p>
           <Link href="/signup">
@@ -834,46 +834,46 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
 
       {/* 헤더 */}
       <div>
-        <h1 className="text-2xl font-black text-[#3D3530]">📝 발음 분석</h1>
-        <p className="text-sm text-[#8B7E74] mt-1">
+        <h1 className="text-2xl font-black text-ink">📝 발음 분석</h1>
+        <p className="text-sm text-ink-muted mt-1">
           {childName}의 발음을 입력하면 AI가 원인을 분석해드려요
         </p>
       </div>
 
       {/* 회원 체험 중: 프리미엄 체험 잔여일 배지 (가치 환기) */}
       {!isGuest && typeof trialDaysLeft === "number" && trialDaysLeft > 0 && (
-        <div className="rounded-2xl px-4 py-3 flex items-center gap-3 bg-[#F0FAF8] border border-[#7EDFD0]/50">
+        <div className="rounded-2xl px-4 py-3 flex items-center gap-3 bg-leaf-soft border border-line/50">
           <span className="text-2xl flex-shrink-0">🎁</span>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-[#3D3530]">
-              프리미엄 체험 중 · <span className="text-[#0D9488]">{trialDaysLeft}일 남음</span>
+            <p className="text-sm font-bold text-ink">
+              프리미엄 체험 중 · <span className="text-leaf">{trialDaysLeft}일 남음</span>
             </p>
-            <p className="text-xs text-[#8B7E74]">지금은 모든 기능을 무제한에 가깝게 쓸 수 있어요</p>
+            <p className="text-xs text-ink-muted">지금은 모든 기능을 무제한에 가깝게 쓸 수 있어요</p>
           </div>
           <Link href="/subscribe" className="flex-shrink-0">
-            <span className="text-xs font-bold text-white bg-[#FFB38A] rounded-full px-3 py-1.5">계속 쓰기</span>
+            <span className="text-xs font-bold text-on-apricot bg-apricot rounded-full px-3 py-1.5">계속 쓰기</span>
           </Link>
         </div>
       )}
 
       {/* 게스트: 남은 무료 AI 분석 횟수 배너 (손실 회피 — 가입 유도) */}
       {isGuest && typeof remaining === "number" && (
-        <div className={`rounded-2xl px-4 py-3 flex items-center gap-3 ${remaining > 0 ? "bg-[#F0FAF8] border border-[#7EDFD0]/50" : "bg-[#FFF5EE] border border-[#FFB38A]/50"}`}>
+        <div className={`rounded-2xl px-4 py-3 flex items-center gap-3 ${remaining > 0 ? "bg-leaf-soft border border-line/50" : "bg-apricot-soft border border-apricot/50"}`}>
           <span className="text-2xl flex-shrink-0">{remaining > 0 ? "🎁" : "🔒"}</span>
           <div className="flex-1 min-w-0">
             {remaining > 0 ? (
-              <p className="text-sm font-bold text-[#3D3530]">
-                무료 AI 분석 <span className="text-[#0D9488]">{remaining}회</span> 남았어요
-                <span className="font-normal text-[#8B7E74]"> · 가입하면 10회, 프리미엄은 무제한</span>
+              <p className="text-sm font-bold text-ink">
+                무료 AI 분석 <span className="text-leaf">{remaining}회</span> 남았어요
+                <span className="font-normal text-ink-muted"> · 가입하면 10회, 프리미엄은 무제한</span>
               </p>
             ) : (
-              <p className="text-sm font-bold text-[#3D3530]">
-                이번 달 무료 분석을 다 썼어요 · <span className="text-[#FFB38A]">가입하면 10회, 프리미엄은 무제한</span>
+              <p className="text-sm font-bold text-ink">
+                이번 달 무료 분석을 다 썼어요 · <span className="text-apricot-strong">가입하면 10회, 프리미엄은 무제한</span>
               </p>
             )}
           </div>
           <Link href="/signup" className="flex-shrink-0">
-            <span className="text-xs font-bold text-white bg-[#FFB38A] rounded-full px-3 py-1.5">가입</span>
+            <span className="text-xs font-bold text-on-apricot bg-apricot rounded-full px-3 py-1.5">가입</span>
           </Link>
         </div>
       )}
@@ -883,7 +883,7 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
         <div className="space-y-4">
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="block text-sm font-bold text-[#3D3530]">🎯 목표 발음</label>
+              <label className="block text-sm font-bold text-ink">🎯 목표 발음</label>
               {(targetWord || childPronunciation) && (
                 <button
                   type="button"
@@ -894,7 +894,7 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
                     setPronunciationError("");
                     setError("");
                   }}
-                  className="text-[10px] font-bold text-[#C4B5A8] hover:text-[#FFB38A] flex items-center gap-1 transition-colors"
+                  className="text-[10px] font-bold text-ink-subtle hover:text-apricot-strong flex items-center gap-1 transition-colors"
                 >
                   <span className="text-xs">↺</span> 내용 지우기
                 </button>
@@ -906,18 +906,18 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
               onChange={(e) => { setTargetWord(e.target.value); setTargetWordError(""); }}
               placeholder="예) 사과"
               disabled={localLoading}
-              className={`w-full px-4 py-3 rounded-2xl border-2 ${targetWordError ? "border-[#FCA5A5]" : "border-[#F0E8E0]"} text-[#3D3530] text-lg font-semibold placeholder:text-[#C4B5A8] focus:outline-none focus:border-[#FFB38A] transition-colors disabled:opacity-50`}
+              className={`w-full px-4 py-3 rounded-2xl border-2 ${targetWordError ? "border-danger" : "border-line"} text-ink text-lg font-semibold placeholder:text-ink-subtle focus:outline-none focus:border-apricot transition-colors disabled:opacity-50`}
             />
-            <p className="text-[10px] text-[#C4B5A8] mt-1 ml-1">단어나 짧은 어절을 입력하세요 (최대 5글자)</p>
+            <p className="text-[10px] text-ink-subtle mt-1 ml-1">단어나 짧은 어절을 입력하세요 (최대 5글자)</p>
             {targetWordError && (
-              <p className="text-xs text-[#EF4444] mt-1.5 ml-1 flex items-start gap-1">
+              <p className="text-xs text-danger mt-1.5 ml-1 flex items-start gap-1">
                 <span className="flex-shrink-0">⚠️</span>
                 <span>{targetWordError}</span>
               </p>
             )}
           </div>
           <div>
-            <label className="block text-sm font-bold text-[#3D3530] mb-2">🎤 {childName}의 발음</label>
+            <label className="block text-sm font-bold text-ink mb-2">🎤 {childName}의 발음</label>
             <input
               type="text"
               value={childPronunciation}
@@ -925,10 +925,10 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
               placeholder="예) 따과"
               disabled={localLoading}
               onKeyDown={(e) => e.key === "Enter" && handleAnalyze()}
-              className={`w-full px-4 py-3 rounded-2xl border-2 ${pronunciationError ? "border-[#FCA5A5]" : "border-[#F0E8E0]"} text-[#3D3530] text-lg font-semibold placeholder:text-[#C4B5A8] focus:outline-none focus:border-[#FFB38A] transition-colors disabled:opacity-50`}
+              className={`w-full px-4 py-3 rounded-2xl border-2 ${pronunciationError ? "border-danger" : "border-line"} text-ink text-lg font-semibold placeholder:text-ink-subtle focus:outline-none focus:border-apricot transition-colors disabled:opacity-50`}
             />
             {pronunciationError && (
-              <p className="text-xs text-[#EF4444] mt-1.5 ml-1 flex items-start gap-1">
+              <p className="text-xs text-danger mt-1.5 ml-1 flex items-start gap-1">
                 <span className="flex-shrink-0">⚠️</span>
                 <span>{pronunciationError}</span>
               </p>
@@ -936,8 +936,8 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
           </div>
 
           {error && (
-            <div className="bg-[#FEF2F2] border border-[#FCA5A5] rounded-xl px-4 py-3">
-              <p className="text-sm text-[#EF4444] font-semibold text-left whitespace-pre-line">🚨 {error}</p>
+            <div className="bg-danger-soft border border-danger rounded-xl px-4 py-3">
+              <p className="text-sm text-danger font-semibold text-left whitespace-pre-line">🚨 {error}</p>
             </div>
           )}
 
@@ -957,8 +957,8 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
       {localLoading && (
         <BubbleCard color="peach" className="text-center py-6">
           <div className="text-3xl animate-bounce mb-2">🔍</div>
-          <p className="font-bold text-[#3D3530]">발음 오류 분석 중...</p>
-          <p className="text-xs text-[#8B7E74] mt-1">금방 끝나요!</p>
+          <p className="font-bold text-ink">발음 오류 분석 중...</p>
+          <p className="text-xs text-ink-muted mt-1">금방 끝나요!</p>
         </BubbleCard>
       )}
 
@@ -981,12 +981,12 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
       {records.length > 0 && (
         <div className="space-y-4">
           <div className="flex items-center gap-2 flex-wrap">
-            <p className="font-bold text-[#3D3530]">📋 분석 기록</p>
-            <span className="text-xs text-[#8B7E74] bg-[#F5F3FF] px-2 py-0.5 rounded-full">
+            <p className="font-bold text-ink">📋 분석 기록</p>
+            <span className="text-xs text-ink-muted bg-sky-soft px-2 py-0.5 rounded-full">
               총 {records.length}개
             </span>
             {selectedIds.size > 0 && (
-              <span className="text-xs font-bold text-[#FFB38A] bg-[#FFF5EE] px-2 py-0.5 rounded-full">
+              <span className="text-xs font-bold text-apricot-strong bg-apricot-soft px-2 py-0.5 rounded-full">
                 {selectedIds.size}개 선택
               </span>
             )}
@@ -995,19 +995,19 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
                 <>
                   <button
                     onClick={handleBulkExport}
-                    className="text-xs font-semibold text-[#7EDFD0] hover:text-[#0D9488] transition-colors"
+                    className="text-xs font-semibold text-leaf hover:text-leaf transition-colors"
                   >
                     📄 내보내기
                   </button>
                   <button
                     onClick={handleBulkDelete}
-                    className="text-xs font-semibold text-[#EF4444] hover:text-[#DC2626] transition-colors"
+                    className="text-xs font-semibold text-danger hover:text-danger transition-colors"
                   >
                     🗑 선택 삭제
                   </button>
                   <button
                     onClick={() => setSelectedIds(new Set())}
-                    className="text-xs font-semibold text-[#C4B5A8] hover:text-[#8B7E74] transition-colors"
+                    className="text-xs font-semibold text-ink-subtle hover:text-ink-muted transition-colors"
                   >
                     취소
                   </button>
@@ -1016,13 +1016,13 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
                 <>
                   <Link
                     href={`/dashboard/answer-note/comprehensive?childId=${childId}`}
-                    className="text-xs font-semibold text-[#C4B5A8] hover:text-[#0D9488] transition-colors leading-none"
+                    className="text-xs font-semibold text-ink-subtle hover:text-leaf transition-colors leading-none"
                   >
                     📊 종합 분석하기
                   </Link>
                   <button
                     onClick={handleResetAll}
-                    className="text-xs font-semibold text-[#C4B5A8] hover:text-[#EF4444] transition-colors leading-none"
+                    className="text-xs font-semibold text-ink-subtle hover:text-danger transition-colors leading-none"
                   >
                     🗑 전체 초기화
                   </button>
@@ -1045,11 +1045,11 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
                 <div key={record.id}>
                   {isNewDay && (
                     <div className="flex items-center gap-3 py-2">
-                      <div className="h-[1px] flex-1 bg-[#F0E8E0]" />
-                      <span className="text-[11px] font-black text-[#C4B5A8] tracking-wider">
+                      <div className="h-[1px] flex-1 bg-surface-sunken" />
+                      <span className="text-[11px] font-black text-ink-subtle tracking-wider">
                         {curDateStr}
                       </span>
-                      <div className="h-[1px] flex-1 bg-[#F0E8E0]" />
+                      <div className="h-[1px] flex-1 bg-surface-sunken" />
                     </div>
                   )}
                   <RecordRow
@@ -1069,8 +1069,8 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
       {records.length === 0 && !localResult && (
         <BubbleCard className="text-center py-8">
           <div className="text-4xl mb-3">📝</div>
-          <p className="font-bold text-[#3D3530]">아직 분석 기록이 없어요</p>
-          <p className="text-sm text-[#8B7E74] mt-2">위에서 목표 단어와 {childName}의 발음을 입력해보세요!</p>
+          <p className="font-bold text-ink">아직 분석 기록이 없어요</p>
+          <p className="text-sm text-ink-muted mt-2">위에서 목표 단어와 {childName}의 발음을 입력해보세요!</p>
         </BubbleCard>
       )}
 

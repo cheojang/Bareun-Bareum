@@ -48,11 +48,11 @@ export default async function SettingsPage() {
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-8">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-black text-[#3D3530]">설정 ⚙️</h2>
+        <h2 className="text-2xl font-black text-ink">설정 ⚙️</h2>
         <div className="text-right">
-          <p className="text-xs font-semibold text-[#A89B8E]">v{process.env.NEXT_PUBLIC_APP_VERSION}</p>
+          <p className="text-xs font-semibold text-ink-muted">v{process.env.NEXT_PUBLIC_APP_VERSION}</p>
           {process.env.NEXT_PUBLIC_BUILD_TIME && (
-            <p className="text-[11px] text-[#B0A89E]">
+            <p className="text-[11px] text-ink-subtle">
               {new Date(process.env.NEXT_PUBLIC_BUILD_TIME).toLocaleString("ko-KR", {
                 timeZone: "Asia/Seoul",
                 year: "numeric", month: "2-digit", day: "2-digit",
@@ -71,13 +71,13 @@ export default async function SettingsPage() {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={session.user.image} alt="프로필" className="w-14 h-14 rounded-full" />
           ) : (
-            <div className="w-14 h-14 rounded-full bg-[#FFD4B8] flex items-center justify-center text-2xl">
+            <div className="w-14 h-14 rounded-full bg-apricot-soft flex items-center justify-center text-2xl">
               👤
             </div>
           )}
           <div>
-            <p className="font-bold text-[#3D3530]">{session?.user?.name}</p>
-            <p className="text-sm text-[#8B7E74]">{session?.user?.email}</p>
+            <p className="font-bold text-ink">{session?.user?.name}</p>
+            <p className="text-sm text-ink-muted">{session?.user?.email}</p>
           </div>
         </div>
       </BubbleCard>
@@ -85,46 +85,46 @@ export default async function SettingsPage() {
       {/* Subscription */}
       <BubbleCard color={isPremium || trialActive ? "mint" : "peach"}>
         <div className="mb-3">
-          <p className="text-xs text-[#8B7E74] mb-0.5">현재 이용 중인 플랜</p>
-          <p className="font-bold text-[#3D3530]">
+          <p className="text-xs text-ink-muted mb-0.5">현재 이용 중인 플랜</p>
+          <p className="font-bold text-ink">
             {isPremium ? "✨ 프리미엄 등급" : trialActive ? "🎁 프리미엄 체험 중" : "무료 등급"}
           </p>
           {isPremium && subscription?.currentPeriodEnd && (
-            <p className="text-xs text-[#0D9488] font-semibold mt-0.5">
+            <p className="text-xs text-leaf font-semibold mt-0.5">
               {isCancelled
                 ? `${new Date(subscription.currentPeriodEnd).toLocaleDateString("ko-KR")}까지 이용 가능 (취소됨)`
                 : `${new Date(subscription.currentPeriodEnd).toLocaleDateString("ko-KR")}까지 이용 가능`}
             </p>
           )}
           {trialActive && (
-            <p className="text-xs text-[#0D9488] font-semibold mt-0.5">
+            <p className="text-xs text-leaf font-semibold mt-0.5">
               체험 {trialDaysLeft}일 남음 · {new Date(user!.trialEndsAt!).toLocaleDateString("ko-KR")}까지 모든 기능 무료
             </p>
           )}
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 mb-3">
-          <div className={`rounded-2xl p-3.5 ${!isPremium && !trialActive ? "bg-white border-2 border-[#FFB38A]" : "bg-white/50 border-2 border-transparent"}`}>
+          <div className={`rounded-2xl p-3.5 ${!isPremium && !trialActive ? "bg-white border-2 border-apricot" : "bg-white/50 border-2 border-transparent"}`}>
             <div className="flex items-center justify-between mb-1.5">
-              <p className="font-bold text-[#3D3530] text-sm">무료</p>
+              <p className="font-bold text-ink text-sm">무료</p>
               {!isPremium && !trialActive && <span className="text-[10px] font-bold text-[#FF9B6A]">내 등급 ✓</span>}
             </div>
-            <ul className="space-y-0.5 text-[11px] text-[#8B7E74] leading-relaxed">
+            <ul className="space-y-0.5 text-[11px] text-ink-muted leading-relaxed">
               <li>AI 조음 분석 월 10회</li>
               <li>단계별 반복 연습</li>
               <li>종합 진단 보고서</li>
             </ul>
-            <p className="text-xs font-bold text-[#8B7E74] mt-2">0원</p>
+            <p className="text-xs font-bold text-ink-muted mt-2">0원</p>
           </div>
 
           <div className={`rounded-2xl p-3.5 ${isPremium || trialActive ? "bg-white border-2 border-[#5EC9B8]" : "bg-white/50 border-2 border-transparent"}`}>
             <div className="flex items-center justify-between mb-1.5">
-              <p className="font-bold text-[#3D3530] text-sm">프리미엄</p>
-              {isPremium && <span className="text-[10px] font-bold text-[#0D9488]">내 등급 ✓</span>}
-              {trialActive && <span className="text-[10px] font-bold text-[#0D9488]">체험 중 ✓</span>}
+              <p className="font-bold text-ink text-sm">프리미엄</p>
+              {isPremium && <span className="text-[10px] font-bold text-leaf">내 등급 ✓</span>}
+              {trialActive && <span className="text-[10px] font-bold text-leaf">체험 중 ✓</span>}
             </div>
-            <ul className="space-y-0.5 text-[11px] text-[#8B7E74] leading-relaxed">
-              <li className="font-semibold text-[#3D3530]">AI 조음 분석 무제한</li>
+            <ul className="space-y-0.5 text-[11px] text-ink-muted leading-relaxed">
+              <li className="font-semibold text-ink">AI 조음 분석 무제한</li>
               <li>단계별 반복 연습</li>
               <li>종합 진단 보고서</li>
             </ul>
@@ -153,8 +153,8 @@ export default async function SettingsPage() {
         <div className="flex items-center gap-3">
           <span className="text-3xl flex-shrink-0">🎁</span>
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-[#3D3530]">후기 쓰면 최대 3개월 무료 연장!</p>
-            <p className="text-xs text-[#8B7E74] mt-0.5 leading-relaxed">
+            <p className="font-bold text-ink">후기 쓰면 최대 3개월 무료 연장!</p>
+            <p className="text-xs text-ink-muted mt-0.5 leading-relaxed">
               블로그·SNS·커뮤니티에 후기 남기고 캡처본 제출 → 2번 홍보 시 1개월, 3번 시 2개월, 4번 시 3개월
             </p>
           </div>
@@ -167,15 +167,15 @@ export default async function SettingsPage() {
       {/* Children */}
       <BubbleCard>
         <div className="flex items-center justify-between mb-3">
-          <p className="font-bold text-[#3D3530]">아이 프로필</p>
+          <p className="font-bold text-ink">아이 프로필</p>
         </div>
         <div className="space-y-3">
           {children.map((child: { id: string; name: string; mascotLevel: number; totalWords: number; image?: string | null }) => (
-            <div key={child.id} className="flex items-center gap-3 p-3 bg-[#FFF5EE] rounded-2xl">
+            <div key={child.id} className="flex items-center gap-3 p-3 bg-apricot-soft rounded-2xl">
               <ChildImageUpload childId={child.id} currentImage={child.image} />
               <div className="flex-1">
-                <p className="font-semibold text-[#3D3530]">{child.name}</p>
-                <p className="text-xs text-[#8B7E74]">Lv.{child.mascotLevel} · {child.totalWords}개 단어</p>
+                <p className="font-semibold text-ink">{child.name}</p>
+                <p className="text-xs text-ink-muted">Lv.{child.mascotLevel} · {child.totalWords}개 단어</p>
               </div>
               <ChildDeleteButton childId={child.id} childName={child.name} />
             </div>
@@ -198,8 +198,8 @@ export default async function SettingsPage() {
             <div className="flex items-center gap-3">
               <span className="text-2xl">🛡️</span>
               <div>
-                <p className="font-bold text-[#3D3530]">관리자 대시보드</p>
-                <p className="text-xs text-[#8B7E74]">통계, 사용량, 시딩 등을 관리해요</p>
+                <p className="font-bold text-ink">관리자 대시보드</p>
+                <p className="text-xs text-ink-muted">통계, 사용량, 시딩 등을 관리해요</p>
               </div>
             </div>
             <Link href="/admin">

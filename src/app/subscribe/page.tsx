@@ -60,8 +60,8 @@ export default async function SubscribePage({ searchParams }: Props) {
     >
       <div className="text-center mb-8">
         <div className="text-5xl mb-3">✨</div>
-        <h2 className="text-3xl font-black text-[#3D3530]">프리미엄으로 업그레이드</h2>
-        <p className="text-[#8B7E74] mt-2">아이의 발음 교정을 더 효과적으로!</p>
+        <h2 className="text-3xl font-black text-ink">프리미엄으로 업그레이드</h2>
+        <p className="text-ink-muted mt-2">아이의 발음 교정을 더 효과적으로!</p>
       </div>
 
       {/* 결제 실패 안내 */}
@@ -78,9 +78,9 @@ export default async function SubscribePage({ searchParams }: Props) {
       {isPremiumActive && (
         <BubbleCard color="mint" className="mb-4 text-center">
           <p className="text-2xl mb-2">✨</p>
-          <p className="font-bold text-[#3D3530] mb-1">이미 프리미엄이에요!</p>
+          <p className="font-bold text-ink mb-1">이미 프리미엄이에요!</p>
           {subscription?.currentPeriodEnd && (
-            <p className="text-sm text-[#0D9488]">
+            <p className="text-sm text-leaf">
               이용 기간 · {new Date(subscription.currentPeriodEnd).toLocaleDateString("ko-KR")}까지
             </p>
           )}
@@ -96,8 +96,8 @@ export default async function SubscribePage({ searchParams }: Props) {
           className="rounded-2xl px-4 py-3 text-sm text-center mb-4"
           style={{ backgroundColor: "#FFF5EE", border: "1.5px solid #FFD4B8" }}
         >
-          <p className="font-bold text-[#3D3530] mb-0.5">구독이 취소되었어요</p>
-          <p className="text-[#8B7E74]">
+          <p className="font-bold text-ink mb-0.5">구독이 취소되었어요</p>
+          <p className="text-ink-muted">
             {new Date(subscription!.currentPeriodEnd!).toLocaleDateString("ko-KR")}까지 프리미엄 이용 가능해요
           </p>
         </div>
@@ -109,7 +109,7 @@ export default async function SubscribePage({ searchParams }: Props) {
           className="rounded-2xl px-4 py-3 text-sm text-center mb-4"
           style={{ backgroundColor: "#F0FAF8", border: "1.5px solid #A8D8CF" }}
         >
-          <p className="font-semibold text-[#0D9488]">
+          <p className="font-semibold text-leaf">
             🎁 체험 {trialDaysLeft}일 남음 — 지금 등록하면 체험 기간 이후에도 계속 이용해요!
           </p>
         </div>
@@ -121,14 +121,14 @@ export default async function SubscribePage({ searchParams }: Props) {
         <BubbleCard color="peach">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <p className="font-black text-[#3D3530] text-lg">무료 플랜</p>
-              <p className="text-[#8B7E74] text-sm">기본 기능 이용</p>
+              <p className="font-black text-ink text-lg">무료 플랜</p>
+              <p className="text-ink-muted text-sm">기본 기능 이용</p>
             </div>
             {!isPremiumActive && !isCancelledButActive && (
               <PastelBadge color="yellow">현재 이용 중</PastelBadge>
             )}
           </div>
-          <ul className="space-y-1 text-sm text-[#8B7E74]">
+          <ul className="space-y-1 text-sm text-ink-muted">
             <li>✅ AI 조음 분석 (월 10회)</li>
             <li>✅ 단계별 반복 연습</li>
             <li>✅ 종합 진단 보고서</li>
@@ -137,16 +137,16 @@ export default async function SubscribePage({ searchParams }: Props) {
         </BubbleCard>
 
         {/* Premium */}
-        <BubbleCard className="border-2 border-[#FFB38A]">
+        <BubbleCard className="border-2 border-apricot">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <p className="font-black text-[#3D3530] text-lg">프리미엄 플랜</p>
-              <p className="text-3xl font-black text-[#FFB38A]">월 {PREMIUM_MONTHLY_PRICE_LABEL}</p>
-              <p className="text-xs text-[#C4B5A8] mt-0.5">매달 자동 결제 · 언제든 해지 가능</p>
+              <p className="font-black text-ink text-lg">프리미엄 플랜</p>
+              <p className="text-3xl font-black text-apricot-strong">월 {PREMIUM_MONTHLY_PRICE_LABEL}</p>
+              <p className="text-xs text-ink-subtle mt-0.5">매달 자동 결제 · 언제든 해지 가능</p>
             </div>
             <PastelBadge color="peach">⭐ 추천</PastelBadge>
           </div>
-          <ul className="space-y-1 text-sm text-[#3D3530] mb-4">
+          <ul className="space-y-1 text-sm text-ink mb-4">
             <li>✅ AI 조음 분석 무제한</li>
             <li>✅ 단계별 반복 연습</li>
             <li>✅ 종합 진단 보고서</li>
@@ -163,7 +163,7 @@ export default async function SubscribePage({ searchParams }: Props) {
               <GooglePlayBillingButton userId={userId} />
               {/* 정기결제 사전 고지 (전자상거래법·다크패턴 규제) — 결제 버튼 바로 아래,
                   가입 전에 반드시 보이는 위치에 배치 */}
-              <p className="text-[11px] text-center text-[#B0A89E] mt-2 leading-relaxed">
+              <p className="text-[11px] text-center text-ink-subtle mt-2 leading-relaxed">
                 구독 시 {PREMIUM_MONTHLY_PRICE_LABEL}이 결제되고, 이후 매달 같은 날 자동 결제돼요.
                 <br />결제와 해지는 구글 플레이 계정을 통해 처리돼요.
               </p>
@@ -174,8 +174,8 @@ export default async function SubscribePage({ searchParams }: Props) {
 
       {/* 환불·청약철회 고지 (전자상거래법) */}
       <div className="rounded-2xl px-5 py-4 mb-4" style={{ backgroundColor: "#FAFAF8", border: "1px solid #F0E8E0" }}>
-        <p className="text-xs font-bold text-[#8B7E74] mb-2">환불 및 정기결제 안내</p>
-        <ul className="text-[11px] text-[#A89B8E] leading-relaxed space-y-1">
+        <p className="text-xs font-bold text-ink-muted mb-2">환불 및 정기결제 안내</p>
+        <ul className="text-[11px] text-ink-muted leading-relaxed space-y-1">
           <li>· 매달 자동 결제되는 정기구독이며, 구글 플레이에 등록된 결제수단으로 청구됩니다.</li>
           <li>· 결제·환불·해지는 <strong>구글 플레이(Google Play)</strong>를 통해 처리되며, 구글의 환불 정책이 적용됩니다.</li>
           <li>· 해지는 설정 → 구독 관리, 또는 플레이 스토어 → 결제 및 구독 → 정기 결제에서 가능합니다.</li>
@@ -184,7 +184,7 @@ export default async function SubscribePage({ searchParams }: Props) {
         </ul>
       </div>
 
-      <p className="text-xs text-[#C4B5A8] text-center leading-relaxed">
+      <p className="text-xs text-ink-subtle text-center leading-relaxed">
         구독은 결제 즉시 시작되며, 해지 전까지 매달 자동으로 연장됩니다.
       </p>
     </main>

@@ -152,10 +152,10 @@ export default function SignupPage() {
     >
       <div className="text-center mb-8">
         <div className="text-6xl mb-3 animate-float inline-block">🐣</div>
-        <h1 className="text-2xl font-black text-[#3D3530]">
+        <h1 className="text-2xl font-black text-ink">
           {step === "form" ? "회원가입" : "이메일 인증"}
         </h1>
-        <p className="text-sm text-[#8B7E74] mt-1">
+        <p className="text-sm text-ink-muted mt-1">
           {step === "form" ? "바른발음과 함께 시작해요!" : `${email} 로 인증번호를 보냈어요`}
         </p>
       </div>
@@ -166,84 +166,84 @@ export default function SignupPage() {
         {step === "form" && (
           <div className="space-y-4">
             {/* 가입 혜택 — 7일 프리미엄 체험 (USP) */}
-            <div className="flex items-center gap-3 bg-[#F0FAF8] border border-[#7EDFD0]/50 rounded-xl px-4 py-3">
+            <div className="flex items-center gap-3 bg-leaf-soft border border-line/50 rounded-xl px-4 py-3">
               <span className="text-2xl flex-shrink-0">🎁</span>
-              <p className="text-xs text-[#3D3530] leading-relaxed">
-                <span className="font-black text-[#0D9488]">가입하면 7일간 모든 기능 무료</span>
+              <p className="text-xs text-ink leading-relaxed">
+                <span className="font-black text-leaf">가입하면 7일간 모든 기능 무료</span>
                 <br />AI 분석·단계별 연습·복습·리포트까지 결제 없이 체험해요
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#3D3530] mb-1.5">이름</label>
+              <label className="block text-xs font-bold text-ink mb-1.5">이름</label>
               <input
                 type="text" value={name} onChange={(e) => setName(e.target.value)}
                 placeholder="부모님 이름"
-                className="w-full px-4 py-3 rounded-xl border-2 border-[#F0E8E0] focus:border-[#FFB38A] outline-none text-sm text-[#3D3530] placeholder:text-[#C4B5A8] transition-colors"
+                className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#3D3530] mb-1.5">이메일</label>
+              <label className="block text-xs font-bold text-ink mb-1.5">이메일</label>
               <input
                 type="email" value={email} onChange={(e) => setEmail(e.target.value)}
                 placeholder="example@email.com"
-                className="w-full px-4 py-3 rounded-xl border-2 border-[#F0E8E0] focus:border-[#FFB38A] outline-none text-sm text-[#3D3530] placeholder:text-[#C4B5A8] transition-colors"
+                className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#3D3530] mb-1.5">비밀번호</label>
+              <label className="block text-xs font-bold text-ink mb-1.5">비밀번호</label>
               <input
                 type="password" value={password} onChange={(e) => setPassword(e.target.value)}
                 placeholder="8자 이상, 영문+숫자"
-                className="w-full px-4 py-3 rounded-xl border-2 border-[#F0E8E0] focus:border-[#FFB38A] outline-none text-sm text-[#3D3530] placeholder:text-[#C4B5A8] transition-colors"
+                className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
               />
               {password.length > 0 && !pwLong && (
-                <p className="text-[11px] text-[#FCA5A5] mt-1">8자 이상, 영문과 숫자를 포함해주세요</p>
+                <p className="text-[11px] text-danger mt-1">8자 이상, 영문과 숫자를 포함해주세요</p>
               )}
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#3D3530] mb-1.5">비밀번호 확인</label>
+              <label className="block text-xs font-bold text-ink mb-1.5">비밀번호 확인</label>
               <input
                 type="password" value={confirmPw} onChange={(e) => setConfirmPw(e.target.value)}
                 placeholder="비밀번호를 다시 입력해주세요"
                 onKeyDown={(e) => e.key === "Enter" && handleSendCode()}
-                className="w-full px-4 py-3 rounded-xl border-2 border-[#F0E8E0] focus:border-[#FFB38A] outline-none text-sm text-[#3D3530] placeholder:text-[#C4B5A8] transition-colors"
+                className="w-full px-4 py-3 rounded-xl border-2 border-line focus:border-apricot outline-none text-sm text-ink placeholder:text-ink-subtle transition-colors"
               />
               {confirmPw.length > 0 && !pwMatch && (
-                <p className="text-[11px] text-[#FCA5A5] mt-1">비밀번호가 일치하지 않아요</p>
+                <p className="text-[11px] text-danger mt-1">비밀번호가 일치하지 않아요</p>
               )}
             </div>
 
             {/* 약관 동의 */}
             <div className="pt-1 space-y-2">
-              <label className="flex items-center gap-3 cursor-pointer bg-[#FFF5EE] hover:bg-[#FFE8D6] px-4 py-3 rounded-xl transition-colors">
+              <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:bg-[#FFE8D6] px-4 py-3 rounded-xl transition-colors">
                 <input
                   type="checkbox" checked={canSubmitForm}
                   onChange={(e) => { setTerms(e.target.checked); setPrivacy(e.target.checked); }}
                   className="w-5 h-5 accent-[#FFB38A] flex-shrink-0"
                 />
-                <span className="text-sm font-bold text-[#3D3530]">약관에 모두 동의합니다</span>
+                <span className="text-sm font-bold text-ink">약관에 모두 동의합니다</span>
               </label>
-              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-xl hover:bg-[#FAFAF8] transition-colors">
+              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-xl hover:bg-surface-sunken transition-colors">
                 <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)}
                   className="w-4 h-4 accent-[#FFB38A] flex-shrink-0" />
-                <span className="text-xs text-[#3D3530] flex-1">이용약관 동의 <span className="text-[#FFB38A]">*</span></span>
-                <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#FFB38A] hover:underline flex-shrink-0">보기</a>
+                <span className="text-xs text-ink flex-1">이용약관 동의 <span className="text-apricot-strong">*</span></span>
+                <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[11px] text-apricot-strong hover:underline flex-shrink-0">보기</a>
               </label>
-              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-xl hover:bg-[#FAFAF8] transition-colors">
+              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-xl hover:bg-surface-sunken transition-colors">
                 <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)}
                   className="w-4 h-4 accent-[#FFB38A] flex-shrink-0" />
-                <span className="text-xs text-[#3D3530] flex-1">개인정보 처리방침 동의 <span className="text-[#FFB38A]">*</span></span>
-                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#FFB38A] hover:underline flex-shrink-0">보기</a>
+                <span className="text-xs text-ink flex-1">개인정보 처리방침 동의 <span className="text-apricot-strong">*</span></span>
+                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[11px] text-apricot-strong hover:underline flex-shrink-0">보기</a>
               </label>
             </div>
 
             {error && (
-              <div className="bg-[#FEF2F2] border border-[#FCA5A5]/30 rounded-xl px-4 py-3">
-                <p className="text-xs text-[#EF4444] font-semibold">{error}</p>
+              <div className="bg-danger-soft border border-danger/30 rounded-xl px-4 py-3">
+                <p className="text-xs text-danger font-semibold">{error}</p>
               </div>
             )}
 
@@ -262,8 +262,8 @@ export default function SignupPage() {
         {step === "verify" && (
           <div className="space-y-6">
             <div className="text-center">
-              <p className="text-sm text-[#8B7E74]">6자리 인증번호를 입력해주세요</p>
-              <p className="text-xs text-[#C4B5A8] mt-1">스팸 메일함도 확인해보세요</p>
+              <p className="text-sm text-ink-muted">6자리 인증번호를 입력해주세요</p>
+              <p className="text-xs text-ink-subtle mt-1">스팸 메일함도 확인해보세요</p>
             </div>
 
             {/* 6자리 입력 박스 */}
@@ -280,16 +280,16 @@ export default function SignupPage() {
                   onKeyDown={(e) => handleCodeKeyDown(idx, e)}
                   className={`
                     w-11 h-14 text-center text-2xl font-black rounded-2xl border-2 outline-none transition-all
-                    ${digit ? "border-[#FFB38A] bg-[#FFF5EE] text-[#FFB38A]" : "border-[#F0E8E0] bg-white text-[#3D3530]"}
-                    focus:border-[#FFB38A] focus:bg-[#FFF5EE]
+                    ${digit ? "border-apricot bg-apricot-soft text-apricot-strong" : "border-line bg-white text-ink"}
+                    focus:border-apricot focus:bg-apricot-soft
                   `}
                 />
               ))}
             </div>
 
             {error && (
-              <div className="bg-[#FEF2F2] border border-[#FCA5A5]/30 rounded-xl px-4 py-3">
-                <p className="text-xs text-[#EF4444] font-semibold text-center">{error}</p>
+              <div className="bg-danger-soft border border-danger/30 rounded-xl px-4 py-3">
+                <p className="text-xs text-danger font-semibold text-center">{error}</p>
               </div>
             )}
 
@@ -303,18 +303,18 @@ export default function SignupPage() {
             </BubbleButton>
 
             {/* 재발송 + 이메일 수정 */}
-            <div className="flex items-center justify-center gap-4 text-xs text-[#8B7E74]">
+            <div className="flex items-center justify-center gap-4 text-xs text-ink-muted">
               <button
                 onClick={handleResend}
                 disabled={cooldown > 0 || loading}
-                className="hover:text-[#FFB38A] disabled:opacity-50 transition-colors"
+                className="hover:text-apricot-strong disabled:opacity-50 transition-colors"
               >
                 {cooldown > 0 ? `재발송 (${cooldown}s)` : "인증번호 재발송"}
               </button>
               <span className="text-[#F0E8E0]">|</span>
               <button
                 onClick={() => { setStep("form"); setError(""); setCode(["","","","","",""]); }}
-                className="hover:text-[#FFB38A] transition-colors"
+                className="hover:text-apricot-strong transition-colors"
               >
                 이메일 수정
               </button>
@@ -322,10 +322,10 @@ export default function SignupPage() {
           </div>
         )}
 
-        <div className="mt-5 pt-4 border-t border-[#F0E8E0] text-center">
-          <p className="text-xs text-[#8B7E74]">
+        <div className="mt-5 pt-4 border-t border-line text-center">
+          <p className="text-xs text-ink-muted">
             이미 계정이 있으신가요?{" "}
-            <Link href="/login" className="text-[#FFB38A] font-bold hover:underline">로그인</Link>
+            <Link href="/login" className="text-apricot-strong font-bold hover:underline">로그인</Link>
           </p>
         </div>
       </BubbleCard>

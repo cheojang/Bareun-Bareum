@@ -12,19 +12,19 @@ const CONTACT_EMAIL = "privacy@sori-app.kr";
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-2xl mx-auto px-5 py-10 text-[#3D3530]" style={{ fontFamily: "Pretendard, sans-serif" }}>
+    <div className="max-w-2xl mx-auto px-5 py-10 text-ink" style={{ fontFamily: "Pretendard, sans-serif" }}>
 
       {/* 헤더 */}
       <div className="mb-8">
-        <Link href="/" className="text-sm text-[#FFB38A] hover:underline">← 홈으로</Link>
+        <Link href="/" className="text-sm text-apricot-strong hover:underline">← 홈으로</Link>
         <h1 className="text-2xl font-black mt-4 mb-1">개인정보 처리방침</h1>
-        <p className="text-sm text-[#8B7E74]">시행일: {EFFECTIVE_DATE}</p>
+        <p className="text-sm text-ink-muted">시행일: {EFFECTIVE_DATE}</p>
       </div>
 
       {/* 요약 박스 */}
-      <div className="bg-[#F0FAF8] border-l-4 border-[#7EDFD0] rounded-r-2xl px-5 py-4 mb-8">
+      <div className="bg-leaf-soft border-l-4 border-line rounded-r-2xl px-5 py-4 mb-8">
         <p className="font-bold text-sm mb-2">🔒 개인정보 처리 요약</p>
-        <ul className="text-sm text-[#8B7E74] space-y-1">
+        <ul className="text-sm text-ink-muted space-y-1">
           <li>✔ 수집 정보: 이메일, 아이 닉네임·생년월일(선택)·사진(선택), 발음 연습 기록</li>
           <li>✔ 제3자 제공: 없음 / AI 분석을 위해 Google(미국)에 일부 데이터 처리 위탁 (제6조)</li>
           <li>✔ 보유 기간: 회원 탈퇴 후 30일 이내 삭제</li>
@@ -38,14 +38,14 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-bold text-base mb-2">제1조 (개인정보의 처리 목적)</h2>
           <p className="mb-2">{COMPANY_NAME}(이하 "회사")는 다음의 목적으로 개인정보를 처리합니다.</p>
-          <ul className="list-disc pl-5 space-y-1 text-[#3D3530]">
+          <ul className="list-disc pl-5 space-y-1 text-ink">
             <li>회원 가입 및 본인 확인</li>
             <li>서비스 제공 (발음 연습 기록 저장, AI 분석 결과 제공)</li>
             <li>구독 결제 및 환불 처리</li>
             <li>서비스 개선을 위한 통계 분석 (개인 식별 불가능한 집계 데이터)</li>
             <li>공지사항 및 고객 지원 안내</li>
           </ul>
-          <p className="mt-2 text-[#8B7E74]">수집된 개인정보는 위 목적 외의 용도로 사용되지 않습니다.</p>
+          <p className="mt-2 text-ink-muted">수집된 개인정보는 위 목적 외의 용도로 사용되지 않습니다.</p>
         </section>
 
         {/* 제2조 */}
@@ -53,17 +53,17 @@ export default function PrivacyPage() {
           <h2 className="font-bold text-base mb-2">제2조 (수집하는 개인정보 항목)</h2>
 
           <div className="space-y-3">
-            <div className="bg-[#F5F5F5] rounded-xl px-4 py-3">
+            <div className="bg-surface-sunken rounded-xl px-4 py-3">
               <p className="font-semibold mb-1">회원 정보 (필수)</p>
-              <ul className="list-disc pl-4 space-y-1 text-[#8B7E74]">
+              <ul className="list-disc pl-4 space-y-1 text-ink-muted">
                 <li>이메일 주소 (소셜 로그인 시 OAuth 제공 정보)</li>
                 <li>프로필 이름 (선택 사항)</li>
               </ul>
             </div>
 
-            <div className="bg-[#F5F5F5] rounded-xl px-4 py-3">
+            <div className="bg-surface-sunken rounded-xl px-4 py-3">
               <p className="font-semibold mb-1">서비스 이용 정보 (서비스 사용 시 자동 생성)</p>
-              <ul className="list-disc pl-4 space-y-1 text-[#8B7E74]">
+              <ul className="list-disc pl-4 space-y-1 text-ink-muted">
                 <li>아이 닉네임 (실명 입력 불필요, 보호자가 임의 설정)</li>
                 <li>아이 생년월일 (선택 — 연령별 맞춤 분석에 사용)</li>
                 <li>아이 프로필 사진 (선택 — 앱 내 표시 용도로만 사용)</li>
@@ -73,17 +73,17 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            <div className="bg-[#F5F5F5] rounded-xl px-4 py-3">
+            <div className="bg-surface-sunken rounded-xl px-4 py-3">
               <p className="font-semibold mb-1">결제 정보 (유료 구독 시)</p>
-              <ul className="list-disc pl-4 space-y-1 text-[#8B7E74]">
+              <ul className="list-disc pl-4 space-y-1 text-ink-muted">
                 <li>결제 수단 정보는 PG사(토스페이먼츠)가 직접 처리하며, 회사는 저장하지 않습니다.</li>
                 <li>회사는 구독 상태 및 결제 완료 여부만 저장합니다.</li>
               </ul>
             </div>
 
-            <div className="bg-[#F5F5F5] rounded-xl px-4 py-3">
+            <div className="bg-surface-sunken rounded-xl px-4 py-3">
               <p className="font-semibold mb-1">자동 수집 정보</p>
-              <ul className="list-disc pl-4 space-y-1 text-[#8B7E74]">
+              <ul className="list-disc pl-4 space-y-1 text-ink-muted">
                 <li>접속 로그 (IP 주소, 브라우저 종류, 접속 시간)</li>
                 <li>서비스 이용 통계 (익명화된 사용 패턴)</li>
               </ul>
@@ -121,13 +121,13 @@ export default function PrivacyPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="bg-[#F0E8E0]">
+                <tr className="bg-surface-sunken">
                   <th className="text-left px-3 py-2 rounded-tl-lg">항목</th>
                   <th className="text-left px-3 py-2">보유 기간</th>
                   <th className="text-left px-3 py-2 rounded-tr-lg">근거</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0E8E0]">
+              <tbody className="divide-y divide-line">
                 <tr>
                   <td className="px-3 py-2">회원 정보</td>
                   <td className="px-3 py-2">탈퇴 후 30일</td>
@@ -157,7 +157,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-bold text-base mb-2">제5조 (개인정보의 제3자 제공)</h2>
           <p className="mb-2">회사는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 아래의 경우는 예외입니다.</p>
-          <ul className="list-disc pl-5 space-y-1 text-[#8B7E74]">
+          <ul className="list-disc pl-5 space-y-1 text-ink-muted">
             <li>이용자가 사전에 동의한 경우</li>
             <li>법령에 의해 수사기관의 요청이 있는 경우</li>
           </ul>
@@ -170,12 +170,12 @@ export default function PrivacyPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="bg-[#F0E8E0]">
+                <tr className="bg-surface-sunken">
                   <th className="text-left px-3 py-2 rounded-tl-lg">수탁자</th>
                   <th className="text-left px-3 py-2 rounded-tr-lg">위탁 업무</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0E8E0]">
+              <tbody className="divide-y divide-line">
                 <tr>
                   <td className="px-3 py-2">Google (Firebase Auth / OAuth)</td>
                   <td className="px-3 py-2">소셜 로그인 인증</td>
@@ -197,18 +197,18 @@ export default function PrivacyPage() {
           </div>
 
           <p className="font-semibold mt-4 mb-2">개인정보의 국외 이전</p>
-          <p className="mb-2 text-[#8B7E74]">
+          <p className="mb-2 text-ink-muted">
             AI 발음 분석을 위해 아래와 같이 일부 데이터가 국외로 이전·처리됩니다.
           </p>
-          <div className="bg-[#F5F5F5] rounded-xl px-4 py-3 text-[#8B7E74] space-y-1 text-xs">
-            <p><span className="font-semibold text-[#3D3530]">이전받는 자:</span> Google LLC (Gemini API)</p>
-            <p><span className="font-semibold text-[#3D3530]">이전 국가:</span> 미국</p>
-            <p><span className="font-semibold text-[#3D3530]">이전 항목:</span> 목표 단어, 보호자가 입력한 아이 발음 텍스트, 오류 유형, 아이 연령(생년월일에서 산출한 나이 — 생년월일 자체는 전송하지 않음)</p>
-            <p><span className="font-semibold text-[#3D3530]">이전 시기·방법:</span> AI 분석 요청 시 암호화(TLS) 네트워크 전송</p>
-            <p><span className="font-semibold text-[#3D3530]">이용 목적:</span> 발음 오류 분석 및 맞춤 훈련법 생성</p>
-            <p><span className="font-semibold text-[#3D3530]">보유 기간:</span> Google은 API 정책상 분석 처리 목적 외 저장하지 않으며, 자세한 내용은 Google 개인정보처리방침을 따릅니다.</p>
+          <div className="bg-surface-sunken rounded-xl px-4 py-3 text-ink-muted space-y-1 text-xs">
+            <p><span className="font-semibold text-ink">이전받는 자:</span> Google LLC (Gemini API)</p>
+            <p><span className="font-semibold text-ink">이전 국가:</span> 미국</p>
+            <p><span className="font-semibold text-ink">이전 항목:</span> 목표 단어, 보호자가 입력한 아이 발음 텍스트, 오류 유형, 아이 연령(생년월일에서 산출한 나이 — 생년월일 자체는 전송하지 않음)</p>
+            <p><span className="font-semibold text-ink">이전 시기·방법:</span> AI 분석 요청 시 암호화(TLS) 네트워크 전송</p>
+            <p><span className="font-semibold text-ink">이용 목적:</span> 발음 오류 분석 및 맞춤 훈련법 생성</p>
+            <p><span className="font-semibold text-ink">보유 기간:</span> Google은 API 정책상 분석 처리 목적 외 저장하지 않으며, 자세한 내용은 Google 개인정보처리방침을 따릅니다.</p>
           </div>
-          <p className="mt-2 text-[#8B7E74]">
+          <p className="mt-2 text-ink-muted">
             이름·연락처·사진 등 직접 식별 정보는 국외로 전송되지 않습니다.
             이용자는 국외 이전을 거부할 수 있으나, 이 경우 AI 분석 기능 이용이 제한됩니다.
           </p>
@@ -224,7 +224,7 @@ export default function PrivacyPage() {
             <li><strong>처리 정지 요청:</strong> 개인정보 사용 중단</li>
             <li><strong>탈퇴:</strong> 앱 내 설정 → 회원 탈퇴 메뉴 이용</li>
           </ul>
-          <p className="mt-2 text-[#8B7E74]">
+          <p className="mt-2 text-ink-muted">
             권리 행사는 {CONTACT_EMAIL}로 요청하시면 10영업일 이내 처리합니다.
           </p>
         </section>
@@ -232,7 +232,7 @@ export default function PrivacyPage() {
         {/* 제8조 */}
         <section>
           <h2 className="font-bold text-base mb-2">제8조 (개인정보 보호를 위한 기술적 조치)</h2>
-          <ul className="list-disc pl-5 space-y-1 text-[#8B7E74]">
+          <ul className="list-disc pl-5 space-y-1 text-ink-muted">
             <li>데이터 전송 시 HTTPS(TLS) 암호화 적용</li>
             <li>데이터베이스 접근 권한 최소화 및 접근 로그 관리</li>
             <li>이메일 가입 시 비밀번호는 단방향 암호화(bcrypt)하여 저장하며, 원문은 복원할 수 없음</li>
@@ -253,9 +253,9 @@ export default function PrivacyPage() {
         {/* 제10조 */}
         <section>
           <h2 className="font-bold text-base mb-2">제10조 (개인정보 보호책임자)</h2>
-          <div className="bg-[#F5F5F5] rounded-xl px-4 py-3 text-[#8B7E74]">
-            <p><span className="font-semibold text-[#3D3530]">개인정보 보호책임자:</span> {CEO_NAME} ({COMPANY_NAME} 대표)</p>
-            <p><span className="font-semibold text-[#3D3530]">이메일:</span>{" "}
+          <div className="bg-surface-sunken rounded-xl px-4 py-3 text-ink-muted">
+            <p><span className="font-semibold text-ink">개인정보 보호책임자:</span> {CEO_NAME} ({COMPANY_NAME} 대표)</p>
+            <p><span className="font-semibold text-ink">이메일:</span>{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>
             </p>
             <p className="mt-1 text-xs">
@@ -268,7 +268,7 @@ export default function PrivacyPage() {
         {/* 사업자 정보 (전자상거래법 제10조 필수 표시 사항) */}
         <section>
           <h2 className="font-bold text-base mb-2">사업자 정보</h2>
-          <div className="bg-[#F5F5F5] rounded-xl px-4 py-3 text-xs text-[#8B7E74] leading-relaxed">
+          <div className="bg-surface-sunken rounded-xl px-4 py-3 text-xs text-ink-muted leading-relaxed">
             <p><BusinessInfoLines /></p>
           </div>
         </section>
@@ -285,7 +285,7 @@ export default function PrivacyPage() {
       </div>
 
       {/* 하단 링크 */}
-      <div className="mt-10 pt-6 border-t border-[#F0E8E0] flex gap-4 text-xs text-[#8B7E74]">
+      <div className="mt-10 pt-6 border-t border-line flex gap-4 text-xs text-ink-muted">
         <Link href="/terms" className="hover:underline">이용약관</Link>
         <Link href="/" className="hover:underline">홈으로</Link>
       </div>

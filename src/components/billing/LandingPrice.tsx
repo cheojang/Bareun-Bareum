@@ -9,8 +9,8 @@
 export function LandingPrice() {
   return (
     <>
-      <p className="text-3xl font-black text-[#B45309]">4,900원<span className="text-base">/월</span></p>
-      <p className="text-xs text-[#786E60] mt-1">매달 자동 결제 · 언제든 해지 가능</p>
+      <p className="text-3xl font-black text-apricot-strong">4,900원<span className="text-base">/월</span></p>
+      <p className="text-xs text-ink-muted mt-1">매달 자동 결제 · 언제든 해지 가능</p>
     </>
   );
 }

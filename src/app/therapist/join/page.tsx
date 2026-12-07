@@ -54,10 +54,10 @@ function TherapistJoinForm() {
       <div className="text-center mb-8">
         <div className="flex items-center justify-center gap-2 mb-3">
           <SoriLogo size={40} />
-          <span className="text-2xl font-black text-[#3D3530]">바른발음</span>
+          <span className="text-2xl font-black text-ink">바른발음</span>
         </div>
-        <h1 className="text-xl font-black text-[#3D3530]">치료사 가입</h1>
-        <p className="text-sm text-[#8B7E74] mt-1">센터 초대코드로 치료사 계정을 등록하세요</p>
+        <h1 className="text-xl font-black text-ink">치료사 가입</h1>
+        <p className="text-sm text-ink-muted mt-1">센터 초대코드로 치료사 계정을 등록하세요</p>
       </div>
 
       <div
@@ -67,35 +67,35 @@ function TherapistJoinForm() {
         {success ? (
           <div className="text-center py-6 space-y-3">
             <p className="text-4xl">🎉</p>
-            <p className="font-bold text-[#3D3530]">{success}</p>
-            <p className="text-xs text-[#8B7E74]">잠시 후 대시보드로 이동합니다...</p>
+            <p className="font-bold text-ink">{success}</p>
+            <p className="text-xs text-ink-muted">잠시 후 대시보드로 이동합니다...</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-[#8B7E74] block mb-1">센터 초대코드 *</label>
+              <label className="text-xs font-bold text-ink-muted block mb-1">센터 초대코드 *</label>
               <input
                 type="text"
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value)}
                 placeholder="센터에서 받은 초대코드 입력"
-                className="w-full rounded-xl border border-[#F0E8E0] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFB38A]/40 font-mono tracking-wider"
+                className="w-full rounded-xl border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-apricot/40 font-mono tracking-wider"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#8B7E74] block mb-1">이름 *</label>
+              <label className="text-xs font-bold text-ink-muted block mb-1">이름 *</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="홍길동"
-                className="w-full rounded-xl border border-[#F0E8E0] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFB38A]/40"
+                className="w-full rounded-xl border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-apricot/40"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#8B7E74] block mb-1">
+              <label className="text-xs font-bold text-ink-muted block mb-1">
                 언어재활사 자격증 번호 <span className="font-normal">(선택)</span>
               </label>
               <input
@@ -103,12 +103,12 @@ function TherapistJoinForm() {
                 value={license}
                 onChange={(e) => setLicense(e.target.value)}
                 placeholder="제 00000 호"
-                className="w-full rounded-xl border border-[#F0E8E0] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFB38A]/40"
+                className="w-full rounded-xl border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-apricot/40"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#8B7E74] block mb-1">
+              <label className="text-xs font-bold text-ink-muted block mb-1">
                 연락처 <span className="font-normal">(선택)</span>
               </label>
               <input
@@ -116,7 +116,7 @@ function TherapistJoinForm() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="010-0000-0000"
-                className="w-full rounded-xl border border-[#F0E8E0] px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFB38A]/40"
+                className="w-full rounded-xl border border-line px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-apricot/40"
               />
             </div>
 
@@ -129,14 +129,14 @@ function TherapistJoinForm() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-[#FFB38A] text-white font-bold py-3 text-sm disabled:opacity-50"
+              className="w-full rounded-xl bg-apricot text-on-apricot font-bold py-3 text-sm disabled:opacity-50"
             >
               {submitting ? "등록 중..." : "치료사로 가입하기"}
             </button>
 
-            <p className="text-center text-xs text-[#C4B5A8]">
+            <p className="text-center text-xs text-ink-subtle">
               치료사 가입 전 반드시{" "}
-              <a href="/login" className="text-[#FFB38A] underline">로그인</a>이 필요합니다
+              <a href="/login" className="text-apricot-strong underline">로그인</a>이 필요합니다
             </p>
           </form>
         )}

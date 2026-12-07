@@ -52,7 +52,7 @@ export function ChildSelector({ children, selectedId }: Props) {
       {/* 트리거 버튼 */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 bg-[#FFF5EE] hover:bg-[#FFE4D8] transition-colors rounded-full px-3 py-1.5 border border-[#FFD4B8]"
+        className="flex items-center gap-1.5 bg-apricot-soft hover:bg-apricot-soft transition-colors rounded-full px-3 py-1.5 border border-apricot"
       >
         {selected?.image ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -64,16 +64,16 @@ export function ChildSelector({ children, selectedId }: Props) {
         ) : (
           <span className="text-base leading-none">{emoji}</span>
         )}
-        <span className="text-base font-black text-[#3D3530] max-w-[70px] truncate">
+        <span className="text-base font-black text-ink max-w-[70px] truncate">
           {selected?.name ?? "선택"}
         </span>
-        <span className="text-[#C4B5A8] text-xs">{open ? "▲" : "▼"}</span>
+        <span className="text-ink-subtle text-xs">{open ? "▲" : "▼"}</span>
       </button>
 
       {/* 드롭다운 */}
       {open && (
         <div
-          className="absolute right-0 top-full mt-2 w-44 rounded-2xl shadow-lg border border-[#F0E8E0] z-50 overflow-hidden"
+          className="absolute right-0 top-full mt-2 w-44 rounded-2xl shadow-lg border border-line z-50 overflow-hidden"
           style={{ background: "rgba(253,250,245,0.97)", backdropFilter: "blur(12px)" }}
         >
           {children.map((child) => {
@@ -84,7 +84,7 @@ export function ChildSelector({ children, selectedId }: Props) {
                 key={child.id}
                 onClick={() => handleSelect(child)}
                 className={`w-full flex items-center gap-2 px-4 py-3 text-left transition-colors
-                  ${isSelected ? "bg-[#FFE4D8]" : "hover:bg-[#FFF5EE]"}`}
+                  ${isSelected ? "bg-apricot-soft" : "hover:bg-apricot-soft"}`}
               >
                 {child.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -96,22 +96,22 @@ export function ChildSelector({ children, selectedId }: Props) {
                 ) : (
                   <span className="text-lg">{childEmoji}</span>
                 )}
-                <span className={`text-sm font-bold ${isSelected ? "text-[#FFB38A]" : "text-[#3D3530]"}`}>
+                <span className={`text-sm font-bold ${isSelected ? "text-apricot-strong" : "text-ink"}`}>
                   {child.name}
                 </span>
-                {isSelected && <span className="ml-auto text-[#FFB38A] text-xs">✓</span>}
+                {isSelected && <span className="ml-auto text-apricot-strong text-xs">✓</span>}
               </button>
             );
           })}
 
           {/* 구분선 + 계정 메뉴 (로그아웃) — 설정은 하단 탭에 있어 제외 */}
-          <div className="border-t border-[#F0E8E0]">
+          <div className="border-t border-line">
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="w-full flex items-center gap-2 px-4 py-2.5 text-left hover:bg-[#FEF2F2] transition-colors"
+              className="w-full flex items-center gap-2 px-4 py-2.5 text-left hover:bg-danger-soft transition-colors"
             >
               <span className="text-base">🚪</span>
-              <span className="text-sm font-bold text-[#EF4444]">로그아웃</span>
+              <span className="text-sm font-bold text-danger">로그아웃</span>
             </button>
           </div>
         </div>

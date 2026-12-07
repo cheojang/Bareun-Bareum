@@ -4,12 +4,13 @@ interface PastelBadgeProps extends HTMLAttributes<HTMLSpanElement> {
   color?: "peach" | "mint" | "lavender" | "yellow" | "pink";
 }
 
+// 디자인 시스템 Chip: 짧은 분류·상태 표시. 색은 의미별 soft 바탕 + strong 글자.
 const colorStyles = {
-  peach: "bg-[#FFD4B8] text-[#B05020]",
-  mint: "bg-[#B8EDE3] text-[#1A7060]",
-  lavender: "bg-[#EDE9FE] text-[#6D28D9]",
-  yellow: "bg-[#FDE68A] text-[#92400E]",
-  pink: "bg-[#FECACA] text-[#991B1B]",
+  peach: "bg-apricot-soft text-apricot-strong",
+  mint: "bg-leaf-soft text-leaf",
+  lavender: "bg-sky-soft text-sky-strong",
+  yellow: "bg-surface-sunken text-ink",
+  pink: "bg-danger-soft text-danger",
 };
 
 export function PastelBadge({
@@ -22,7 +23,7 @@ export function PastelBadge({
     <span
       className={`
         inline-flex items-center gap-1
-        px-3 py-1 rounded-full text-sm font-semibold
+        h-7 px-3 rounded-full text-[13px] leading-[18px] font-semibold whitespace-nowrap
         ${colorStyles[color]}
         ${className}
       `}

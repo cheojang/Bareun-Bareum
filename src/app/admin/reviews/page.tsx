@@ -88,14 +88,14 @@ export default function AdminReviewsPage() {
     <div className="px-6 py-6 max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-black text-[#3D3530]">✍️ 후기 심사</h1>
-          <p className="text-xs text-[#8B7E74] mt-1">
+          <h1 className="text-xl font-black text-ink">✍️ 후기 심사</h1>
+          <p className="text-xs text-ink-muted mt-1">
             심사중 후기는 제출 2일 후 자동 승인돼요. 거절할 건이 있으면 그 전에 처리하세요.
           </p>
         </div>
         <button
           onClick={load}
-          className="px-3 py-1.5 rounded-xl text-sm font-bold bg-white border border-[#F0E8E0] text-[#8B7E74] hover:bg-[#F5F0EB]"
+          className="px-3 py-1.5 rounded-xl text-sm font-bold bg-white border border-line text-ink-muted hover:bg-surface-sunken"
         >
           🔄 새로고침
         </button>
@@ -106,15 +106,15 @@ export default function AdminReviewsPage() {
       )}
 
       {loading ? (
-        <p className="text-sm text-[#8B7E74] py-10 text-center">불러오는 중...</p>
+        <p className="text-sm text-ink-muted py-10 text-center">불러오는 중...</p>
       ) : (
         <>
           <section className="space-y-3">
-            <h2 className="font-bold text-[#3D3530]">
-              심사중 <span className="text-[#B45309]">{pending.length}</span>건
+            <h2 className="font-bold text-ink">
+              심사중 <span className="text-apricot-strong">{pending.length}</span>건
             </h2>
             {pending.length === 0 && (
-              <p className="text-sm text-[#C4B5A8] bg-white rounded-2xl px-4 py-6 text-center">
+              <p className="text-sm text-ink-subtle bg-white rounded-2xl px-4 py-6 text-center">
                 심사할 후기가 없어요 ✅
               </p>
             )}
@@ -124,7 +124,7 @@ export default function AdminReviewsPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-bold text-[#3D3530]">처리 완료 {done.length}건</h2>
+            <h2 className="font-bold text-ink">처리 완료 {done.length}건</h2>
             {done.slice(0, 30).map((s) => (
               <SubmissionCard key={s.id} s={s} acting={acting} onAct={act} />
             ))}
@@ -148,7 +148,7 @@ function SubmissionCard({
   const isPending = s.status === "pending";
 
   return (
-    <div className="bg-white rounded-2xl p-4 border border-[#F0E8E0] space-y-2.5">
+    <div className="bg-white rounded-2xl p-4 border border-line space-y-2.5">
       <div className="flex items-center gap-2 flex-wrap">
         <span
           className="text-[11px] font-black px-2.5 py-0.5 rounded-full"
@@ -156,36 +156,36 @@ function SubmissionCard({
         >
           {meta.label}
         </span>
-        <span className="text-xs font-bold text-[#3D3530]">
+        <span className="text-xs font-bold text-ink">
           {s.user.name ?? "이름 없음"}
         </span>
-        <span className="text-xs text-[#8B7E74]">{s.user.email}</span>
-        <span className="text-[11px] text-[#C4B5A8]">
+        <span className="text-xs text-ink-muted">{s.user.email}</span>
+        <span className="text-[11px] text-ink-subtle">
           누적 승인 {s.user.reviewBonusCount}회
         </span>
-        <span className="text-[11px] text-[#C4B5A8] ml-auto">
+        <span className="text-[11px] text-ink-subtle ml-auto">
           {new Date(s.createdAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
         </span>
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-[#8B7E74] flex-wrap">
-        <span className="px-2 py-0.5 rounded-full bg-[#F5F0EB] font-semibold">
+      <div className="flex items-center gap-2 text-xs text-ink-muted flex-wrap">
+        <span className="px-2 py-0.5 rounded-full bg-surface-sunken font-semibold">
           {CHANNEL_LABEL[s.channel] ?? s.channel}
         </span>
         {s.screenshotUrl && (
-          <a href={s.screenshotUrl} target="_blank" rel="noopener noreferrer" className="text-[#0D9488] font-bold hover:underline">
+          <a href={s.screenshotUrl} target="_blank" rel="noopener noreferrer" className="text-leaf font-bold hover:underline">
             📷 캡처본 보기
           </a>
         )}
         {s.url ? (
-          <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-[#5B4E9B] font-bold hover:underline break-all">
+          <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sky-strong font-bold hover:underline break-all">
             🔗 {s.url.length > 50 ? s.url.slice(0, 50) + "…" : s.url}
           </a>
         ) : (
-          <span className="text-[#C4B5A8]">URL 미제출</span>
+          <span className="text-ink-subtle">URL 미제출</span>
         )}
         {isPending && (
-          <span className="text-[#B45309] font-semibold">
+          <span className="text-apricot-strong font-semibold">
             ⏱ {remainHours(s.createdAt)}시간 후 자동 승인
           </span>
         )}
@@ -196,7 +196,7 @@ function SubmissionCard({
           <button
             onClick={() => onAct(s.id, "approve")}
             disabled={acting === s.id}
-            className="flex-1 py-2 rounded-xl text-sm font-black bg-[#F0FAF8] border-2 border-[#7EDFD0] text-[#0D9488] transition-all active:scale-95 disabled:opacity-50"
+            className="flex-1 py-2 rounded-xl text-sm font-black bg-leaf-soft border-2 border-line text-leaf transition-all active:scale-95 disabled:opacity-50"
           >
             {acting === s.id ? "처리 중..." : "✓ 승인"}
           </button>

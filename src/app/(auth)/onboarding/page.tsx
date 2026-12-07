@@ -121,15 +121,15 @@ export default function OnboardingPage() {
               <span className="text-5xl">👶</span>
             )}
           </div>
-          <div className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#FFB38A] border-2 border-white flex items-center justify-center text-white text-xs font-bold shadow">
+          <div className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-apricot border-2 border-white flex items-center justify-center text-on-apricot text-xs font-bold shadow">
             ✏️
           </div>
         </button>
-        <p className="text-xs text-[#C4B5A8] mb-3">
+        <p className="text-xs text-ink-subtle mb-3">
           {displayImage ? "사진을 변경하려면 탭하세요" : "캐릭터 또는 사진을 선택해보세요 (선택사항)"}
         </p>
-        <h1 className="text-2xl font-black text-[#3D3530]">아이 정보를 알려주세요</h1>
-        <p className="text-[#8B7E74] mt-2 text-sm">
+        <h1 className="text-2xl font-black text-ink">아이 정보를 알려주세요</h1>
+        <p className="text-ink-muted mt-2 text-sm">
           아이에게 맞는 단어와 연습법을 추천해드려요
         </p>
       </div>
@@ -145,22 +145,22 @@ export default function OnboardingPage() {
       <BubbleCard className="w-full max-w-sm">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
-            <label className="block text-sm font-semibold text-[#3D3530] mb-2">
-              아이 이름 또는 별명 <span className="text-[#FFB38A]">*</span>
+            <label className="block text-sm font-semibold text-ink mb-2">
+              아이 이름 또는 별명 <span className="text-apricot-strong">*</span>
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="별명이나 이름을 등록해주세요"
-              className="w-full rounded-[16px] border-2 border-[#F0E8E0] bg-white px-4 py-3 text-[#3D3530] placeholder-[#C4B5A8] focus:border-[#FFB38A] focus:outline-none transition-colors"
+              className="w-full rounded-[16px] border-2 border-line bg-white px-4 py-3 text-ink placeholder-ink-subtle focus:border-apricot focus:outline-none transition-colors"
               maxLength={20}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-[#3D3530] mb-2">
-              성별 <span className="text-[#C4B5A8] font-normal">(선택)</span>
+            <label className="block text-sm font-semibold text-ink mb-2">
+              성별 <span className="text-ink-subtle font-normal">(선택)</span>
             </label>
             <div className="flex gap-2">
               {(["남아", "여아"] as const).map((g) => (
@@ -171,9 +171,9 @@ export default function OnboardingPage() {
                   className={`flex-1 py-3 rounded-[16px] border-2 font-bold text-sm transition-colors ${
                     gender === g
                       ? g === "남아"
-                        ? "bg-[#EEF3FF] border-[#8B7EFF] text-[#8B7EFF]"
+                        ? "bg-[#EEF3FF] border-[#8B7EFF] text-sky-strong"
                         : "bg-[#FFF0F5] border-[#FF8AB0] text-[#FF8AB0]"
-                      : "bg-white border-[#F0E8E0] text-[#8B7E74]"
+                      : "bg-white border-line text-ink-muted"
                   }`}
                 >
                   {g === "남아" ? "👦 남아" : "👧 여아"}
@@ -183,15 +183,15 @@ export default function OnboardingPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-[#3D3530] mb-2">
-              생년월일 <span className="text-[#C4B5A8] font-normal">(선택)</span>
+            <label className="block text-sm font-semibold text-ink mb-2">
+              생년월일 <span className="text-ink-subtle font-normal">(선택)</span>
             </label>
             <input
               type="date"
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
               max={today}
-              className="w-full rounded-[16px] border-2 border-[#F0E8E0] bg-white px-4 py-3 text-[#3D3530] focus:border-[#FFB38A] focus:outline-none transition-colors"
+              className="w-full rounded-[16px] border-2 border-line bg-white px-4 py-3 text-ink focus:border-apricot focus:outline-none transition-colors"
             />
           </div>
 
@@ -221,7 +221,7 @@ export default function OnboardingPage() {
             className="bg-white rounded-t-2xl w-full max-w-sm p-5 pb-10"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-center font-bold text-[#3D3530] text-base mb-4">캐릭터 선택</h3>
+            <h3 className="text-center font-bold text-ink text-base mb-4">캐릭터 선택</h3>
             <div className="grid grid-cols-4 gap-3 mb-5">
               {PRESETS.map((p) => (
                 <button
@@ -238,21 +238,21 @@ export default function OnboardingPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.path} alt={p.label} className="w-full h-full object-cover" />
                   </div>
-                  <span className="text-[10px] text-[#8B7E74]">{p.label}</span>
+                  <span className="text-[10px] text-ink-muted">{p.label}</span>
                 </button>
               ))}
             </div>
             <button
               type="button"
               onClick={() => { setShowAvatarPicker(false); fileInputRef.current?.click(); }}
-              className="w-full py-2.5 rounded-xl border border-[#E8DDD5] text-sm text-[#8B7E74] hover:bg-[#FFF5F0] transition-colors mb-2"
+              className="w-full py-2.5 rounded-xl border border-line text-sm text-ink-muted hover:bg-[#FFF5F0] transition-colors mb-2"
             >
               📷 직접 사진 업로드
             </button>
             <button
               type="button"
               onClick={() => setShowAvatarPicker(false)}
-              className="w-full py-2 text-xs text-[#C4B5A8]"
+              className="w-full py-2 text-xs text-ink-subtle"
             >
               나중에 설정할게요
             </button>

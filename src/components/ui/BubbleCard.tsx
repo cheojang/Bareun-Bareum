@@ -5,15 +5,17 @@ interface BubbleCardProps extends HTMLAttributes<HTMLDivElement> {
   color?: "white" | "peach" | "mint" | "lavender" | "yellow";
 }
 
+// 디자인 시스템 Card: 흰 면 + 1px line 테두리 + radius-lg, 그림자 없음(.bubble-card).
+// 색 있는 카드는 '상태를 알리는 묶음'일 때만 — 의미가 같은 soft 토큰으로 대응시킨다.
 const colorStyles = {
-  white: "bg-white",
-  peach: "bg-[#FFF5EE]",
-  mint: "bg-[#F0FAF8]",
-  lavender: "bg-[#F5F3FF]",
-  yellow: "bg-[#FFFBEB]",
+  white: "",
+  peach: "bg-apricot-soft! border-transparent!",
+  mint: "bg-leaf-soft! border-transparent!",
+  lavender: "bg-sky-soft! border-transparent!",
+  yellow: "bg-apricot-soft! border-transparent!",
 };
 
-// 아이마음 톤: 카드 내부 여백을 살짝 정돈 (md 24→20, lg 32→24)
+// 카드 안쪽 여백: 기본 space-5(20px)
 const paddingStyles = {
   sm: "p-4",
   md: "p-5",

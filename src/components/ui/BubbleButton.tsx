@@ -1,54 +1,46 @@
 "use client";
 
-import { ButtonHTMLAttributes, CSSProperties, forwardRef } from "react";
+import { ButtonHTMLAttributes, forwardRef } from "react";
 
 interface BubbleButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "peach" | "mint" | "lavender" | "white" | "ghost" | "gray";
   size?: "sm" | "md" | "lg" | "xl";
 }
 
+// 디자인 시스템 Button: primary / secondary / ghost 세 가지.
+// 예전 variant 이름은 호출부 수정 없이 그대로 받아 새 모양으로 대응시킨다.
+//  - peach            → primary  (살구 면 + 진한 글씨. 흰 글씨는 대비 미달이라 쓰지 않음)
+//  - mint·lavender·white·gray → secondary (흰 면 + 테두리)
+//  - ghost            → ghost    (살구 진한 글씨만)
+const primary = "bg-apricot text-on-apricot hover:brightness-95";
+const secondary = "bg-surface-raised text-ink border border-line-strong hover:bg-surface-sunken";
 const variantStyles = {
-  peach: "bg-[#FFB38A] hover:bg-[#FFA070] text-white",
-  mint: "bg-[#7EDFD0] hover:bg-[#5CCFC0] text-white",
-  lavender: "bg-[#C4B5FD] hover:bg-[#A899FB] text-white",
-  white: "bg-white hover:bg-gray-50 text-[#3D3530] border-2 border-[#F0E8E0]",
-  ghost: "bg-transparent hover:bg-[#FFF5EE] text-[#8B7E74]",
-  gray: "bg-[#F0E8E0] hover:bg-[#E0D8D0] text-[#8B7E74]",
+  peach: primary,
+  mint: secondary,
+  lavender: secondary,
+  white: secondary,
+  gray: secondary,
+  ghost: "bg-transparent text-apricot-strong hover:bg-apricot-soft",
 };
 
-// 색이 있는 variant는 자기 색으로 은은하게 빛나는 그림자를 갖는다 (버튼마다 다른 회색 그림자 대신)
-const glowShadow: Partial<Record<keyof typeof variantStyles, { base: string; hover: string }>> = {
-  peach: { base: "var(--shadow-glow-peach)", hover: "var(--shadow-glow-peach-hover)" },
-  mint: { base: "var(--shadow-glow-mint)", hover: "var(--shadow-glow-mint-hover)" },
-  lavender: { base: "var(--shadow-glow-lavender)", hover: "var(--shadow-glow-lavender-hover)" },
-};
-
-// 아이마음 톤: 통통한 비율 → 날렵하고 정돈된 비율 (세로 두께↓, 라벨 크기 정리, 자간 -0.01em)
+// 높이는 control 토큰: sm 36 · md 44 · lg/xl 52 (누르는 것은 44px 이상)
 const sizeStyles = {
-  sm: "px-4 py-1.5 text-[13px]",
-  md: "px-5 py-2.5 text-[15px]",
-  lg: "px-6 py-3 text-[16px]",
-  xl: "px-7 py-3.5 text-[18px]",
+  sm: "h-9 px-3 text-sm",
+  md: "h-11 px-5 text-base",
+  lg: "h-[52px] px-6 text-[17px]",
+  xl: "h-[52px] px-7 text-lg",
 };
 
 export const BubbleButton = forwardRef<HTMLButtonElement, BubbleButtonProps>(
-  ({ variant = "peach", size = "md", className = "", children, disabled, style, ...props }, ref) => {
-    const glow = glowShadow[variant];
+  ({ variant = "peach", size = "md", className = "", children, disabled, ...props }, ref) => {
     return (
       <button
         ref={ref}
         disabled={disabled}
-        style={{
-          ...(glow
-            ? ({ "--btn-shadow": glow.base, "--btn-shadow-hover": glow.hover } as CSSProperties)
-            : {}),
-          ...style,
-        }}
         className={`
-          bubble-btn font-bold rounded-[12px] whitespace-nowrap tracking-[-0.01em]
-          ${variantStyles[variant]}
+          bubble-btn inline-flex items-center justify-center gap-2 font-bold whitespace-nowrap tracking-[-0.01em]
+          ${disabled ? "bg-surface-sunken text-ink-subtle cursor-not-allowed" : variantStyles[variant]}
           ${sizeStyles[size]}
-          ${disabled ? "opacity-50 cursor-not-allowed" : ""}
           ${className}
         `}
         {...props}

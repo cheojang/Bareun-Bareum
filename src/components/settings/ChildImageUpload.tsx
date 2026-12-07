@@ -165,13 +165,13 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
       {preview && !saving && (
         <button
           onClick={handleRemove}
-          className="text-[10px] text-[#C4B5A8] hover:text-[#EF4444] transition-colors"
+          className="text-[10px] text-ink-subtle hover:text-danger transition-colors"
         >
           삭제
         </button>
       )}
       {error && (
-        <p className="text-[10px] text-[#EF4444] text-center max-w-[60px]">{error}</p>
+        <p className="text-[10px] text-danger text-center max-w-[60px]">{error}</p>
       )}
 
       {/* 아바타 선택 모달 */}
@@ -184,7 +184,7 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
             className="bg-white rounded-t-2xl w-full max-w-sm p-5 pb-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-center font-bold text-[#3D3530] text-base mb-4">
+            <h3 className="text-center font-bold text-ink text-base mb-4">
               캐릭터 선택
             </h3>
 
@@ -211,7 +211,7 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <span className="text-[10px] text-[#8B7E74]">{p.label}</span>
+                  <span className="text-[10px] text-ink-muted">{p.label}</span>
                 </button>
               ))}
             </div>
@@ -222,7 +222,7 @@ export function ChildImageUpload({ childId, currentImage }: Props) {
                 setShowPicker(false);
                 inputRef.current?.click();
               }}
-              className="w-full py-2.5 rounded-xl border border-[#E8DDD5] text-sm text-[#8B7E74] hover:bg-[#FFF5F0] transition-colors"
+              className="w-full py-2.5 rounded-xl border border-line text-sm text-ink-muted hover:bg-[#FFF5F0] transition-colors"
             >
               📷 직접 사진 업로드
             </button>

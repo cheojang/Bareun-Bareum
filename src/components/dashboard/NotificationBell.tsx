@@ -16,9 +16,9 @@ interface Props {
 }
 
 const TYPE_META: Record<string, { label: string; textColor: string; bg: string }> = {
-  notice: { label: "공지",       textColor: "text-[#FFB38A]", bg: "bg-[#FFF5EE]" },
-  update: { label: "업데이트",  textColor: "text-[#8B7EFF]", bg: "bg-[#F5F3FF]" },
-  event:  { label: "이벤트",    textColor: "text-[#0D9488]", bg: "bg-[#F0FAF8]" },
+  notice: { label: "공지",       textColor: "text-apricot-strong", bg: "bg-apricot-soft" },
+  update: { label: "업데이트",  textColor: "text-sky-strong", bg: "bg-sky-soft" },
+  event:  { label: "이벤트",    textColor: "text-leaf", bg: "bg-leaf-soft" },
 };
 
 export function NotificationBell({ initialUnreadCount }: Props) {
@@ -79,11 +79,11 @@ export function NotificationBell({ initialUnreadCount }: Props) {
       <button
         onClick={handleToggle}
         aria-label="알림"
-        className="relative p-2 rounded-full hover:bg-[#FFF5EE] transition-colors"
+        className="relative p-2 rounded-full hover:bg-apricot-soft transition-colors"
       >
         <span className="text-xl leading-none">🔔</span>
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-[#EF4444] rounded-full text-white text-[10px] font-black flex items-center justify-center px-1">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-danger rounded-full text-white text-[10px] font-black flex items-center justify-center px-1">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -92,16 +92,16 @@ export function NotificationBell({ initialUnreadCount }: Props) {
       {/* 드롭다운 패널 */}
       {open && (
         <div
-          className="absolute right-0 top-full mt-2 w-80 rounded-2xl shadow-xl border border-[#F0E8E0] z-50 overflow-hidden"
+          className="absolute right-0 top-full mt-2 w-80 rounded-2xl shadow-xl border border-line z-50 overflow-hidden"
           style={{
             background: "rgba(253,250,245,0.98)",
             backdropFilter: "blur(16px)",
           }}
         >
           {/* 헤더 */}
-          <div className="px-4 py-3 border-b border-[#F0E8E0] flex items-center justify-between">
-            <p className="font-black text-[#3D3530] text-sm">🔔 알림</p>
-            <span className="text-[10px] text-[#C4B5A8]">
+          <div className="px-4 py-3 border-b border-line flex items-center justify-between">
+            <p className="font-black text-ink text-sm">🔔 알림</p>
+            <span className="text-[10px] text-ink-subtle">
               {unreadCount === 0 ? "모두 읽음" : `${unreadCount}개 안읽음`}
             </span>
           </div>
@@ -111,13 +111,13 @@ export function NotificationBell({ initialUnreadCount }: Props) {
             {loading ? (
               <div className="py-10 text-center space-y-2">
                 <div className="text-2xl animate-pulse">🔔</div>
-                <p className="text-sm text-[#8B7E74]">불러오는 중...</p>
+                <p className="text-sm text-ink-muted">불러오는 중...</p>
               </div>
             ) : announcements.length === 0 ? (
               <div className="py-10 text-center space-y-2">
                 <p className="text-3xl">🔕</p>
-                <p className="text-sm font-semibold text-[#3D3530]">새로운 알림이 없어요</p>
-                <p className="text-xs text-[#8B7E74]">업데이트나 공지가 있으면 알려드릴게요</p>
+                <p className="text-sm font-semibold text-ink">새로운 알림이 없어요</p>
+                <p className="text-xs text-ink-muted">업데이트나 공지가 있으면 알려드릴게요</p>
               </div>
             ) : (
               announcements.map((a) => {
@@ -129,7 +129,7 @@ export function NotificationBell({ initialUnreadCount }: Props) {
                 return (
                   <div
                     key={a.id}
-                    className={`px-4 py-3.5 border-b border-[#F0E8E0] last:border-0 transition-colors ${
+                    className={`px-4 py-3.5 border-b border-line last:border-0 transition-colors ${
                       !a.isRead ? "bg-[#FFFAF7]" : ""
                     }`}
                   >
@@ -140,12 +140,12 @@ export function NotificationBell({ initialUnreadCount }: Props) {
                         {meta.label}
                       </span>
                       {!a.isRead && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-danger shrink-0" />
                       )}
-                      <span className="ml-auto text-[10px] text-[#C4B5A8]">{date}</span>
+                      <span className="ml-auto text-[10px] text-ink-subtle">{date}</span>
                     </div>
-                    <p className="text-sm font-bold text-[#3D3530] leading-snug">{a.title}</p>
-                    <p className="text-xs text-[#8B7E74] mt-1 leading-relaxed whitespace-pre-line">
+                    <p className="text-sm font-bold text-ink leading-snug">{a.title}</p>
+                    <p className="text-xs text-ink-muted mt-1 leading-relaxed whitespace-pre-line">
                       {a.content}
                     </p>
                   </div>

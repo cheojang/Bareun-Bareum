@@ -23,18 +23,18 @@ export default function LandingPage() {
     <main className="min-h-dvh flex flex-col bg-white">
 
       {/* ── Header ─────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-[#F0E8E0]/50">
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-line/50">
         <div className="max-w-5xl mx-auto flex items-center justify-between px-6 py-3">
           <div className="flex items-center gap-2.5">
             <SoriLogo size={36} />
             <div>
-              <span className="text-lg font-black text-[#3D3530] leading-none block">바른발음</span>
-              <span className="text-[9px] text-[#786E60] font-semibold tracking-wide">AI 발음 홈케어</span>
+              <span className="text-lg font-black text-ink leading-none block">바른발음</span>
+              <span className="text-[9px] text-ink-muted font-semibold tracking-wide">AI 발음 홈케어</span>
             </div>
           </div>
           <Link
             href="/login"
-            className="text-sm font-bold text-[#6B6157] hover:text-[#B45309] transition-colors px-2 py-1"
+            className="text-sm font-bold text-ink-muted hover:text-apricot-strong transition-colors px-2 py-1"
           >
             로그인
           </Link>
@@ -50,14 +50,14 @@ export default function LandingPage() {
           <div className="animate-float mb-8">
             <SoriMascot size={130} variant="full" animated />
           </div>
-          <p className="text-sm font-bold text-[#B45309] mb-3 tracking-wider">
+          <p className="text-sm font-bold text-apricot-strong mb-3 tracking-wider">
             우리 아이 발음, 걱정되시나요?
           </p>
-          <h1 className="text-3xl md:text-5xl font-black text-[#3D3530] leading-tight mb-5">
+          <h1 className="text-3xl md:text-5xl font-black text-ink leading-tight mb-5">
             발음 교정은<br />
-            <span className="text-[#B45309]">빠를수록</span> 효과적이에요
+            <span className="text-apricot-strong">빠를수록</span> 효과적이에요
           </h1>
-          <p className="text-base md:text-lg text-[#6B6157] mb-10 max-w-md mx-auto leading-relaxed">
+          <p className="text-base md:text-lg text-ink-muted mb-10 max-w-md mx-auto leading-relaxed">
             잘못된 발음은 방치할수록 굳어져요.<br />
             지금 이 순간, 손안의 앱으로 바로 교정하세요.
           </p>
@@ -66,18 +66,18 @@ export default function LandingPage() {
               시작하기
             </BubbleButton>
           </Link>
-          <p className="text-xs text-[#786E60] mt-3">가입 30초 · 카카오/구글 로그인</p>
-          <Link href="/login?guest=1" className="block mt-3 text-xs text-[#786E60] hover:text-[#6B6157] transition-colors">
+          <p className="text-xs text-ink-muted mt-3">가입 30초 · 카카오/구글 로그인</p>
+          <Link href="/login?guest=1" className="block mt-3 text-xs text-ink-muted hover:text-ink-muted transition-colors">
             가입 없이 체험하기 →
           </Link>
         </div>
       </section>
 
       {/* ── 공감 (Pain Points) ─────────────────────────────────────────── */}
-      <section className="px-6 py-16 bg-[#FAFAF8]">
+      <section className="px-6 py-16 bg-surface-sunken">
         <div className="max-w-2xl mx-auto">
-          <p className="text-center text-sm font-bold text-[#B45309] mb-2">부모님의 마음을 압니다</p>
-          <h2 className="text-2xl md:text-3xl font-black text-[#3D3530] text-center mb-10">
+          <p className="text-center text-sm font-bold text-apricot-strong mb-2">부모님의 마음을 압니다</p>
+          <h2 className="text-2xl md:text-3xl font-black text-ink text-center mb-10">
             혹시 이런 고민 하고 계신가요?
           </h2>
           <div className="grid gap-4">
@@ -106,8 +106,8 @@ export default function LandingPage() {
         <div className="max-w-2xl mx-auto">
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="flex-1">
-              <p className="text-sm font-bold text-[#0F766E] mb-2">왜 즉시 교정이 중요할까요?</p>
-              <h2 className="text-2xl font-black text-[#3D3530] mb-6 leading-tight">
+              <p className="text-sm font-bold text-leaf mb-2">왜 즉시 교정이 중요할까요?</p>
+              <h2 className="text-2xl font-black text-ink mb-6 leading-tight">
                 발음은 틀린 순간<br />바로잡아야 해요
               </h2>
               <div className="space-y-5">
@@ -129,7 +129,7 @@ export default function LandingPage() {
               </div>
             </div>
             <div className="flex-shrink-0 hidden md:block">
-              <div className="w-52 h-52 rounded-3xl bg-[#FFF5EE] shadow-lg flex items-center justify-center">
+              <div className="w-52 h-52 rounded-3xl bg-apricot-soft shadow-lg flex items-center justify-center">
                 <SoriMascot size={130} variant="full" animated />
               </div>
             </div>
@@ -138,10 +138,10 @@ export default function LandingPage() {
       </section>
 
       {/* ── How It Works ───────────────────────────────────────────────── */}
-      <section className="px-6 py-16 bg-[#FAFAF8]">
+      <section className="px-6 py-16 bg-surface-sunken">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-sm font-bold text-[#0F766E] mb-2">사용법은 간단해요</p>
-          <h2 className="text-2xl md:text-3xl font-black text-[#3D3530] mb-12">
+          <p className="text-sm font-bold text-leaf mb-2">사용법은 간단해요</p>
+          <h2 className="text-2xl md:text-3xl font-black text-ink mb-12">
             3단계로 끝나는 발음 교정
           </h2>
           <div className="grid gap-6 md:grid-cols-3">
@@ -170,18 +170,18 @@ export default function LandingPage() {
       {/* ── 비용 비교 ──────────────────────────────────────────────────── */}
       <section className="px-6 py-16">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-sm font-bold text-[#B45309] mb-2">합리적인 비용</p>
-          <h2 className="text-2xl md:text-3xl font-black text-[#3D3530] mb-10">
-            센터 1회 비용으로<br /><span className="text-[#B45309]">1년간</span> 매일 연습
+          <p className="text-sm font-bold text-apricot-strong mb-2">합리적인 비용</p>
+          <h2 className="text-2xl md:text-3xl font-black text-ink mb-10">
+            센터 1회 비용으로<br /><span className="text-apricot-strong">1년간</span> 매일 연습
           </h2>
 
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             {/* 센터 */}
-            <BubbleCard className="text-center border-2 border-[#F0E8E0]">
-              <p className="text-sm text-[#6B6157] mb-2">일반 언어치료센터</p>
-              <p className="text-3xl font-black text-[#3D3530]">60,000원</p>
-              <p className="text-xs text-[#786E60] mt-1">1회 방문 평균 비용</p>
-              <div className="h-[1px] bg-[#F0E8E0] my-4" />
+            <BubbleCard className="text-center border-2 border-line">
+              <p className="text-sm text-ink-muted mb-2">일반 언어치료센터</p>
+              <p className="text-3xl font-black text-ink">60,000원</p>
+              <p className="text-xs text-ink-muted mt-1">1회 방문 평균 비용</p>
+              <div className="h-[1px] bg-surface-sunken my-4" />
               <div className="space-y-2 text-left">
                 <CompareItem icon="📅" text="주 1~2회 방문" muted />
                 <CompareItem icon="💰" text="월 24~48만원" muted />
@@ -191,15 +191,15 @@ export default function LandingPage() {
             </BubbleCard>
 
             {/* 바른발음 */}
-            <BubbleCard color="peach" className="text-center border-2 border-[#FFB38A]/30 relative">
+            <BubbleCard color="peach" className="text-center border-2 border-apricot/30 relative">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                <span className="bg-[#FFB38A] text-[#5A3A1E] text-[10px] font-black px-3 py-1 rounded-full shadow-md">
+                <span className="bg-apricot text-[#5A3A1E] text-[10px] font-black px-3 py-1 rounded-full shadow-md">
                   추천
                 </span>
               </div>
-              <p className="text-sm text-[#6B6157] mb-2">바른발음 앱</p>
+              <p className="text-sm text-ink-muted mb-2">바른발음 앱</p>
               <LandingPrice />
-              <div className="h-[1px] bg-[#FFB38A]/20 my-4" />
+              <div className="h-[1px] bg-apricot/20 my-4" />
               <div className="space-y-2 text-left">
                 <CompareItem icon="✅" text="매일 무제한 연습" />
                 <CompareItem icon="✅" text="1년 내내 이용해도 센터 1회 비용 수준" />
@@ -212,42 +212,42 @@ export default function LandingPage() {
       </section>
 
       {/* ── 병행 효과 ──────────────────────────────────────────────────── */}
-      <section className="px-6 py-16 bg-[#FAFAF8]">
+      <section className="px-6 py-16 bg-surface-sunken">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-sm font-bold text-[#0F766E] mb-2">함께하면 더 좋아요</p>
-          <h2 className="text-2xl md:text-3xl font-black text-[#3D3530] mb-4">
+          <p className="text-sm font-bold text-leaf mb-2">함께하면 더 좋아요</p>
+          <h2 className="text-2xl md:text-3xl font-black text-ink mb-4">
             전문 상담과 병행하면<br />
-            꾸준한 연습에 <span className="text-[#0F766E]">큰 도움</span>이 돼요
+            꾸준한 연습에 <span className="text-leaf">큰 도움</span>이 돼요
           </h2>
-          <p className="text-sm text-[#6B6157] mb-10 max-w-md mx-auto leading-relaxed">
+          <p className="text-sm text-ink-muted mb-10 max-w-md mx-auto leading-relaxed">
             바른발음은 전문 치료를 대체하는 것이 아니라,<br />
             센터 상담 사이의 공백을 메워 효과를 높여줘요.
           </p>
 
           <div className="bg-white rounded-3xl p-6 shadow-sm max-w-md mx-auto">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#F5F3FF] flex items-center justify-center text-2xl flex-shrink-0">🏥</div>
+              <div className="w-12 h-12 rounded-2xl bg-sky-soft flex items-center justify-center text-2xl flex-shrink-0">🏥</div>
               <div className="text-left">
-                <p className="font-bold text-[#3D3530] text-sm">센터 상담 (주 1~2회)</p>
-                <p className="text-[11px] text-[#6B6157]">전문가 진단 · 치료 방향 설정</p>
+                <p className="font-bold text-ink text-sm">센터 상담 (주 1~2회)</p>
+                <p className="text-[11px] text-ink-muted">전문가 진단 · 치료 방향 설정</p>
               </div>
             </div>
             <div className="flex justify-center my-2">
-              <span className="text-lg text-[#786E60]">+</span>
+              <span className="text-lg text-ink-muted">+</span>
             </div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#F0FAF8] flex items-center justify-center text-2xl flex-shrink-0">📱</div>
+              <div className="w-12 h-12 rounded-2xl bg-leaf-soft flex items-center justify-center text-2xl flex-shrink-0">📱</div>
               <div className="text-left">
-                <p className="font-bold text-[#3D3530] text-sm">바른발음 홈케어 (매일)</p>
-                <p className="text-[11px] text-[#6B6157]">배운 내용 복습 · 새 오류 즉시 교정</p>
+                <p className="font-bold text-ink text-sm">바른발음 홈케어 (매일)</p>
+                <p className="text-[11px] text-ink-muted">배운 내용 복습 · 새 오류 즉시 교정</p>
               </div>
             </div>
-            <div className="h-[1px] bg-[#F0E8E0] my-4" />
+            <div className="h-[1px] bg-surface-sunken my-4" />
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#FFF5EE] flex items-center justify-center text-2xl flex-shrink-0">🎯</div>
+              <div className="w-12 h-12 rounded-2xl bg-apricot-soft flex items-center justify-center text-2xl flex-shrink-0">🎯</div>
               <div className="text-left">
-                <p className="font-bold text-[#B45309] text-sm">꾸준한 연습 습관</p>
-                <p className="text-[11px] text-[#6B6157]">매일 연습으로 배운 내용을 잊지 않게 도와줘요</p>
+                <p className="font-bold text-apricot-strong text-sm">꾸준한 연습 습관</p>
+                <p className="text-[11px] text-ink-muted">매일 연습으로 배운 내용을 잊지 않게 도와줘요</p>
               </div>
             </div>
           </div>
@@ -257,8 +257,8 @@ export default function LandingPage() {
       {/* ── 주요 기능 ──────────────────────────────────────────────────── */}
       <section className="px-6 py-16">
         <div className="max-w-2xl mx-auto">
-          <p className="text-center text-sm font-bold text-[#B45309] mb-2">주요 기능</p>
-          <h2 className="text-2xl md:text-3xl font-black text-[#3D3530] text-center mb-10">
+          <p className="text-center text-sm font-bold text-apricot-strong mb-2">주요 기능</p>
+          <h2 className="text-2xl md:text-3xl font-black text-ink text-center mb-10">
             발음 교정에 필요한<br />모든 것을 담았어요
           </h2>
           <div className="grid grid-cols-2 gap-4">
@@ -279,10 +279,10 @@ export default function LandingPage() {
       >
         <div className="max-w-lg mx-auto">
           <SoriMascot size={100} variant="full" animated />
-          <h2 className="text-2xl md:text-3xl font-black text-[#3D3530] mt-6 mb-4">
+          <h2 className="text-2xl md:text-3xl font-black text-ink mt-6 mb-4">
             오늘 시작하면<br />내일부터 달라져요
           </h2>
-          <p className="text-sm text-[#6B6157] leading-relaxed">
+          <p className="text-sm text-ink-muted leading-relaxed">
             가입 즉시 무료로 사용할 수 있어요.<br />
             우리 아이 발음, 오늘 확인해보세요.
           </p>
@@ -290,21 +290,21 @@ export default function LandingPage() {
       </section>
 
       {/* ── Footer ─────────────────────────────────────────────────────── */}
-      <footer className="text-center py-8 px-5 border-t border-[#F0E8E0] bg-white">
-        <p className="text-xs text-[#786E60] mb-3 leading-relaxed">
+      <footer className="text-center py-8 px-5 border-t border-line bg-white">
+        <p className="text-xs text-ink-muted mb-3 leading-relaxed">
           바른발음은 학습 보조 도구이며 의료기기가 아닙니다.
         </p>
-        <div className="flex justify-center gap-4 text-xs text-[#6B6157]">
+        <div className="flex justify-center gap-4 text-xs text-ink-muted">
           <Link href="/terms" className="hover:underline">이용약관</Link>
           <Link href="/privacy" className="hover:underline">개인정보 처리방침</Link>
         </div>
         {/* 사업자 정보 (전자상거래법 제10조 필수 표시 사항 — PG 가맹점 심사 확인 대상) */}
-        <p className="text-[10px] text-[#A89B8E] mt-4 leading-relaxed">
+        <p className="text-[10px] text-ink-muted mt-4 leading-relaxed">
           <BusinessInfoLines />
         </p>
 
-        <p className="text-xs text-[#786E60] mt-3">© 2026 바른발음</p>
-        <p className="text-[10px] text-[#786E60] mt-1.5">
+        <p className="text-xs text-ink-muted mt-3">© 2026 바른발음</p>
+        <p className="text-[10px] text-ink-muted mt-1.5">
           {APP_VERSION} · {BUILD_TIME} 배포
         </p>
       </footer>
@@ -318,7 +318,7 @@ function PainCard({ emoji, text }: { emoji: string; text: string }) {
   return (
     <BubbleCard className="flex items-center gap-4">
       <span className="text-2xl flex-shrink-0">{emoji}</span>
-      <p className="text-sm text-[#3D3530] leading-relaxed">{text}</p>
+      <p className="text-sm text-ink leading-relaxed">{text}</p>
     </BubbleCard>
   );
 }
@@ -330,12 +330,12 @@ function StepCard({ step, emoji, title, desc }: { step: number; emoji: string; t
         <div className="w-20 h-20 rounded-full bg-white shadow-md flex items-center justify-center">
           <span className="text-3xl">{emoji}</span>
         </div>
-        <span className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-[#FFB38A] text-[#5A3A1E] text-xs font-black flex items-center justify-center shadow-sm">
+        <span className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-apricot text-[#5A3A1E] text-xs font-black flex items-center justify-center shadow-sm">
           {step}
         </span>
       </div>
-      <h3 className="font-black text-[#3D3530] mb-2">{title}</h3>
-      <p className="text-sm text-[#6B6157] leading-relaxed">{desc}</p>
+      <h3 className="font-black text-ink mb-2">{title}</h3>
+      <p className="text-sm text-ink-muted leading-relaxed">{desc}</p>
     </div>
   );
 }
@@ -345,8 +345,8 @@ function TimelineItem({ icon, title, desc }: { icon: string; title: string; desc
     <div className="flex gap-3">
       <span className="text-xl flex-shrink-0 mt-0.5">{icon}</span>
       <div>
-        <p className="font-bold text-[#3D3530] text-sm mb-0.5">{title}</p>
-        <p className="text-xs text-[#6B6157] leading-relaxed">{desc}</p>
+        <p className="font-bold text-ink text-sm mb-0.5">{title}</p>
+        <p className="text-xs text-ink-muted leading-relaxed">{desc}</p>
       </div>
     </div>
   );
@@ -356,7 +356,7 @@ function CompareItem({ icon, text, muted }: { icon: string; text: string; muted?
   return (
     <div className="flex items-center gap-2">
       <span className="text-sm flex-shrink-0">{icon}</span>
-      <p className={`text-xs leading-relaxed ${muted ? "text-[#6B6157]" : "font-bold text-[#3D3530]"}`}>{text}</p>
+      <p className={`text-xs leading-relaxed ${muted ? "text-ink-muted" : "font-bold text-ink"}`}>{text}</p>
     </div>
   );
 }
@@ -365,8 +365,8 @@ function FeatureCard({ emoji, title, desc }: { emoji: string; title: string; des
   return (
     <BubbleCard padding="sm" className="text-center">
       <span className="text-2xl block mb-2">{emoji}</span>
-      <h3 className="font-bold text-[#3D3530] text-sm mb-1">{title}</h3>
-      <p className="text-[11px] text-[#6B6157] leading-relaxed">{desc}</p>
+      <h3 className="font-bold text-ink text-sm mb-1">{title}</h3>
+      <p className="text-[11px] text-ink-muted leading-relaxed">{desc}</p>
     </BubbleCard>
   );
 }
