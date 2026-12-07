@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import { Download, Printer } from "lucide-react";
 import { WORD_IMAGE_SLUGS } from "@/lib/word-images";
 
 interface RecordData {
@@ -27,7 +28,6 @@ interface Props {
   records: RecordData[];
 }
 
-const STEP_ICONS = ["👄", "👂", "🗣️", "🌏"];
 const STEP_LABELS = [
   "1단계: 조음 감각 깨우기",
   "2단계: 소리 느끼기",
@@ -61,17 +61,17 @@ function RecordDocument({ record, childName }: { record: RecordData; childName: 
   return (
     <>
       {/* 헤더 */}
-      <div style={{ background: "linear-gradient(135deg, #FFE4D4 0%, #D4F0EA 100%)", padding: "18px 24px 14px" }}>
+      <div style={{ background: "#ffffff", padding: "18px 24px 14px", borderBottom: "1px solid var(--line)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
           <div>
-            <div style={{ fontSize: "11px", color: "#8B7E74", marginBottom: "2px", letterSpacing: "0.05em" }}>
+            <div style={{ fontSize: "11px", color: "var(--ink-muted)", marginBottom: "2px", letterSpacing: "0.05em" }}>
               바른발음 AI 발음 훈련지
             </div>
-            <div style={{ fontSize: "22px", fontWeight: 900, color: "#3D3530" }}>
+            <div style={{ fontSize: "22px", fontWeight: 800, color: "var(--ink)" }}>
               {childName}의 발음 훈련 계획
             </div>
           </div>
-          <div style={{ textAlign: "right", fontSize: "11px", color: "#8B7E74" }}>
+          <div style={{ textAlign: "right", fontSize: "11px", color: "var(--ink-muted)" }}>
             <div>분석일: {dateStr}</div>
             <div style={{ marginTop: "4px" }}>바른발음 앱</div>
           </div>
@@ -82,29 +82,28 @@ function RecordDocument({ record, childName }: { record: RecordData; childName: 
 
         {/* 발음 분석 */}
         <section>
-          <div style={{ fontSize: "13px", fontWeight: 700, color: "#8B7E74", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
-            <span style={{ width: "4px", height: "16px", background: "#FFB38A", borderRadius: "2px", display: "inline-block" }} />
-            📊 발음 분석 결과
+          <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--ink)", marginBottom: "10px" }}>
+            발음 분석 결과
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "10px" }}>
-            <div style={{ background: "#FFF5EE", borderRadius: "12px", padding: "12px 16px", textAlign: "center" }}>
-              <div style={{ fontSize: "10px", color: "#8B7E74", marginBottom: "4px" }}>목표 단어</div>
-              <div style={{ fontSize: "24px", fontWeight: 900, color: "#3D3530" }}>{record.targetWord}</div>
+            <div style={{ background: "var(--sky-soft)", borderRadius: "12px", padding: "12px 16px", textAlign: "center" }}>
+              <div style={{ fontSize: "10px", color: "var(--ink-muted)", marginBottom: "4px" }}>목표 단어</div>
+              <div style={{ fontSize: "24px", fontWeight: 800, color: "var(--sky-strong)" }}>{record.targetWord}</div>
             </div>
-            <div style={{ background: "#FEF2F2", borderRadius: "12px", padding: "12px 16px", textAlign: "center" }}>
-              <div style={{ fontSize: "10px", color: "#8B7E74", marginBottom: "4px" }}>아이 발음</div>
-              <div style={{ fontSize: "24px", fontWeight: 900, color: "#EF4444" }}>{record.childPronunciation}</div>
+            <div style={{ background: "var(--apricot-soft)", borderRadius: "12px", padding: "12px 16px", textAlign: "center" }}>
+              <div style={{ fontSize: "10px", color: "var(--ink-muted)", marginBottom: "4px" }}>아이 발음</div>
+              <div style={{ fontSize: "24px", fontWeight: 800, color: "var(--apricot-strong)" }}>{record.childPronunciation}</div>
             </div>
-            <div style={{ background: "#EDE9FE", borderRadius: "12px", padding: "12px 16px", textAlign: "center" }}>
-              <div style={{ fontSize: "10px", color: "#8B7E74", marginBottom: "4px" }}>오류 패턴</div>
-              <div style={{ fontSize: "16px", fontWeight: 800, color: "#6D28D9" }}>{record.errorPattern}</div>
-              <div style={{ fontSize: "10px", color: "#8B7E74", marginTop: "2px" }}>{record.errorCategory}</div>
+            <div style={{ background: "var(--surface-sunken)", borderRadius: "12px", padding: "12px 16px", textAlign: "center" }}>
+              <div style={{ fontSize: "10px", color: "var(--ink-muted)", marginBottom: "4px" }}>오류 패턴</div>
+              <div style={{ fontSize: "16px", fontWeight: 700, color: "var(--ink)" }}>{record.errorPattern}</div>
+              <div style={{ fontSize: "10px", color: "var(--ink-muted)", marginTop: "2px" }}>{record.errorCategory}</div>
             </div>
           </div>
           {record.geminiFeedback?.rootCause && (
-            <div style={{ marginTop: "10px", background: "#F8FAFF", borderRadius: "12px", padding: "12px 16px", borderLeft: "3px solid #A8D8CF" }}>
-              <div style={{ fontSize: "10px", fontWeight: 700, color: "#8B7E74", marginBottom: "4px" }}>원인 분석</div>
-              <div style={{ fontSize: "11px", color: "#3D3530", lineHeight: 1.6 }}>{record.geminiFeedback.rootCause}</div>
+            <div style={{ marginTop: "10px", background: "var(--surface-sunken)", borderRadius: "12px", padding: "12px 16px" }}>
+              <div style={{ fontSize: "10px", fontWeight: 700, color: "var(--ink-muted)", marginBottom: "4px" }}>원인 분석</div>
+              <div style={{ fontSize: "11px", color: "var(--ink)", lineHeight: 1.6 }}>{record.geminiFeedback.rootCause}</div>
             </div>
           )}
         </section>
@@ -112,18 +111,16 @@ function RecordDocument({ record, childName }: { record: RecordData; childName: 
         {/* 4단계 훈련법 */}
         {steps.length > 0 && (
           <section>
-            <div style={{ fontSize: "13px", fontWeight: 700, color: "#8B7E74", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
-              <span style={{ width: "4px", height: "16px", background: "#A8D8CF", borderRadius: "2px", display: "inline-block" }} />
-              📋 4단계 훈련법
+            <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--ink)", marginBottom: "10px" }}>
+              4단계 훈련법
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
               {steps.map((step, i) => (
-                <div key={i} style={{ background: "#FAFAF8", borderRadius: "12px", padding: "12px 14px", border: "1px solid #F0E8E0" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "6px" }}>
-                    <span style={{ fontSize: "14px" }}>{STEP_ICONS[i]}</span>
-                    <span style={{ fontSize: "10px", fontWeight: 800, color: "#6D8FAD" }}>{STEP_LABELS[i]}</span>
+                <div key={i} style={{ background: "#ffffff", borderRadius: "12px", padding: "12px 14px", border: "1px solid var(--line)" }}>
+                  <div style={{ marginBottom: "6px" }}>
+                    <span style={{ fontSize: "10px", fontWeight: 700, color: "var(--ink)" }}>{STEP_LABELS[i]}</span>
                   </div>
-                  <div style={{ fontSize: "11px", color: "#3D3530", lineHeight: 1.65 }}>{step}</div>
+                  <div style={{ fontSize: "11px", color: "var(--ink)", lineHeight: 1.65 }}>{step}</div>
                 </div>
               ))}
             </div>
@@ -133,19 +130,18 @@ function RecordDocument({ record, childName }: { record: RecordData; childName: 
         {/* 연관 단어 카드 */}
         {wordCards.length > 0 && (
           <section>
-            <div style={{ fontSize: "13px", fontWeight: 700, color: "#8B7E74", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
-              <span style={{ width: "4px", height: "16px", background: "#C4B5EE", borderRadius: "2px", display: "inline-block" }} />
-              🎴 함께 연습할 단어 카드
+            <div style={{ fontSize: "14px", fontWeight: 700, color: "var(--ink)", marginBottom: "10px" }}>
+              함께 연습할 단어 카드
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "8px" }}>
               {wordCards.map((word) => {
                 const slug = WORD_IMAGE_SLUGS[word];
                 return (
-                  <div key={word} style={{ background: "#FAFAF8", borderRadius: "12px", border: "1.5px solid #F0E8E0", padding: "8px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+                  <div key={word} style={{ background: "#ffffff", borderRadius: "12px", border: "1px solid var(--line)", padding: "8px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
                     <div style={{ width: "64px", height: "64px", position: "relative" }}>
                       <Image src={`/images/words/${slug}.webp`} alt={word} fill sizes="64px" style={{ objectFit: "contain", borderRadius: "8px" }} />
                     </div>
-                    <div style={{ fontSize: "13px", fontWeight: 800, color: "#3D3530" }}>{word}</div>
+                    <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--ink)" }}>{word}</div>
                   </div>
                 );
               })}
@@ -156,18 +152,18 @@ function RecordDocument({ record, childName }: { record: RecordData; childName: 
         {/* 부모님께 한 마디 */}
         {record.geminiFeedback?.parentMessage && (
           <section>
-            <div style={{ background: "linear-gradient(135deg, #FFF5EE 0%, #F0FAF8 100%)", borderRadius: "12px", padding: "14px 16px", border: "1px dashed #FFB38A" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#FFB38A", marginBottom: "6px" }}>💌 부모님께 드리는 한 마디</div>
-              <div style={{ fontSize: "11px", color: "#3D3530", lineHeight: 1.7 }}>{record.geminiFeedback.parentMessage}</div>
+            <div style={{ background: "var(--surface-sunken)", borderRadius: "12px", padding: "14px 16px" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "var(--ink)", marginBottom: "6px" }}>부모님께 드리는 한 마디</div>
+              <div style={{ fontSize: "11px", color: "var(--ink)", lineHeight: 1.7 }}>{record.geminiFeedback.parentMessage}</div>
             </div>
           </section>
         )}
       </div>
 
       {/* 푸터 */}
-      <div style={{ borderTop: "1px solid #F0E8E0", padding: "10px 24px", display: "flex", justifyContent: "space-between" }}>
-        <span style={{ fontSize: "10px", color: "#C4B5A8" }}>바른발음 — AI 아동 조음 홈케어</span>
-        <span style={{ fontSize: "10px", color: "#C4B5A8" }}>© 2026 바른발음</span>
+      <div style={{ borderTop: "1px solid var(--line)", padding: "10px 24px", display: "flex", justifyContent: "space-between" }}>
+        <span style={{ fontSize: "10px", color: "var(--ink-subtle)" }}>바른발음 — AI 아동 조음 홈케어</span>
+        <span style={{ fontSize: "10px", color: "var(--ink-subtle)" }}>© 2026 바른발음</span>
       </div>
     </>
   );
@@ -242,24 +238,26 @@ export function BulkPrintClient({ childName, records }: Props) {
       `}</style>
 
       {/* 상단 버튼 바 */}
-      <div className="no-print sticky top-0 z-50 bg-[#3D3530] text-white flex items-center justify-center gap-3 py-2.5 px-4">
+      <div className="no-print sticky top-0 z-50 bg-ink text-white flex items-center justify-center gap-3 py-2 px-4">
         <span className="text-sm text-white/70 mr-2">{records.length}개 발음 훈련지 미리보기</span>
         <button
           onClick={handleDownloadPdf}
           disabled={generating}
-          className="px-4 py-1.5 bg-apricot text-ink rounded-full text-sm font-bold hover:bg-apricot transition-colors disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 h-11 px-4 bg-apricot text-on-apricot rounded-[var(--radius-md)] text-sm font-bold hover:brightness-95 transition-colors disabled:opacity-60"
         >
-          {generating ? "생성 중..." : `⬇ PDF 저장 (${records.length}장)`}
+          {!generating && <Download className="w-5 h-5" strokeWidth={1.75} aria-hidden />}
+          {generating ? "생성 중..." : `PDF 저장 (${records.length}장)`}
         </button>
         <button
           onClick={() => window.print()}
-          className="px-4 py-1.5 bg-white/20 text-white rounded-full text-sm hover:bg-white/30 transition-colors"
+          className="inline-flex items-center gap-1.5 h-11 px-4 bg-white/20 text-white rounded-[var(--radius-md)] text-sm hover:bg-white/30 transition-colors"
         >
-          🖨 인쇄
+          <Printer className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+          인쇄
         </button>
         <button
           onClick={() => window.close()}
-          className="px-3 py-1.5 bg-white/10 text-white/60 rounded-full text-sm hover:bg-white/20 transition-colors"
+          className="inline-flex items-center h-11 px-3 bg-white/10 text-white/80 rounded-[var(--radius-md)] text-sm hover:bg-white/20 transition-colors"
         >
           닫기
         </button>
@@ -271,7 +269,7 @@ export function BulkPrintClient({ childName, records }: Props) {
           <div
             key={record.id}
             ref={(el) => { contentRefs.current[i] = el; }}
-            className="bg-white shadow-xl"
+            className="bg-white border border-line"
             style={{
               width: "210mm",
               fontFamily: "'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif",

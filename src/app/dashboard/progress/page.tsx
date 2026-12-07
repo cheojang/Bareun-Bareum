@@ -142,42 +142,41 @@ export default async function ProgressPage() {
     .slice(0, 3)
     .map(([phoneme]) => phoneme);
 
-  const mascotEmojis = ["🥚", "🐣", "🐥", "🐤", "🦅"];
-
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-8">
-      <h2 className="text-2xl font-black text-ink">성장 기록 📈</h2>
+      <h2 className="text-[22px] leading-[30px] font-bold tracking-[-0.015em] text-ink">성장 기록</h2>
 
       {/* Mascot + Stats */}
       <BubbleCard className="flex items-center gap-5">
-        <div className="w-20 h-20 rounded-full bg-apricot-soft flex items-center justify-center text-5xl border-2 border-apricot">
-          {mascotEmojis[Math.min(child.mascotLevel - 1, 4)]}
+        {/* 아이 아바타: 이름 첫 글자 원 (상단 아이 선택기와 같은 모양) */}
+        <div className="w-20 h-20 rounded-full bg-sky-soft text-sky-strong grid place-items-center text-3xl font-bold flex-shrink-0" aria-hidden>
+          {child.name.slice(0, 1)}
         </div>
         <div className="flex-1">
-          <p className="text-lg font-black text-ink">{child.name}</p>
+          <p className="text-lg font-bold text-ink">{child.name}</p>
           <p className="text-sm text-ink-muted">Lv.{child.mascotLevel}</p>
           <div className="flex gap-2 mt-2 flex-wrap">
-            <PastelBadge color="peach">🔥 {child.streakDays}일 연속</PastelBadge>
-            <PastelBadge color="mint">✅ {accuracy}% 정확도</PastelBadge>
+            <PastelBadge color="peach">{child.streakDays}일 연속</PastelBadge>
+            <PastelBadge color="mint">{accuracy}% 정확도</PastelBadge>
           </div>
         </div>
       </BubbleCard>
 
       {/* Quick stats */}
       <div className="grid grid-cols-2 gap-3">
-        <StatCard value={child.totalWords} label="총 연습 단어" emoji="📝" color="#FFB38A" />
-        <StatCard value={child.streakDays} label="연속 출석" emoji="🔥" color="#FCA5A5" />
-        <StatCard value={totalErrorRecords} label="발음 분석 기록" emoji="📝" color="#C4B5FD" />
-        <StatCard value={savedWordsCount} label="복습 저장" emoji="📌" color="#7EDFD0" />
+        <StatCard value={child.totalWords} label="총 연습 단어" />
+        <StatCard value={child.streakDays} label="연속 출석" />
+        <StatCard value={totalErrorRecords} label="발음 분석 기록" />
+        <StatCard value={savedWordsCount} label="복습 저장" />
       </div>
 
       {/* ── Weekly report ───────────────────────────────────────────── */}
       <BubbleCard>
-        <p className="font-bold text-ink mb-4">📋 주간 리포트</p>
+        <h3 className="text-lg leading-[26px] font-bold tracking-[-0.01em] text-ink mb-4">주간 리포트</h3>
         <div className="grid grid-cols-2 gap-3 mb-4">
-          <div className="bg-apricot-soft rounded-2xl p-3 text-center">
+          <div className="bg-apricot-soft rounded-[var(--radius-md)] p-3 text-center">
             <p className="text-xs text-ink-muted mb-1">이번 주 단어</p>
-            <p className="text-2xl font-black text-apricot-strong">{thisWeekTotal}</p>
+            <p className="text-2xl font-bold text-apricot-strong">{thisWeekTotal}</p>
             {thisWeekTotal > lastWeekTotal && (
               <p className="text-xs text-leaf font-semibold mt-0.5">
                 ↑ {thisWeekTotal - lastWeekTotal}개 증가
@@ -189,9 +188,9 @@ export default async function ProgressPage() {
               </p>
             )}
           </div>
-          <div className="bg-leaf-soft rounded-2xl p-3 text-center">
+          <div className="bg-leaf-soft rounded-[var(--radius-md)] p-3 text-center">
             <p className="text-xs text-ink-muted mb-1">이번 주 정확도</p>
-            <p className="text-2xl font-black text-leaf">
+            <p className="text-2xl font-bold text-leaf">
               {thisWeekTotal > 0 ? `${thisWeekAccuracy}%` : "-"}
             </p>
             {lastWeekTotal > 0 && thisWeekTotal > 0 && (
@@ -208,8 +207,8 @@ export default async function ProgressPage() {
 
         {/* Improved phonemes */}
         {improvedPhonemes.length > 0 && (
-          <div className="bg-leaf-soft rounded-2xl p-3 mb-3">
-            <p className="text-xs font-semibold text-ink mb-2">🌱 이번 주 늘어난 발음</p>
+          <div className="bg-leaf-soft rounded-[var(--radius-md)] p-3 mb-3">
+            <p className="text-xs font-semibold text-ink mb-2">이번 주 늘어난 발음</p>
             <div className="flex gap-2 flex-wrap">
               {improvedPhonemes.map((p) => (
                 <PastelBadge key={p} color="mint">{p} ↑</PastelBadge>
@@ -224,8 +223,8 @@ export default async function ProgressPage() {
             <p className="text-xs text-ink-muted mb-2">지난주 vs 이번 주</p>
             <div className="space-y-2">
               {[
-                { label: "지난주", value: lastWeekTotal, color: "#F0E8E0" },
-                { label: "이번 주", value: thisWeekTotal, color: "#FFB38A" },
+                { label: "지난주", value: lastWeekTotal, color: "var(--line-strong)" },
+                { label: "이번 주", value: thisWeekTotal, color: "var(--apricot)" },
               ].map(({ label, value, color }) => {
                 const maxVal = Math.max(lastWeekTotal, thisWeekTotal, 1);
                 return (
@@ -247,7 +246,7 @@ export default async function ProgressPage() {
 
         {thisWeekTotal === 0 && lastWeekTotal === 0 && (
           <p className="text-sm text-ink-muted text-center py-2">
-            아직 연습 기록이 없어요. 오늘 첫 연습을 시작해봐요! 🎯
+            아직 연습 기록이 없어요. 오늘 첫 연습을 시작해 봐요.
           </p>
         )}
       </BubbleCard>
@@ -255,7 +254,7 @@ export default async function ProgressPage() {
       {/* ── 발음 분석 기반 약점 음소 분석 ────────────────────────────── */}
       <BubbleCard>
         <div className="flex items-center justify-between mb-3">
-          <p className="font-bold text-ink">🎯 약점 음소 분석</p>
+          <h3 className="text-lg leading-[26px] font-bold tracking-[-0.01em] text-ink">약점 음소 분석</h3>
           <span className="text-xs text-ink-muted">발음 분석 {totalErrorRecords}개 기준</span>
         </div>
 
@@ -279,21 +278,24 @@ export default async function ProgressPage() {
           <div className="space-y-3">
             {weakPhonemes.map((w: { id: string; phoneme: string; errorCount: number; errorRate: number; weaknessLevel: string }) => {
               const levelMeta: Record<string, { color: string; bar: string; label: string }> = {
-                집중교정필요: { color: "text-danger", bar: "#FCA5A5", label: "🔴 집중 교정" },
-                꾸준한연습필요: { color: "text-apricot-strong", bar: "#FDE68A", label: "🟡 꾸준히 연습" },
-                관찰중:       { color: "text-[#16A34A]", bar: "#86EFAC", label: "🟢 관찰 중" },
-                정상범위:     { color: "text-leaf", bar: "#7EDFD0", label: "✅ 정상" },
+                집중교정필요: { color: "text-danger", bar: "var(--danger)", label: "집중 교정" },
+                꾸준한연습필요: { color: "text-apricot-strong", bar: "var(--apricot)", label: "꾸준히 연습" },
+                관찰중:       { color: "text-sky-strong", bar: "var(--sky)", label: "관찰 중" },
+                정상범위:     { color: "text-leaf", bar: "var(--leaf)", label: "정상" },
               };
               const meta = levelMeta[w.weaknessLevel] ?? levelMeta["관찰중"];
               const barW = Math.max(Math.round(w.errorRate), 4);
               return (
                 <div key={w.id} className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-surface-sunken flex items-center justify-center flex-shrink-0">
-                    <span className="text-sm font-black text-ink">{w.phoneme}</span>
+                  <div className="w-9 h-9 rounded-[var(--radius-sm)] bg-surface-sunken flex items-center justify-center flex-shrink-0">
+                    <span className="text-base font-extrabold text-ink">{w.phoneme}</span>
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1">
-                      <span className={`text-xs font-semibold ${meta.color}`}>{meta.label}</span>
+                      <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${meta.color}`}>
+                        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: meta.bar }} aria-hidden />
+                        {meta.label}
+                      </span>
                       <span className="text-xs text-ink-muted">{w.errorCount}회 오류</span>
                     </div>
                     <div className="h-2.5 bg-surface-sunken rounded-full overflow-hidden">
@@ -312,21 +314,21 @@ export default async function ProgressPage() {
 
       {/* Calendar */}
       <BubbleCard>
-        <p className="font-bold text-ink mb-4">📅 학습 달력 (12주)</p>
+        <h3 className="text-lg leading-[26px] font-bold tracking-[-0.01em] text-ink mb-4">학습 달력 (12주)</h3>
         <GrassCalendar data={calendarMap} weeks={12} />
       </BubbleCard>
 
       {/* Phoneme errors */}
       {topErrors.length > 0 && (
         <BubbleCard>
-          <p className="font-bold text-ink mb-4">🔍 자주 틀리는 발음</p>
+          <h3 className="text-lg leading-[26px] font-bold tracking-[-0.01em] text-ink mb-4">자주 틀리는 발음</h3>
           <div className="space-y-2">
             {topErrors.map(([phoneme, count]) => (
               <div key={phoneme} className="flex items-center gap-3">
-                <PastelBadge color="pink" className="w-12 justify-center">{phoneme}</PastelBadge>
+                <PastelBadge color="peach" className="w-12 justify-center">{phoneme}</PastelBadge>
                 <div className="flex-1 h-3 bg-surface-sunken rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-danger-soft rounded-full"
+                    className="h-full bg-apricot rounded-full"
                     style={{ width: `${Math.min((count / (topErrors[0]?.[1] ?? 1)) * 100, 100)}%` }}
                   />
                 </div>
@@ -339,15 +341,14 @@ export default async function ProgressPage() {
 
       {/* Encouragement */}
       {child.totalWords > 0 && (
-        <BubbleCard color="mint" className="text-center">
-          <p className="text-2xl mb-2">🌟</p>
+        <BubbleCard className="text-center">
           <p className="font-bold text-ink">
             {child.totalWords}개 단어를 연습했어요!
           </p>
           <p className="text-sm text-ink-muted mt-1">
             {child.mascotLevel < 5
               ? `${[5, 20, 50, 100][child.mascotLevel - 1] - child.totalWords}개 더 하면 레벨 업!`
-              : "최고 레벨 달성! 대단해요! 🦅"}
+              : "최고 레벨 달성! 대단해요!"}
           </p>
         </BubbleCard>
       )}
@@ -358,21 +359,16 @@ export default async function ProgressPage() {
 function StatCard({
   value,
   label,
-  emoji,
-  color,
 }: {
   value: number;
   label: string;
-  emoji: string;
-  color: string;
 }) {
   return (
     <BubbleCard padding="sm" className="text-center">
-      <span className="text-2xl">{emoji}</span>
-      <p className="text-2xl font-black mt-1" style={{ color }}>
+      <p className="text-2xl font-bold text-ink">
         {value}
       </p>
-      <p className="text-xs text-ink-muted">{label}</p>
+      <p className="text-xs text-ink-muted mt-0.5">{label}</p>
     </BubbleCard>
   );
 }
