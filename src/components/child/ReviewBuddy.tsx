@@ -17,7 +17,7 @@ import { SoriMascot } from "@/components/ui/SoriMascot";
 export type BuddyReaction = "cheer" | "celebrate" | "oops" | null;
 
 const CHEERS = ["우와!", "잘한다!", "최고야!", "멋져!", "대단해!", "신난다!", "좋았어!"];
-const OOPS = ["괜찮아!", "다시 해보자!", "할 수 있어!", "천천히 해도 돼!"];
+const OOPS = ["괜찮아!", "다시 해 보자!", "할 수 있어!", "천천히 해도 돼!"];
 
 interface Props {
   reactionType: BuddyReaction;
@@ -33,7 +33,7 @@ export function ReviewBuddy({ reactionType, reactionId }: Props) {
     if (reactionId === 0 || !reactionType) return;
 
     let phrase: string;
-    if (reactionType === "celebrate") phrase = "다 했어! 🎉";
+    if (reactionType === "celebrate") phrase = "다 했어!";
     else if (reactionType === "cheer") phrase = CHEERS[Math.floor(Math.random() * CHEERS.length)];
     else phrase = OOPS[Math.floor(Math.random() * OOPS.length)];
 
@@ -52,9 +52,9 @@ export function ReviewBuddy({ reactionType, reactionId }: Props) {
     <div className="relative flex flex-col items-center" style={{ width: 96 }}>
       {/* 말풍선 */}
       {bubble && (
-        <div className="absolute -top-9 px-3 py-1.5 rounded-2xl bg-white shadow-md border border-line text-sm font-black text-ink whitespace-nowrap animate-bounce-in z-10">
+        <div className="absolute -top-9 px-3 py-1.5 rounded-[var(--radius-md)] bg-surface-raised border border-line text-sm font-bold text-ink whitespace-nowrap animate-bounce-in z-10">
           {bubble}
-          <span className="absolute left-1/2 -translate-x-1/2 -bottom-[5px] w-2.5 h-2.5 bg-white border-r border-b border-line rotate-45" />
+          <span className="absolute left-1/2 -translate-x-1/2 -bottom-[5px] w-2.5 h-2.5 bg-surface-raised border-r border-b border-line rotate-45" />
         </div>
       )}
 

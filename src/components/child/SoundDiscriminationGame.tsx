@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, Check, ImageIcon, RotateCcw, Star, Volume, Volume2 } from "lucide-react";
 import { WordImage } from "@/components/ui/WordImage";
 import { SoriMascot } from "@/components/ui/SoriMascot";
 import { ConfettiEffect } from "@/components/child/ConfettiEffect";
@@ -12,8 +13,8 @@ import { useTTS } from "@/lib/useTTS";
  * 그림(목표 단어)을 보여주고, 정발음과 아이의 오발음을 무작위 순서로 들려준 뒤
  * "그림에 맞는 소리"를 고르게 한다. 말하기 전에 두 소리의 차이를 귀로 구별하는
  * 능력을 길러 준다(조음치료의 청지각 변별 단계). 아이는 말하지 않고 듣고 고르기만 함.
- * - 정답: 초록 + 컨페티 → 다음/완료
- * - 오답: 흔들림 + 정답 소리 다시 → 재시도
+ * - 정답: 초록(leaf) + 컨페티 → 다음/완료
+ * - 오답: 살구색 "다시 해 봐요" + 정답 소리 다시 → 재시도
  */
 
 // 청지각 변별은 두 소리를 정확히 구분해 들어야 하는 게임이라, 앱 기본 속도(0.7)보다도
@@ -159,30 +160,58 @@ export function SoundDiscriminationGame({ pairs, onDone, rounds = 2 }: Props) {
       <button
         type="button"
         onClick={() => { setArmed(side); playWithHighlight(side, soundWord); }}
-        className={`relative flex-1 bg-white/95 rounded-3xl px-4 py-6 flex flex-col items-center gap-2 shadow-md transition-all active:scale-95 ${isWrong ? "buddy-wobble" : ""} ${isArmed || isPlaying ? "scale-[1.03]" : ""}`}
-        style={{
+        className={`relative flex-1 min-h-14 rounded-[var(--radius-lg)] border-[3px] px-4 py-6 flex flex-col items-center gap-2 transition-all active:scale-[0.98] ${
           // 재생 중 하이라이트(하늘색)가 최우선 — 어느 버튼의 소리인지 즉시 보이게
-          border: `3px solid ${isPlaying ? "#60A5FA" : revealed ? "#7EDFD0" : isWrong ? "#F9A8D4" : isArmed ? "#FFB38A" : "#F0E8E0"}`,
-          boxShadow: isPlaying
-            ? "0 0 0 5px rgba(96,165,250,0.3)"
-            : isArmed
-              ? "0 0 0 4px rgba(255,179,138,0.25)"
-              : undefined,
+          isPlaying
+            ? "border-sky-strong bg-sky-soft"
+            : revealed
+              ? "border-leaf bg-leaf-soft"
+              : isWrong
+                ? "border-apricot-strong bg-apricot-soft"
+                : isArmed
+                  ? "border-apricot bg-apricot-soft"
+                  : "border-line bg-surface-raised"
+        }`}
+        style={{
           opacity: solved && !isCorrectSide ? 0.4 : 1,
         }}
       >
-        <span className={`text-4xl ${isPlaying ? "animate-pulse" : ""}`}>{isPlaying ? "🔊" : isArmed ? "🔈" : "🔊"}</span>
-        <span className="text-sm font-black" style={{ color: isPlaying ? "#2563EB" : "#8B7E74" }}>
+        {isArmed && !isPlaying ? (
+          <Volume className="w-10 h-10 text-apricot-strong" strokeWidth={1.75} aria-hidden />
+        ) : (
+          <Volume2
+            className={`w-10 h-10 ${isPlaying ? "text-sky-strong animate-pulse" : "text-ink-muted"}`}
+            strokeWidth={1.75}
+            aria-hidden
+          />
+        )}
+        <span className={`text-lg font-bold ${isPlaying ? "text-sky-strong" : "text-ink"}`}>
           {side === "left" ? "소리 1" : "소리 2"}
         </span>
-        <span className="text-[10px] font-bold" style={{ color: isPlaying ? "#2563EB" : isArmed ? "#E8863E" : "#C4B5A8" }}>
+        <span
+          className={`text-xs font-bold ${isPlaying ? "text-sky-strong" : isArmed ? "text-apricot-strong" : "text-ink-subtle"}`}
+        >
           {isPlaying ? "재생 중..." : isArmed ? "선택됨 · 다시 듣기 탭" : "탭해서 듣기"}
         </span>
         {revealed && (
           <>
-            <span className="mt-0.5 font-black text-leaf text-base animate-bounce-in">{round.pair.word}</span>
-            <span className="absolute -top-2 -right-2 text-2xl animate-bounce-in">⭐</span>
+            <span className="mt-0.5 inline-flex items-center gap-1 font-extrabold text-leaf text-lg">
+              <Check className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+              {round.pair.word}
+            </span>
+            <Star
+              className="absolute -top-3 -right-3 w-8 h-8 text-sun fill-sun animate-bounce-in"
+              strokeWidth={1.75}
+              aria-hidden
+            />
           </>
+        )}
+        {/* 오답 — 혼내지 않고 다시 해 보자고 알려 줌 */}
+        {isWrong && (
+          <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-apricot-strong bg-apricot-soft px-2 py-0.5 text-xs font-bold text-apricot-strong">
+            <RotateCcw className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+            다시 해 봐요
+          </span>
         )}
       </button>
     );
@@ -190,8 +219,7 @@ export function SoundDiscriminationGame({ pairs, onDone, rounds = 2 }: Props) {
 
   return (
     <div
-      className="flex-1 flex flex-col items-center justify-center px-6 text-center py-8 -mb-28 md:-mb-10 pb-28 md:pb-10"
-      style={{ background: "linear-gradient(135deg, #FFF5EE 0%, #F0FAF8 50%, #EDE9FE 100%)" }}
+      className="flex-1 flex flex-col items-center justify-center px-6 text-center py-8 -mb-28 md:-mb-10 pb-28 md:pb-10 bg-sky-soft"
     >
       <ConfettiEffect trigger={confetti} />
 
@@ -200,29 +228,34 @@ export function SoundDiscriminationGame({ pairs, onDone, rounds = 2 }: Props) {
         {roundList.map((_, i) => (
           <div
             key={i}
-            className="rounded-full transition-all"
-            style={{
-              width: i === roundIdx ? 20 : 10,
-              height: 10,
-              backgroundColor:
-                i < roundIdx || (i === roundIdx && solved) ? "#7EDFD0" : i === roundIdx ? "#FFB38A" : "rgba(255,255,255,0.6)",
-            }}
+            className={`h-2.5 rounded-full transition-all ${i === roundIdx ? "w-5" : "w-2.5"} ${
+              i < roundIdx || (i === roundIdx && solved)
+                ? "bg-leaf"
+                : i === roundIdx
+                ? "bg-apricot"
+                : "bg-surface-raised border border-line"
+            }`}
           />
         ))}
       </div>
 
       <div className="animate-float mb-1">
-        <SoriMascot size={80} variant="full" animated />
+        {/* 정답 순간 소리새가 콩콩 뛰며 축하 */}
+        <div className={solved ? "buddy-hop" : ""} style={{ transformOrigin: "bottom center" }}>
+          <SoriMascot size={80} variant="full" animated />
+        </div>
       </div>
-      <h2 className="text-xl font-black text-ink mb-1">어떤 소리가 맞을까요? 🎧</h2>
-      <p className="text-sm text-ink-muted mb-4">그림에 <b className="text-apricot-strong">맞는 소리</b>를 골라요</p>
+      <h2 className="text-3xl font-extrabold text-ink mb-1">어떤 소리가 맞을까요?</h2>
+      <p className="text-lg text-ink-muted mb-4">그림에 <b className="font-bold text-sky-strong">맞는 소리</b>를 골라요</p>
 
       {/* 목표 그림 */}
       <div className="mb-5">
         {round.pair.imageSlug ? (
           <WordImage word={round.pair.word} imageSlug={round.pair.imageSlug} size="xl" />
         ) : (
-          <div className="w-24 h-24 rounded-2xl bg-white/70 flex items-center justify-center text-4xl">🖼️</div>
+          <div className="w-24 h-24 rounded-[var(--radius-lg)] bg-surface-raised border border-line flex items-center justify-center">
+            <ImageIcon className="w-10 h-10 text-ink-subtle" strokeWidth={1.75} aria-hidden />
+          </div>
         )}
       </div>
 
@@ -237,13 +270,18 @@ export function SoundDiscriminationGame({ pairs, onDone, rounds = 2 }: Props) {
         type="button"
         disabled={!armed || solved}
         onClick={() => armed && pick(armed)}
-        className="mt-5 w-full max-w-sm px-6 py-4 rounded-3xl font-black text-base transition-all active:scale-95 disabled:cursor-not-allowed"
-        style={{
-          backgroundColor: armed && !solved ? "#FFB38A" : "#EDE6DE",
-          color: armed && !solved ? "white" : "#B4A79C",
-        }}
+        className={`mt-5 w-full max-w-sm min-h-16 px-6 flex items-center justify-center gap-2 rounded-[var(--radius-md)] font-bold text-lg transition-all active:scale-[0.98] disabled:cursor-not-allowed ${
+          armed && !solved ? "bg-apricot text-on-apricot" : "bg-surface-sunken text-ink-subtle"
+        }`}
       >
-        {armed ? `✓ ${armed === "left" ? "소리 1" : "소리 2"}(으)로 정할래요!` : "먼저 두 소리를 들어보세요"}
+        {armed ? (
+          <>
+            <Check className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+            {`${armed === "left" ? "소리 1" : "소리 2"}(으)로 정할래요!`}
+          </>
+        ) : (
+          "먼저 두 소리를 들어 보세요"
+        )}
       </button>
 
       {/* 다시 듣기 (두 소리 차례로) */}
@@ -254,13 +292,18 @@ export function SoundDiscriminationGame({ pairs, onDone, rounds = 2 }: Props) {
           await new Promise((r) => setTimeout(r, 250));
           await playWithHighlight("right", sound2!);
         }}
-        className="mt-4 flex items-center gap-2 px-5 py-2.5 rounded-full bg-white shadow-sm border border-line text-leaf font-black transition-all active:scale-95"
+        className="mt-4 flex items-center gap-2 min-h-14 px-6 rounded-[var(--radius-md)] bg-surface-raised border border-line-strong text-ink text-lg font-bold transition-all active:scale-[0.98]"
       >
-        <span className="text-lg">🔊</span> 두 소리 다시 듣기
+        <Volume2 className="w-6 h-6 text-sky-strong" strokeWidth={1.75} aria-hidden /> 두 소리 다시 듣기
       </button>
 
-      <button type="button" onClick={onDone} className="mt-5 text-xs text-ink-muted underline underline-offset-2">
-        건너뛰기 →
+      <button
+        type="button"
+        onClick={onDone}
+        className="mt-5 inline-flex items-center gap-1 min-h-11 px-3 text-sm text-ink-muted underline underline-offset-2"
+      >
+        건너뛰기
+        <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden />
       </button>
     </div>
   );

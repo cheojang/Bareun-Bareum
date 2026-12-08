@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowRight, Check } from "lucide-react";
 import { SoriMascot } from "@/components/ui/SoriMascot";
 import { ConfettiEffect } from "@/components/child/ConfettiEffect";
 import { shuffle, type PickCard } from "@/lib/mini-game";
@@ -68,21 +69,23 @@ export function PuzzleGame({ pool, onDone }: Props) {
 
   return (
     <div
-      className="flex-1 flex flex-col items-center justify-center px-6 text-center py-8 -mb-28 md:-mb-10 pb-28 md:pb-10"
-      style={{ background: "linear-gradient(135deg, #F0FAF8 0%, #FFF5EE 50%, #EDE9FE 100%)" }}
+      className="flex-1 flex flex-col items-center justify-center px-6 text-center py-8 -mb-28 md:-mb-10 pb-28 md:pb-10 bg-apricot-soft"
     >
       <ConfettiEffect trigger={confetti} />
 
       <div className="animate-float mb-1">
-        <SoriMascot size={72} variant="full" animated />
+        {/* 완성 순간 소리새가 콩콩 뛰며 축하 */}
+        <div className={solved ? "buddy-hop" : ""} style={{ transformOrigin: "bottom center" }}>
+          <SoriMascot size={72} variant="full" animated />
+        </div>
       </div>
-      <h2 className="text-xl font-black text-ink mb-1">그림 조각을 맞춰봐요 🧩</h2>
-      <p className="text-sm text-ink-muted mb-5">두 조각을 톡톡 눌러 바꿔요</p>
+      <h2 className="text-3xl font-extrabold text-ink mb-1">그림 조각을 맞춰 봐요</h2>
+      <p className="text-lg text-ink-muted mb-5">두 조각을 톡톡 눌러 바꿔요</p>
 
       {/* 퍼즐 보드 */}
       <div
-        className={`relative rounded-3xl overflow-hidden shadow-lg ${solved ? "wordimg-pop" : ""}`}
-        style={{ width: BOARD, height: BOARD, backgroundColor: "#fff" }}
+        className={`relative rounded-[var(--radius-xl)] overflow-hidden border border-line bg-surface-raised ${solved ? "wordimg-pop" : ""}`}
+        style={{ width: BOARD, height: BOARD }}
       >
         <div className="grid grid-cols-2 grid-rows-2 w-full h-full" style={{ gap: solved ? 0 : 3 }}>
           {tiles.map((piece, slot) => (
@@ -91,16 +94,16 @@ export function PuzzleGame({ pool, onDone }: Props) {
               type="button"
               onClick={() => handleTap(slot)}
               disabled={solved}
-              className="transition-all active:scale-95"
+              className="transition-all active:scale-[0.98]"
               style={{
                 width: TILE,
                 height: TILE,
                 backgroundImage: `url(${src})`,
                 backgroundSize: "200% 200%",
                 backgroundPosition: POS[piece],
-                outline: selected === slot ? "3px solid #FFB38A" : "none",
+                outline: selected === slot ? "3px solid var(--apricot-strong)" : "none",
                 outlineOffset: -3,
-                borderRadius: solved ? 0 : 8,
+                borderRadius: solved ? 0 : "var(--radius-sm)",
               }}
               aria-label={`조각 ${slot + 1}`}
             />
@@ -109,12 +112,22 @@ export function PuzzleGame({ pool, onDone }: Props) {
       </div>
 
       {/* 완성 시 단어 공개 */}
-      <div className="h-8 mt-3">
-        {solved && <span className="font-black text-leaf text-xl animate-bounce-in">{card.word} 완성! 🎉</span>}
+      <div className="h-10 mt-3 flex items-center justify-center">
+        {solved && (
+          <span className="inline-flex items-center gap-1.5 font-extrabold text-leaf text-2xl">
+            <Check className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+            {card.word} 완성!
+          </span>
+        )}
       </div>
 
-      <button type="button" onClick={onDone} className="mt-4 text-xs text-ink-muted underline underline-offset-2">
-        건너뛰기 →
+      <button
+        type="button"
+        onClick={onDone}
+        className="mt-4 inline-flex items-center gap-1 min-h-11 px-3 text-sm text-ink-muted underline underline-offset-2"
+      >
+        건너뛰기
+        <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden />
       </button>
     </div>
   );

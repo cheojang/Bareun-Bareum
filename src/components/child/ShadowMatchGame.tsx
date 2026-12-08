@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import { WordImage } from "@/components/ui/WordImage";
 import { SoriMascot } from "@/components/ui/SoriMascot";
 import { ConfettiEffect } from "@/components/child/ConfettiEffect";
@@ -11,7 +12,7 @@ import { buildRounds, type PickCard } from "@/lib/mini-game";
  *
  * 위에 검은 실루엣(그림자) 하나를 보여주고, 아래 그림 카드 중 같은 모양을 탭.
  * - 정답: 그림자가 컬러로 변신 + 컨페티 + 단어 공개 → 다음 라운드 / 완료
- * - 오답: 빨강 흔들림(재시도)
+ * - 오답: 살구색 "다시 해 봐요" 표시(재시도)
  */
 
 interface Props {
@@ -54,8 +55,7 @@ export function ShadowMatchGame({ pool, onDone, rounds = 2 }: Props) {
 
   return (
     <div
-      className="flex-1 flex flex-col items-center justify-center px-6 text-center py-8 -mb-28 md:-mb-10 pb-28 md:pb-10"
-      style={{ background: "linear-gradient(135deg, #EDE9FE 0%, #F0FAF8 50%, #FFF5EE 100%)" }}
+      className="flex-1 flex flex-col items-center justify-center px-6 text-center py-8 -mb-28 md:-mb-10 pb-28 md:pb-10 bg-sky-soft"
     >
       <ConfettiEffect trigger={confetti} />
 
@@ -64,29 +64,35 @@ export function ShadowMatchGame({ pool, onDone, rounds = 2 }: Props) {
         {roundList.map((_, i) => (
           <div
             key={i}
-            className="rounded-full transition-all"
-            style={{
-              width: i === roundIdx ? 20 : 10,
-              height: 10,
-              backgroundColor:
-                i < roundIdx || (i === roundIdx && solved) ? "#7EDFD0" : i === roundIdx ? "#C4B5FD" : "rgba(255,255,255,0.6)",
-            }}
+            className={`h-2.5 rounded-full transition-all ${i === roundIdx ? "w-5" : "w-2.5"} ${
+              i < roundIdx || (i === roundIdx && solved)
+                ? "bg-leaf"
+                : i === roundIdx
+                ? "bg-apricot"
+                : "bg-surface-raised border border-line"
+            }`}
           />
         ))}
       </div>
 
       <div className="animate-float mb-1">
-        <SoriMascot size={72} variant="full" animated />
+        {/* 정답 순간 소리새가 콩콩 뛰며 축하 */}
+        <div className={solved ? "buddy-hop" : ""} style={{ transformOrigin: "bottom center" }}>
+          <SoriMascot size={72} variant="full" animated />
+        </div>
       </div>
-      <h2 className="text-xl font-black text-ink mb-1">그림자는 누구일까요? 🌗</h2>
-      <p className="text-sm text-ink-muted mb-4">같은 모양을 찾아봐요</p>
+      <h2 className="text-3xl font-extrabold text-ink mb-1">그림자는 누구일까요?</h2>
+      <p className="text-lg text-ink-muted mb-4">같은 모양을 찾아 봐요</p>
 
       {/* 정답 실루엣(그림자) — 맞히면 컬러로 변신 */}
-      <div className="bg-white rounded-3xl p-6 mb-6 shadow-inner">
+      <div className="bg-surface-raised border border-line rounded-[var(--radius-xl)] p-6 mb-6">
         {solved ? (
           <div className="wordimg-pop flex flex-col items-center">
             <WordImage word={round.target.word} imageSlug={round.target.imageSlug} size="xl" />
-            <span className="mt-1 font-black text-leaf text-lg animate-bounce-in">{round.target.word}</span>
+            <span className="mt-1 inline-flex items-center gap-1 font-extrabold text-leaf text-lg">
+              <Check className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+              {round.target.word}
+            </span>
           </div>
         ) : (
           <WordImage word={round.target.word} imageSlug={round.target.imageSlug} size="xl" silhouette />
@@ -104,20 +110,37 @@ export function ShadowMatchGame({ pool, onDone, rounds = 2 }: Props) {
               type="button"
               onClick={() => handlePick(card)}
               disabled={solved}
-              className={`relative bg-white/90 rounded-3xl p-3 flex items-center justify-center shadow-md transition-all active:scale-95 ${isWrong ? "buddy-wobble" : ""}`}
+              className={`relative min-h-14 rounded-[var(--radius-lg)] border-[3px] p-3 flex items-center justify-center transition-all active:scale-[0.98] ${
+                solved && isTarget
+                  ? "border-leaf bg-leaf-soft"
+                  : isWrong
+                  ? "border-apricot-strong bg-apricot-soft"
+                  : "border-line bg-surface-raised"
+              }`}
               style={{
-                border: `3px solid ${solved && isTarget ? "#7EDFD0" : isWrong ? "#F9A8D4" : "#F0E8E0"}`,
                 opacity: solved && !isTarget ? 0.4 : 1,
               }}
             >
               <WordImage word={card.word} imageSlug={card.imageSlug} size="lg" />
+              {/* 오답 — 혼내지 않고 다시 해 보자고 알려 줌 */}
+              {isWrong && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-apricot-strong bg-apricot-soft px-2 py-0.5 text-xs font-bold text-apricot-strong">
+                  <RotateCcw className="w-4 h-4" strokeWidth={1.75} aria-hidden />
+                  다시 해 봐요
+                </span>
+              )}
             </button>
           );
         })}
       </div>
 
-      <button type="button" onClick={onDone} className="mt-7 text-xs text-ink-muted underline underline-offset-2">
-        건너뛰기 →
+      <button
+        type="button"
+        onClick={onDone}
+        className="mt-7 inline-flex items-center gap-1 min-h-11 px-3 text-sm text-ink-muted underline underline-offset-2"
+      >
+        건너뛰기
+        <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden />
       </button>
     </div>
   );

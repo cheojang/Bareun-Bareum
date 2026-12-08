@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-const COLORS = ["#FFB38A", "#7EDFD0", "#C4B5FD", "#FDE68A", "#FCA5A5"];
+// 디자인 시스템 토큰 색만 사용 (살구·하늘·해·잎)
+const COLORS = ["var(--apricot)", "var(--sky)", "var(--sun)", "var(--leaf)"];
 
 /**
  * 끊김 없는 1회성 폭죽 효과 (CSS 기반)

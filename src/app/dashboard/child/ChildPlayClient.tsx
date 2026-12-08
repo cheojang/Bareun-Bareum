@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowLeft, ArrowRight, Check, House, Star } from "lucide-react";
 import { ConfettiEffect } from "@/components/child/ConfettiEffect";
 import { MascotCharacter } from "@/components/child/MascotCharacter";
 import { WordImage } from "@/components/ui/WordImage";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 import Link from "next/link";
 
 interface PlayWord {
@@ -49,12 +51,18 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
   if (!currentWord) {
     return (
       <div className="child-mode min-h-dvh flex flex-col items-center justify-center text-center px-6">
-        <div className="text-8xl mb-6 animate-bounce-in">🎉</div>
-        <h2 className="text-4xl font-black text-ink mb-3">와! 다 했어요!</h2>
-        <p className="text-xl text-ink-muted mb-8">{score}개 잘했어요!</p>
+        <div className="mb-6 animate-bounce-in">
+          <SoriMascot size={120} variant="full" animated />
+        </div>
+        <h2 className="text-3xl font-extrabold text-ink mb-3">와! 다 했어요!</h2>
+        <p className="flex items-center justify-center gap-2 text-xl font-bold text-ink-muted mb-8">
+          <Star className="w-6 h-6 text-sun fill-sun" strokeWidth={1.75} aria-hidden />
+          {score}개 잘했어요!
+        </p>
         <Link href="/dashboard">
-          <button className="bubble-btn bg-apricot text-on-apricot px-10 py-5 text-xl font-black rounded-full">
-            홈으로 가기 🏠
+          <button className="bubble-btn inline-flex items-center justify-center gap-2 bg-apricot text-on-apricot min-h-16 px-10 text-xl font-bold rounded-[var(--radius-md)]">
+            <House className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+            홈으로 가기
           </button>
         </Link>
       </div>
@@ -68,13 +76,20 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
       {/* Header */}
       <div className="flex items-center justify-between px-6 pt-6 pb-2">
         <Link href="/dashboard">
-          <button className="w-10 h-10 rounded-full bg-white/80 flex items-center justify-center text-xl shadow-md">
-            ←
+          <button
+            aria-label="홈으로"
+            className="bubble-btn w-14 h-14 rounded-[var(--radius-md)] bg-surface-raised border border-line text-ink flex items-center justify-center"
+          >
+            <ArrowLeft className="w-6 h-6" strokeWidth={1.75} aria-hidden />
           </button>
         </Link>
-        <MascotCharacter level={mascotLevel} />
-        <div className="bg-white/80 rounded-full px-4 py-2 font-black text-apricot-strong text-lg">
-          ⭐ {score}
+        {/* 정답 순간 소리새가 콩콩 뛰며 축하 */}
+        <div className={showSuccess ? "buddy-hop" : ""} style={{ transformOrigin: "bottom center" }}>
+          <MascotCharacter level={mascotLevel} />
+        </div>
+        <div className="flex items-center gap-1.5 bg-surface-raised border border-line rounded-full px-4 py-2 font-extrabold text-ink text-lg">
+          <Star className="w-5 h-5 text-sun fill-sun" strokeWidth={1.75} aria-hidden />
+          {score}
         </div>
       </div>
 
@@ -88,7 +103,7 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
                 ? "w-3 h-3 bg-apricot"
                 : i === currentIndex
                 ? "w-5 h-3 bg-apricot"
-                : "w-3 h-3 bg-white/50"
+                : "w-3 h-3 bg-surface-raised border border-line"
             }`}
           />
         ))}
@@ -97,21 +112,18 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
       {/* Word card */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 pb-6">
         {showSuccess ? (
-          <div className="animate-bounce-in text-center">
-            <div className="text-9xl mb-4">🌟</div>
-            <p className="text-4xl font-black text-ink">잘했어요!</p>
+          <div className="animate-bounce-in flex flex-col items-center text-center">
+            <Star className="w-32 h-32 mb-4 text-sun fill-sun" strokeWidth={1.75} aria-hidden />
+            <p className="text-3xl font-extrabold text-ink">잘했어요!</p>
           </div>
         ) : (
           <div className="w-full max-w-xs">
             {/* Big word card */}
-            <div
-              className="bubble-card bg-white/90 p-8 text-center mb-6"
-              style={{ borderRadius: "32px" }}
-            >
+            <div className="bg-surface-raised border border-line rounded-[var(--radius-xl)] p-8 text-center mb-6">
               <div className="flex justify-center mb-4">
                 <WordImage word={currentWord.word} imageSlug={currentWord.imageSlug} size="xl" />
               </div>
-              <div className="text-5xl font-black text-ink mb-2">
+              <div className="text-5xl font-extrabold text-ink mb-2">
                 {currentWord.word}
               </div>
               <p className="text-base text-ink-muted leading-relaxed">
@@ -123,15 +135,17 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
             <div className="flex flex-col gap-3">
               <button
                 onClick={handleCorrect}
-                className="bubble-btn bg-apricot text-on-apricot w-full py-5 text-2xl font-black rounded-full"
+                className="bubble-btn flex items-center justify-center gap-2 bg-apricot text-on-apricot w-full min-h-16 text-2xl font-bold rounded-[var(--radius-md)]"
               >
-                ⭕ 맞아요!
+                <Check className="w-6 h-6" strokeWidth={1.75} aria-hidden />
+                맞아요!
               </button>
               <button
                 onClick={handleSkip}
-                className="bubble-btn bg-white/80 text-ink-muted w-full py-4 text-lg font-bold rounded-full border-2 border-line"
+                className="bubble-btn flex items-center justify-center gap-2 bg-surface-raised text-ink w-full min-h-14 text-lg font-bold rounded-[var(--radius-md)] border border-line-strong"
               >
-                다음 →
+                다음
+                <ArrowRight className="w-5 h-5" strokeWidth={1.75} aria-hidden />
               </button>
             </div>
           </div>
@@ -140,8 +154,8 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
 
       {/* Child name tag */}
       <div className="text-center pb-6">
-        <span className="bg-white/60 rounded-full px-4 py-2 text-sm text-ink-muted font-semibold">
-          {childName} 연습 중 🎵
+        <span className="bg-surface-raised border border-line rounded-full px-4 py-2 text-sm text-ink-muted font-semibold">
+          {childName} 연습 중
         </span>
       </div>
     </div>
