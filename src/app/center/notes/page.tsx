@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Check, CircleAlert } from "lucide-react";
+import { BubbleButton } from "@/components/ui/BubbleButton";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 type ChildOption = { id: string; name: string };
 type NoteItem = {
@@ -14,7 +17,7 @@ type NoteItem = {
 };
 
 const PERFORMANCE_COLOR = (p: number) =>
-  p >= 80 ? "text-teal-600" : p >= 60 ? "text-yellow-600" : "text-red-500";
+  p >= 80 ? "text-leaf" : p >= 60 ? "text-apricot-strong" : "text-danger";
 
 export default function TherapistNotesPage() {
   const [children, setChildren] = useState<ChildOption[]>([]);
@@ -72,7 +75,7 @@ export default function TherapistNotesPage() {
     });
     const data = await res.json();
     if (res.ok) {
-      setMsg("일지 저장 완료!");
+      setMsg("일지 저장 완료");
       setPhonemes(""); setMemo(""); setPerformance("75"); setVisible(true);
       setNotes((prev) => [data, ...prev]);
     } else {
@@ -112,7 +115,7 @@ export default function TherapistNotesPage() {
         <select
           value={selectedChildId}
           onChange={(e) => setSelectedChildId(e.target.value)}
-          className="w-full rounded-xl border border-line px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40 font-semibold text-ink"
+          className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] font-semibold text-ink"
         >
           {children.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
@@ -121,24 +124,21 @@ export default function TherapistNotesPage() {
       )}
 
       {/* 일지 작성 폼 */}
-      <div
-        className="rounded-2xl p-4 space-y-3"
-        style={{ background: "#FFF5EE", border: "1.5px solid #FFE4D8" }}
-      >
+      <div className="rounded-[var(--radius-lg)] p-5 space-y-3 bg-surface-sunken">
         <p className="font-bold text-ink text-sm">새 일지 작성</p>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-xs text-ink-muted font-semibold block mb-1">세션 날짜</label>
+            <label className="text-sm text-ink-muted font-semibold block mb-1.5">세션 날짜</label>
             <input
               type="date"
               value={sessionDate}
               onChange={(e) => setSessionDate(e.target.value)}
-              className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
+              className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink"
             />
           </div>
           <div>
-            <label className="text-xs text-ink-muted font-semibold block mb-1">
+            <label className="text-sm text-ink-muted font-semibold block mb-1.5">
               수행도 (0~100)
             </label>
             <input
@@ -147,13 +147,13 @@ export default function TherapistNotesPage() {
               min="0"
               max="100"
               onChange={(e) => setPerformance(e.target.value)}
-              className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
+              className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink"
             />
           </div>
         </div>
 
         <div>
-          <label className="text-xs text-ink-muted font-semibold block mb-1">
+          <label className="text-sm text-ink-muted font-semibold block mb-1.5">
             목표 음소 (쉼표/공백 구분)
           </label>
           <input
@@ -161,41 +161,47 @@ export default function TherapistNotesPage() {
             value={phonemes}
             onChange={(e) => setPhonemes(e.target.value)}
             placeholder="예: ㅅ, ㄹ"
-            className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
+            className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink"
           />
         </div>
 
         <div>
-          <label className="text-xs text-ink-muted font-semibold block mb-1">메모</label>
+          <label className="text-sm text-ink-muted font-semibold block mb-1.5">메모</label>
           <textarea
             value={memo}
             onChange={(e) => setMemo(e.target.value)}
             placeholder="이번 세션 내용, 아이 반응, 다음 목표 등을 기록하세요"
             rows={4}
-            className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40 resize-none"
+            className="w-full px-4 py-3 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink resize-none"
           />
         </div>
 
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className="flex items-center gap-2 min-h-11 cursor-pointer">
           <input
             type="checkbox"
             checked={visible}
             onChange={(e) => setVisible(e.target.checked)}
-            className="w-4 h-4 rounded accent-[#FFB38A]"
+            className="w-5 h-5 rounded accent-apricot"
           />
-          <span className="text-xs font-semibold text-ink">부모에게 공개</span>
+          <span className="text-sm font-semibold text-ink">부모에게 공개</span>
         </label>
 
-        <button
+        <BubbleButton
           onClick={submitNote}
           disabled={submitting}
-          className="w-full rounded-xl bg-apricot text-on-apricot font-bold py-2.5 text-sm disabled:opacity-50"
+          size="lg"
+          className="w-full"
         >
           {submitting ? "저장 중..." : "일지 저장하기"}
-        </button>
+        </BubbleButton>
 
         {msg && (
-          <p className={`text-xs font-semibold text-center ${msg.includes("완료") ? "text-green-600" : "text-red-500"}`}>
+          <p className={`flex items-center justify-center gap-1.5 text-xs font-semibold text-center ${msg.includes("완료") ? "text-leaf" : "text-danger"}`}>
+            {msg.includes("완료") ? (
+              <Check className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            ) : (
+              <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            )}
             {msg}
           </p>
         )}
@@ -207,8 +213,8 @@ export default function TherapistNotesPage() {
         {loading ? (
           <p className="text-sm text-ink-muted text-center py-6">불러오는 중...</p>
         ) : notes.length === 0 ? (
-          <div className="text-center py-10">
-            <p className="text-3xl mb-2">📓</p>
+          <div className="grid grid-cols-[72px_1fr] gap-4 items-center p-5 border border-dashed border-line-strong rounded-[var(--radius-lg)]">
+            <SoriMascot size={72} />
             <p className="text-sm text-ink-muted">작성된 일지가 없습니다</p>
           </div>
         ) : (
@@ -216,8 +222,7 @@ export default function TherapistNotesPage() {
             {notes.map((note) => (
               <div
                 key={note.id}
-                className="rounded-2xl p-4 space-y-2"
-                style={{ background: "white", border: "1.5px solid #F0E8E0" }}
+                className="rounded-[var(--radius-lg)] p-4 space-y-2 bg-surface-raised border border-line"
               >
                 <div className="flex items-center justify-between">
                   <p className="font-bold text-ink text-sm">
@@ -226,15 +231,15 @@ export default function TherapistNotesPage() {
                     })}
                   </p>
                   <div className="flex items-center gap-2">
-                    <span className={`text-sm font-black ${PERFORMANCE_COLOR(note.performance)}`}>
+                    <span className={`text-sm font-bold ${PERFORMANCE_COLOR(note.performance)}`}>
                       {note.performance}점
                     </span>
                     <button
                       onClick={() => toggleVisibility(note.id, note.isVisibleToParent)}
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      className={`text-xs font-bold px-2.5 py-0.5 rounded-full transition-colors ${
                         note.isVisibleToParent
-                          ? "bg-teal-100 text-teal-700"
-                          : "bg-gray-100 text-gray-500"
+                          ? "bg-leaf-soft text-leaf"
+                          : "bg-surface-sunken text-ink-muted"
                       }`}
                     >
                       {note.isVisibleToParent ? "부모공개" : "비공개"}
@@ -246,7 +251,7 @@ export default function TherapistNotesPage() {
                   {note.targetPhonemes.map((p) => (
                     <span
                       key={p}
-                      className="text-xs bg-apricot-soft text-apricot-strong font-bold px-2 py-0.5 rounded-full"
+                      className="text-xs bg-sky-soft text-sky-strong font-bold px-2.5 py-0.5 rounded-full"
                     >
                       {p}
                     </span>
@@ -258,7 +263,7 @@ export default function TherapistNotesPage() {
                 <div className="flex justify-end">
                   <button
                     onClick={() => deleteNote(note.id)}
-                    className="text-xs text-ink-subtle hover:text-red-400 font-semibold"
+                    className="h-9 px-2 rounded-[var(--radius-sm)] text-xs font-semibold text-ink-muted hover:text-danger hover:bg-danger-soft transition-colors"
                   >
                     삭제
                   </button>

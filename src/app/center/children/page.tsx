@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BookOpen, Check, CircleAlert, ClipboardList } from "lucide-react";
+import { BubbleButton } from "@/components/ui/BubbleButton";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 type WeakPhoneme = { phoneme: string; level: string; errorRate: number };
 type ChildItem = {
@@ -16,10 +19,10 @@ type ChildItem = {
 };
 
 const LEVEL_COLOR: Record<string, string> = {
-  집중교정필요: "bg-red-100 text-red-600",
-  꾸준한연습필요: "bg-yellow-100 text-yellow-700",
-  관찰중: "bg-green-100 text-green-700",
-  정상범위: "bg-teal-100 text-teal-700",
+  집중교정필요: "bg-danger-soft text-danger",
+  꾸준한연습필요: "bg-apricot-soft text-apricot-strong",
+  관찰중: "bg-sky-soft text-sky-strong",
+  정상범위: "bg-leaf-soft text-leaf",
 };
 
 export default function TherapistChildrenPage() {
@@ -52,7 +55,7 @@ export default function TherapistChildrenPage() {
     });
     const data = await res.json();
     if (res.ok) {
-      setMsg("담당 배정 완료!");
+      setMsg("담당 배정 완료");
       setChildIdInput("");
       load();
     } else {
@@ -87,10 +90,7 @@ export default function TherapistChildrenPage() {
       </div>
 
       {/* 아이 배정 섹션 */}
-      <div
-        className="rounded-2xl p-4 space-y-3"
-        style={{ background: "#FFF5EE", border: "1.5px solid #FFE4D8" }}
-      >
+      <div className="rounded-[var(--radius-lg)] p-5 space-y-3 bg-surface-sunken">
         <p className="font-bold text-ink text-sm">새 아이 담당 배정</p>
         <p className="text-xs text-ink-muted">
           센터에 등록된 아이의 ID를 입력하세요. (아이 ID는 부모 앱 설정에서 확인)
@@ -101,18 +101,23 @@ export default function TherapistChildrenPage() {
             value={childIdInput}
             onChange={(e) => setChildIdInput(e.target.value)}
             placeholder="아이 ID 입력..."
-            className="flex-1 rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
+            className="flex-1 min-w-0 h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink"
           />
-          <button
+          <BubbleButton
             onClick={assignChild}
             disabled={assigning}
-            className="rounded-xl bg-apricot text-on-apricot font-bold px-4 py-2 text-sm disabled:opacity-50"
+            size="lg"
           >
             배정
-          </button>
+          </BubbleButton>
         </div>
         {msg && (
-          <p className={`text-xs font-semibold ${msg.includes("완료") ? "text-green-600" : "text-red-500"}`}>
+          <p className={`flex items-center gap-1.5 text-xs font-semibold ${msg.includes("완료") ? "text-leaf" : "text-danger"}`}>
+            {msg.includes("완료") ? (
+              <Check className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            ) : (
+              <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            )}
             {msg}
           </p>
         )}
@@ -120,18 +125,19 @@ export default function TherapistChildrenPage() {
 
       {/* 아이 목록 */}
       {children.length === 0 ? (
-        <div className="text-center py-16">
-          <p className="text-4xl mb-3">👦</p>
-          <p className="font-bold text-ink">담당 아이가 없습니다</p>
-          <p className="text-sm text-ink-muted mt-1">위에서 아이를 배정해주세요</p>
+        <div className="grid grid-cols-[72px_1fr] gap-4 items-center p-5 border border-dashed border-line-strong rounded-[var(--radius-lg)]">
+          <SoriMascot size={72} />
+          <div>
+            <p className="text-base font-bold text-ink">담당 아이가 없습니다</p>
+            <p className="text-sm text-ink-muted mt-1">위에서 아이를 배정해주세요</p>
+          </div>
         </div>
       ) : (
         <div className="space-y-4">
           {children.map((child) => (
             <div
               key={child.id}
-              className="rounded-2xl p-4 space-y-3"
-              style={{ background: "white", border: "1.5px solid #F0E8E0" }}
+              className="rounded-[var(--radius-lg)] p-4 space-y-3 bg-surface-raised border border-line"
             >
               {/* 헤더 */}
               <div className="flex items-start justify-between">
@@ -143,7 +149,7 @@ export default function TherapistChildrenPage() {
                 </div>
                 <button
                   onClick={() => unassign(child.id, child.name)}
-                  className="text-xs text-ink-subtle hover:text-red-400 font-semibold"
+                  className="shrink-0 h-9 px-2 rounded-[var(--radius-sm)] text-xs font-semibold text-ink-muted hover:text-danger hover:bg-danger-soft transition-colors"
                 >
                   담당 해제
                 </button>
@@ -157,7 +163,7 @@ export default function TherapistChildrenPage() {
                     {child.weakPhonemes.map((w) => (
                       <span
                         key={w.phoneme}
-                        className={`text-xs font-bold px-2 py-0.5 rounded-full ${LEVEL_COLOR[w.level] ?? "bg-gray-100 text-gray-600"}`}
+                        className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${LEVEL_COLOR[w.level] ?? "bg-surface-sunken text-ink-muted"}`}
                       >
                         {w.phoneme} {w.errorRate}%
                       </span>
@@ -167,10 +173,10 @@ export default function TherapistChildrenPage() {
               )}
 
               {/* 메타 정보 */}
-              <div className="flex gap-4 text-xs text-ink-muted">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
                 {child.lastSession && (
                   <div className="flex items-center gap-1">
-                    <span>📓</span>
+                    <BookOpen className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden />
                     <span>
                       최근 세션: {new Date(child.lastSession.date).toLocaleDateString("ko-KR", { month: "short", day: "numeric" })}
                       {" "}({child.lastSession.performance}점)
@@ -179,7 +185,7 @@ export default function TherapistChildrenPage() {
                 )}
                 {child.pendingHomework && (
                   <div className="flex items-center gap-1">
-                    <span>📋</span>
+                    <ClipboardList className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden />
                     <span>
                       숙제 마감: {new Date(child.pendingHomework.dueDate).toLocaleDateString("ko-KR", { month: "short", day: "numeric" })}
                     </span>

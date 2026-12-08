@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Check, CircleAlert } from "lucide-react";
+import { BubbleButton } from "@/components/ui/BubbleButton";
+import { SoriMascot } from "@/components/ui/SoriMascot";
 
 type ChildOption = { id: string; name: string };
 type HomeworkItem = {
@@ -69,7 +72,7 @@ export default function TherapistHomeworkPage() {
     });
     const data = await res.json();
     if (res.ok) {
-      setMsg("숙제 배정 완료!");
+      setMsg("숙제 배정 완료");
       setWords(""); setPhoneme(""); setDesc(""); setDueDate("");
       // 목록 새로고침
       fetch(`/api/center/homework?childId=${selectedChildId}`)
@@ -105,7 +108,7 @@ export default function TherapistHomeworkPage() {
         <select
           value={selectedChildId}
           onChange={(e) => setSelectedChildId(e.target.value)}
-          className="w-full rounded-xl border border-line px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40 font-semibold text-ink"
+          className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] font-semibold text-ink"
         >
           {children.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
@@ -114,14 +117,11 @@ export default function TherapistHomeworkPage() {
       )}
 
       {/* 새 숙제 폼 */}
-      <div
-        className="rounded-2xl p-4 space-y-3"
-        style={{ background: "#FFF5EE", border: "1.5px solid #FFE4D8" }}
-      >
+      <div className="rounded-[var(--radius-lg)] p-5 space-y-3 bg-surface-sunken">
         <p className="font-bold text-ink text-sm">새 숙제 배정</p>
 
         <div>
-          <label className="text-xs text-ink-muted font-semibold block mb-1">
+          <label className="text-sm text-ink-muted font-semibold block mb-1.5">
             연습 단어 (쉼표 또는 공백으로 구분)
           </label>
           <input
@@ -129,13 +129,13 @@ export default function TherapistHomeworkPage() {
             value={words}
             onChange={(e) => setWords(e.target.value)}
             placeholder="예: 사과, 수박, 사자"
-            className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
+            className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-xs text-ink-muted font-semibold block mb-1">
+            <label className="text-sm text-ink-muted font-semibold block mb-1.5">
               목표 음소 (선택)
             </label>
             <input
@@ -143,11 +143,11 @@ export default function TherapistHomeworkPage() {
               value={phoneme}
               onChange={(e) => setPhoneme(e.target.value)}
               placeholder="예: ㅅ"
-              className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
+              className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink"
             />
           </div>
           <div>
-            <label className="text-xs text-ink-muted font-semibold block mb-1">
+            <label className="text-sm text-ink-muted font-semibold block mb-1.5">
               마감일
             </label>
             <input
@@ -155,13 +155,13 @@ export default function TherapistHomeworkPage() {
               value={dueDate}
               min={todayStr}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40"
+              className="w-full h-[52px] px-4 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink"
             />
           </div>
         </div>
 
         <div>
-          <label className="text-xs text-ink-muted font-semibold block mb-1">
+          <label className="text-sm text-ink-muted font-semibold block mb-1.5">
             메모 (선택)
           </label>
           <textarea
@@ -169,20 +169,26 @@ export default function TherapistHomeworkPage() {
             onChange={(e) => setDesc(e.target.value)}
             placeholder="숙제 설명이나 주의사항을 입력하세요"
             rows={2}
-            className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40 resize-none"
+            className="w-full px-4 py-3 text-[17px] border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] text-ink resize-none"
           />
         </div>
 
-        <button
+        <BubbleButton
           onClick={submitHomework}
           disabled={submitting}
-          className="w-full rounded-xl bg-apricot text-on-apricot font-bold py-2.5 text-sm disabled:opacity-50"
+          size="lg"
+          className="w-full"
         >
           {submitting ? "배정 중..." : "숙제 배정하기"}
-        </button>
+        </BubbleButton>
 
         {msg && (
-          <p className={`text-xs font-semibold text-center ${msg.includes("완료") ? "text-green-600" : "text-red-500"}`}>
+          <p className={`flex items-center justify-center gap-1.5 text-xs font-semibold text-center ${msg.includes("완료") ? "text-leaf" : "text-danger"}`}>
+            {msg.includes("완료") ? (
+              <Check className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            ) : (
+              <CircleAlert className="w-4 h-4 flex-shrink-0" strokeWidth={1.75} aria-hidden />
+            )}
             {msg}
           </p>
         )}
@@ -194,8 +200,8 @@ export default function TherapistHomeworkPage() {
         {loading ? (
           <p className="text-sm text-ink-muted text-center py-6">불러오는 중...</p>
         ) : homeworks.length === 0 ? (
-          <div className="text-center py-10">
-            <p className="text-3xl mb-2">📋</p>
+          <div className="grid grid-cols-[72px_1fr] gap-4 items-center p-5 border border-dashed border-line-strong rounded-[var(--radius-lg)]">
+            <SoriMascot size={72} />
             <p className="text-sm text-ink-muted">배정된 숙제가 없습니다</p>
           </div>
         ) : (
@@ -206,26 +212,24 @@ export default function TherapistHomeworkPage() {
               return (
                 <div
                   key={hw.id}
-                  className="rounded-2xl p-4"
-                  style={{
-                    background: isDone ? "#F0FAF8" : "white",
-                    border: `1.5px solid ${isOverdue ? "#FCA5A5" : "#F0E8E0"}`,
-                  }}
+                  className={`rounded-[var(--radius-lg)] p-4 border ${isDone ? "bg-leaf-soft" : "bg-surface-raised"} ${
+                    isOverdue ? "border-danger" : isDone ? "border-transparent" : "border-line"
+                  }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 space-y-1.5">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span
-                          className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                            isDone ? "bg-teal-100 text-teal-700" :
-                            isOverdue ? "bg-red-100 text-red-600" :
+                          className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                            isDone ? "bg-surface-raised text-leaf" :
+                            isOverdue ? "bg-danger-soft text-danger" :
                             "bg-apricot-soft text-apricot-strong"
                           }`}
                         >
                           {isDone ? "완료" : isOverdue ? "기한 초과" : "진행 중"}
                         </span>
                         {hw.targetPhoneme && (
-                          <span className="text-xs bg-surface-sunken text-ink font-bold px-2 py-0.5 rounded-full">
+                          <span className="text-xs bg-sky-soft text-sky-strong font-bold px-2.5 py-0.5 rounded-full">
                             목표: {hw.targetPhoneme}
                           </span>
                         )}
@@ -243,7 +247,7 @@ export default function TherapistHomeworkPage() {
                     {!isDone && (
                       <button
                         onClick={() => deleteHomework(hw.id)}
-                        className="text-xs text-ink-subtle hover:text-red-400 font-semibold shrink-0"
+                        className="shrink-0 h-9 px-2 rounded-[var(--radius-sm)] text-xs font-semibold text-ink-muted hover:text-danger hover:bg-danger-soft transition-colors"
                       >
                         삭제
                       </button>
