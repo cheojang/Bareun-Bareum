@@ -175,8 +175,9 @@ body {
 }
 
 /* ===== Child play mode ===== */
+/* 아이 모드: 그라데이션 대신 넓은 단색 면(그림책) */
 .child-mode {
-  background: linear-gradient(135deg, #FFF5EE 0%, #F0FAF8 50%, #EDE9FE 100%);
+  background: var(--sky-soft);
   min-height: 100dvh;
 }
 

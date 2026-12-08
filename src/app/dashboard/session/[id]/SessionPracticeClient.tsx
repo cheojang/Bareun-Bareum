@@ -540,9 +540,9 @@ export function SessionPracticeClient({
                 {result.errors.map((err: PhonemeError, i: number) => (
                   <div key={i} className="flex items-center gap-3 p-3 bg-apricot-soft rounded-[var(--radius-lg)]">
                     <div className="flex gap-1">
-                      <PastelBadge color="pink">{err.targetPhoneme}</PastelBadge>
+                      <PastelBadge color="lavender">{err.targetPhoneme}</PastelBadge>
                       <span className="text-ink-muted">→</span>
-                      <PastelBadge color="lavender">{err.heardPhoneme}</PastelBadge>
+                      <PastelBadge color="peach">{err.heardPhoneme}</PastelBadge>
                     </div>
                     <div className="flex-1 text-xs text-ink-muted">
                       {err.articulationPlace} · {err.articulationManner}
@@ -613,9 +613,9 @@ export function SessionPracticeClient({
                 {result.errors.map((err: PhonemeError, i: number) => (
                   <div key={i} className="flex items-center gap-3 p-3 bg-apricot-soft rounded-[var(--radius-lg)]">
                     <div className="flex gap-1">
-                      <PastelBadge color="pink">{err.targetPhoneme}</PastelBadge>
+                      <PastelBadge color="lavender">{err.targetPhoneme}</PastelBadge>
                       <span className="text-ink-muted">→</span>
-                      <PastelBadge color="lavender">{err.heardPhoneme}</PastelBadge>
+                      <PastelBadge color="peach">{err.heardPhoneme}</PastelBadge>
                     </div>
                     <div className="flex-1 text-xs text-ink-muted">
                       {err.articulationPlace} · {err.articulationManner}

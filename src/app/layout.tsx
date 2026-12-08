@@ -21,7 +21,7 @@ export const viewport: Viewport = {
   // viewportFit: cover → 노치/상태바 영역까지 콘텐츠 확장 + env(safe-area-inset) 사용 가능
   viewportFit: "cover",
   // 상단 시스템 바를 앱 배경(크림색)과 동일하게 → 홈 화면 실행 시 튀는 주황색 띠 제거
-  themeColor: "#FDFAF5",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({

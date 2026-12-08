@@ -332,14 +332,14 @@ export function ReviewClient({ childId, childName, childImage, mascotLevel, sequ
                     <div className="flex items-center justify-center gap-3">
                       <div className="text-center min-w-0">
                         <p className="text-xs text-ink-muted mb-0.5">아이 발음</p>
-                        <p className="font-bold text-danger whitespace-nowrap" style={{ fontSize: left }}>
+                        <p className="font-bold text-apricot-strong whitespace-nowrap" style={{ fontSize: left }}>
                           {childPron}
                         </p>
                       </div>
                       <span className="text-2xl text-ink-subtle flex-shrink-0">→</span>
                       <div className="text-center min-w-0">
                         <p className="text-xs text-ink-muted mb-0.5">옳은 표현</p>
-                        <p className="font-black text-ink whitespace-nowrap" style={{ fontSize: right }}>
+                        <p className="font-black text-sky-strong whitespace-nowrap" style={{ fontSize: right }}>
                           {text}
                         </p>
                       </div>

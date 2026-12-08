@@ -135,7 +135,7 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
         <div className="flex items-center gap-2">
           <p className="text-sm font-bold text-ink">오늘 복습할 단어</p>
           {doneCount < items.length && (
-            <span className="text-xs font-bold px-2 py-0.5 bg-danger-soft text-danger rounded-full">
+            <span className="text-xs font-bold px-2 py-0.5 bg-apricot-soft text-apricot-strong rounded-full">
               {items.length - doneCount}개 남음
             </span>
           )}
@@ -238,13 +238,13 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                   <div className="space-y-2">
                     {/* 단어 정보 */}
                     <div className="flex items-center gap-2">
-                      <span className="text-lg font-black text-ink">{item.targetWord}</span>
+                      <span className="text-lg font-black text-sky-strong">{item.targetWord}</span>
                       <span className="text-ink-subtle text-xs">→</span>
-                      <span className="text-base font-bold text-danger">{item.childPronunciation}</span>
+                      <span className="text-base font-bold text-apricot-strong">{item.childPronunciation}</span>
                       <div className="flex gap-1 flex-wrap ml-auto">
                         <PastelBadge color="lavender">{item.phoneme}</PastelBadge>
-                        <PastelBadge color="pink">{item.errorPattern}</PastelBadge>
-                        <PastelBadge color="yellow">
+                        <PastelBadge color="neutral">{item.errorPattern}</PastelBadge>
+                        <PastelBadge color="neutral">
                           {item.reviewCount === 0 ? "첫 복습" : `${item.reviewCount}회차`}
                         </PastelBadge>
                       </div>

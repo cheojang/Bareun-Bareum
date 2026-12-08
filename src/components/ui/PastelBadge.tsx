@@ -1,7 +1,7 @@
 import { HTMLAttributes } from "react";
 
 interface PastelBadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  color?: "peach" | "mint" | "lavender" | "yellow" | "pink";
+  color?: "peach" | "mint" | "lavender" | "yellow" | "pink" | "neutral";
 }
 
 // 디자인 시스템 Chip: 짧은 분류·상태 표시. 색은 의미별 soft 바탕 + strong 글자.
@@ -10,6 +10,7 @@ const colorStyles = {
   mint: "bg-leaf-soft text-leaf",
   lavender: "bg-sky-soft text-sky-strong",
   yellow: "bg-surface-sunken text-ink",
+  neutral: "bg-surface-sunken text-ink",
   pink: "bg-danger-soft text-danger",
 };
 

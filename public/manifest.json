@@ -8,8 +8,8 @@
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#FDFAF5",
-  "theme_color": "#FDFAF5",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "categories": ["education", "health"],
   "screenshots": [
     {
