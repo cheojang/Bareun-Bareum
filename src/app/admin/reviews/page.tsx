@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { Camera, Check, CircleAlert, Clock, Link as LinkIcon, RotateCcw, X } from "lucide-react";
 
 /**
  * 관리자 후기 심사 페이지.
@@ -28,9 +29,9 @@ const CHANNEL_LABEL: Record<string, string> = {
 };
 
 const STATUS_META: Record<string, { label: string; bg: string; color: string }> = {
-  pending: { label: "심사중", bg: "#FEF3C7", color: "#B45309" },
-  approved: { label: "승인", bg: "#F0FAF8", color: "#0D9488" },
-  rejected: { label: "거절", bg: "#FDF2F8", color: "#EC4899" },
+  pending: { label: "심사중", bg: "var(--apricot-soft)", color: "var(--apricot-strong)" },
+  approved: { label: "승인", bg: "var(--leaf-soft)", color: "var(--leaf)" },
+  rejected: { label: "거절", bg: "var(--danger-soft)", color: "var(--danger)" },
 };
 
 function remainHours(createdAt: string): number {
@@ -86,23 +87,27 @@ export default function AdminReviewsPage() {
 
   return (
     <div className="px-6 py-6 max-w-3xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-black text-ink">✍️ 후기 심사</h1>
+          <h1 className="text-[22px] leading-[30px] font-bold tracking-[-0.015em] text-ink">후기 심사</h1>
           <p className="text-xs text-ink-muted mt-1">
             심사중 후기는 제출 2일 후 자동 승인돼요. 거절할 건이 있으면 그 전에 처리하세요.
           </p>
         </div>
         <button
           onClick={load}
-          className="px-3 py-1.5 rounded-xl text-sm font-bold bg-white border border-line text-ink-muted hover:bg-surface-sunken"
+          className="shrink-0 inline-flex items-center gap-1.5 h-11 px-4 rounded-[var(--radius-md)] text-sm font-semibold bg-surface-raised border border-line-strong text-ink hover:bg-surface-sunken outline-none focus-visible:shadow-[var(--focus-ring)] transition-colors"
         >
-          🔄 새로고침
+          <RotateCcw className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+          새로고침
         </button>
       </div>
 
       {error && (
-        <p className="text-sm font-semibold text-red-500 bg-red-50 rounded-xl px-4 py-2">{error}</p>
+        <p className="flex items-center gap-2 text-sm font-semibold text-danger bg-danger-soft rounded-[var(--radius-md)] px-4 py-3">
+          <CircleAlert className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden />
+          {error}
+        </p>
       )}
 
       {loading ? (
@@ -114,8 +119,8 @@ export default function AdminReviewsPage() {
               심사중 <span className="text-apricot-strong">{pending.length}</span>건
             </h2>
             {pending.length === 0 && (
-              <p className="text-sm text-ink-subtle bg-white rounded-2xl px-4 py-6 text-center">
-                심사할 후기가 없어요 ✅
+              <p className="text-sm text-ink-muted rounded-[var(--radius-lg)] border border-dashed border-line-strong px-4 py-6 text-center">
+                심사할 후기가 없어요
               </p>
             )}
             {pending.map((s) => (
@@ -148,45 +153,48 @@ function SubmissionCard({
   const isPending = s.status === "pending";
 
   return (
-    <div className="bg-white rounded-2xl p-4 border border-line space-y-2.5">
+    <div className="bg-surface-raised rounded-[var(--radius-lg)] p-4 border border-line space-y-2.5">
       <div className="flex items-center gap-2 flex-wrap">
         <span
-          className="text-[11px] font-black px-2.5 py-0.5 rounded-full"
+          className="inline-flex items-center h-6 px-2.5 rounded-full text-xs font-semibold"
           style={{ backgroundColor: meta.bg, color: meta.color }}
         >
           {meta.label}
         </span>
-        <span className="text-xs font-bold text-ink">
+        <span className="text-xs font-semibold text-ink">
           {s.user.name ?? "이름 없음"}
         </span>
         <span className="text-xs text-ink-muted">{s.user.email}</span>
-        <span className="text-[11px] text-ink-subtle">
+        <span className="text-xs text-ink-muted">
           누적 승인 {s.user.reviewBonusCount}회
         </span>
-        <span className="text-[11px] text-ink-subtle ml-auto">
+        <span className="text-xs text-ink-muted ml-auto">
           {new Date(s.createdAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
         </span>
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-ink-muted flex-wrap">
-        <span className="px-2 py-0.5 rounded-full bg-surface-sunken font-semibold">
+      <div className="flex items-center gap-x-3 gap-y-2 text-xs text-ink-muted flex-wrap">
+        <span className="inline-flex items-center h-6 px-2 rounded-full bg-surface-sunken font-semibold">
           {CHANNEL_LABEL[s.channel] ?? s.channel}
         </span>
         {s.screenshotUrl && (
-          <a href={s.screenshotUrl} target="_blank" rel="noopener noreferrer" className="text-leaf font-bold hover:underline">
-            📷 캡처본 보기
+          <a href={s.screenshotUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sky-strong font-semibold hover:underline">
+            <Camera className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden />
+            캡처본 보기
           </a>
         )}
         {s.url ? (
-          <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-sky-strong font-bold hover:underline break-all">
-            🔗 {s.url.length > 50 ? s.url.slice(0, 50) + "…" : s.url}
+          <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sky-strong font-semibold hover:underline break-all">
+            <LinkIcon className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden />
+            {s.url.length > 50 ? s.url.slice(0, 50) + "…" : s.url}
           </a>
         ) : (
-          <span className="text-ink-subtle">URL 미제출</span>
+          <span className="text-ink-muted">URL 미제출</span>
         )}
         {isPending && (
-          <span className="text-apricot-strong font-semibold">
-            ⏱ {remainHours(s.createdAt)}시간 후 자동 승인
+          <span className="inline-flex items-center gap-1 text-apricot-strong font-semibold">
+            <Clock className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden />
+            {remainHours(s.createdAt)}시간 후 자동 승인
           </span>
         )}
       </div>
@@ -196,16 +204,24 @@ function SubmissionCard({
           <button
             onClick={() => onAct(s.id, "approve")}
             disabled={acting === s.id}
-            className="flex-1 py-2 rounded-xl text-sm font-black bg-leaf-soft border-2 border-line text-leaf transition-all active:scale-95 disabled:opacity-50"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-[var(--radius-md)] text-sm font-bold bg-leaf-soft text-leaf hover:brightness-95 outline-none focus-visible:shadow-[var(--focus-ring)] transition-[filter,transform] active:scale-[.98] disabled:opacity-50"
           >
-            {acting === s.id ? "처리 중..." : "✓ 승인"}
+            {acting === s.id ? (
+              "처리 중..."
+            ) : (
+              <>
+                <Check className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                승인
+              </>
+            )}
           </button>
           <button
             onClick={() => onAct(s.id, "reject")}
             disabled={acting === s.id}
-            className="flex-1 py-2 rounded-xl text-sm font-black bg-[#FDF2F8] border-2 border-[#F9A8D4] text-[#EC4899] transition-all active:scale-95 disabled:opacity-50"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 h-11 rounded-[var(--radius-md)] text-sm font-bold bg-danger-soft text-danger hover:brightness-95 outline-none focus-visible:shadow-[var(--focus-ring)] transition-[filter,transform] active:scale-[.98] disabled:opacity-50"
           >
-            ✕ 거절
+            <X className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+            거절
           </button>
         </div>
       )}

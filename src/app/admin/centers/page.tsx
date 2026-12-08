@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Check, CircleAlert, Copy, RotateCcw, Trash2 } from "lucide-react";
 
 type Center = {
   id: string;
@@ -12,6 +13,12 @@ type Center = {
   createdAt: string;
   _count: { therapists: number; children: number };
 };
+
+const INPUT_CLASS =
+  "w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors";
+
+const SMALL_BUTTON_CLASS =
+  "inline-flex items-center gap-1.5 h-9 px-3 rounded-[var(--radius-sm)] text-sm font-semibold outline-none focus-visible:shadow-[var(--focus-ring)] transition-colors";
 
 export default function AdminCentersPage() {
   const [centers, setCenters] = useState<Center[]>([]);
@@ -42,7 +49,7 @@ export default function AdminCentersPage() {
       body: JSON.stringify({ name, phone, address, plan }),
     });
     if (res.ok) {
-      setMsg("센터 생성 완료!");
+      setMsg("센터 생성 완료");
       setName(""); setPhone(""); setAddress("");
       load();
     } else {
@@ -71,46 +78,57 @@ export default function AdminCentersPage() {
     load();
   }
 
+  const msgOk = msg.includes("완료");
+
   return (
     <div className="px-6 py-8 max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-black text-ink">센터 관리</h1>
+        <h1 className="text-[22px] leading-[30px] font-bold tracking-[-0.015em] text-ink">센터 관리</h1>
         <p className="text-sm text-ink-muted mt-1">언어치료센터 등록 및 초대코드 관리</p>
       </div>
 
       {/* 센터 생성 */}
-      <div className="rounded-2xl p-5 space-y-4" style={{ background: "#FFF5EE", border: "1.5px solid #FFE4D8" }}>
-        <p className="font-bold text-ink">새 센터 등록</p>
+      <div className="rounded-[var(--radius-lg)] border border-line bg-surface-raised p-5 space-y-4">
+        <p className="text-lg font-bold tracking-[-0.01em] text-ink">새 센터 등록</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-semibold text-ink-muted block mb-1">센터명 *</label>
+            <label className="text-sm font-semibold text-ink block mb-1.5">센터명 *</label>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="강남 언어치료센터"
-              className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40" />
+              className={INPUT_CLASS} />
           </div>
           <div>
-            <label className="text-xs font-semibold text-ink-muted block mb-1">전화번호</label>
+            <label className="text-sm font-semibold text-ink block mb-1.5">전화번호</label>
             <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="02-1234-5678"
-              className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40" />
+              className={INPUT_CLASS} />
           </div>
           <div className="md:col-span-2">
-            <label className="text-xs font-semibold text-ink-muted block mb-1">주소</label>
+            <label className="text-sm font-semibold text-ink block mb-1.5">주소</label>
             <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="서울시 강남구..."
-              className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40" />
+              className={INPUT_CLASS} />
           </div>
           <div>
-            <label className="text-xs font-semibold text-ink-muted block mb-1">플랜</label>
+            <label className="text-sm font-semibold text-ink block mb-1.5">플랜</label>
             <select value={plan} onChange={(e) => setPlan(e.target.value)}
-              className="w-full rounded-xl border border-line px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-apricot/40">
+              className={INPUT_CLASS}>
               <option value="basic">Basic (₩49,000/월)</option>
               <option value="pro">Pro (₩99,000/월)</option>
             </select>
           </div>
         </div>
         <button onClick={createCenter} disabled={creating}
-          className="rounded-xl bg-apricot text-on-apricot font-bold px-6 py-2.5 text-sm disabled:opacity-50">
+          className="inline-flex items-center justify-center h-[52px] px-6 rounded-[var(--radius-md)] bg-apricot text-on-apricot font-bold text-base hover:brightness-95 outline-none focus-visible:shadow-[var(--focus-ring)] transition-[filter] disabled:bg-surface-sunken disabled:text-ink-subtle disabled:cursor-not-allowed">
           {creating ? "생성 중..." : "센터 등록하기"}
         </button>
-        {msg && <p className={`text-xs font-semibold ${msg.includes("완료") ? "text-green-600" : "text-red-500"}`}>{msg}</p>}
+        {msg && (
+          <p className={`flex items-center gap-1.5 text-sm font-semibold ${msgOk ? "text-leaf" : "text-danger"}`}>
+            {msgOk ? (
+              <Check className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden />
+            ) : (
+              <CircleAlert className="w-5 h-5 shrink-0" strokeWidth={1.75} aria-hidden />
+            )}
+            {msg}
+          </p>
+        )}
       </div>
 
       {/* 센터 목록 */}
@@ -119,51 +137,53 @@ export default function AdminCentersPage() {
         {loading ? (
           <p className="text-sm text-ink-muted">불러오는 중...</p>
         ) : centers.length === 0 ? (
-          <p className="text-sm text-ink-muted text-center py-8">등록된 센터가 없습니다</p>
+          <p className="text-sm text-ink-muted text-center py-8 rounded-[var(--radius-lg)] border border-dashed border-line-strong">등록된 센터가 없습니다</p>
         ) : (
           <div className="space-y-4">
             {centers.map((c) => (
-              <div key={c.id} className="rounded-2xl p-5 space-y-3" style={{ background: "white", border: "1.5px solid #F0E8E0" }}>
-                <div className="flex items-start justify-between">
+              <div key={c.id} className="rounded-[var(--radius-lg)] border border-line bg-surface-raised p-5 space-y-3">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="font-black text-ink">{c.name}</p>
-                      <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${c.plan === "pro" ? "bg-purple-100 text-purple-700" : "bg-blue-100 text-blue-700"}`}>
+                      <p className="font-bold text-ink">{c.name}</p>
+                      <span className={`inline-flex items-center h-6 px-2 rounded-full text-xs font-semibold ${c.plan === "pro" ? "bg-apricot-soft text-apricot-strong" : "bg-sky-soft text-sky-strong"}`}>
                         {c.plan.toUpperCase()}
                       </span>
                     </div>
                     {c.phone && <p className="text-xs text-ink-muted mt-0.5">{c.phone}</p>}
                     {c.address && <p className="text-xs text-ink-muted">{c.address}</p>}
                   </div>
-                  <div className="flex gap-2 text-xs">
-                    <span className="bg-surface-sunken text-ink-muted px-2 py-1 rounded-lg font-semibold">치료사 {c._count.therapists}명</span>
-                    <span className="bg-surface-sunken text-ink-muted px-2 py-1 rounded-lg font-semibold">아이 {c._count.children}명</span>
+                  <div className="flex gap-2 text-xs shrink-0">
+                    <span className="inline-flex items-center h-6 px-2 rounded-full bg-surface-sunken text-ink-muted font-semibold">치료사 {c._count.therapists}명</span>
+                    <span className="inline-flex items-center h-6 px-2 rounded-full bg-surface-sunken text-ink-muted font-semibold">아이 {c._count.children}명</span>
                   </div>
                 </div>
 
                 {/* 초대코드 */}
-                <div className="rounded-xl p-3 flex items-center justify-between gap-3" style={{ background: "#FAFAF8" }}>
+                <div className="rounded-[var(--radius-md)] bg-surface-sunken p-3 flex items-center justify-between gap-3">
                   <div>
-                    <p className="text-[10px] font-bold text-ink-subtle mb-0.5">초대코드 (치료사/부모 공유용)</p>
-                    <p className="font-mono font-black text-ink tracking-widest">{c.inviteCode}</p>
+                    <p className="text-xs font-semibold text-ink-muted mb-0.5">초대코드 (치료사/부모 공유용)</p>
+                    <p className="font-mono font-bold text-ink tracking-widest">{c.inviteCode}</p>
                   </div>
                   <div className="flex gap-2">
                     <button
                       onClick={() => { navigator.clipboard.writeText(c.inviteCode); }}
-                      className="text-xs bg-apricot text-on-apricot font-bold px-3 py-1.5 rounded-lg">
+                      className={`${SMALL_BUTTON_CLASS} border border-line-strong bg-surface-raised text-ink hover:bg-surface-sunken`}>
+                      <Copy className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                       복사
                     </button>
                     <button
                       onClick={() => regenerateCode(c.id)}
-                      className="text-xs bg-surface-sunken text-ink-muted font-bold px-3 py-1.5 rounded-lg">
+                      className={`${SMALL_BUTTON_CLASS} border border-line-strong bg-surface-raised text-ink hover:bg-surface-sunken`}>
+                      <RotateCcw className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                       재발급
                     </button>
                   </div>
                 </div>
 
                 {/* 치료사 가입 링크 */}
-                <div className="rounded-xl p-3" style={{ background: "#F0FAF8" }}>
-                  <p className="text-[10px] font-bold text-leaf mb-0.5">치료사 가입 링크</p>
+                <div className="rounded-[var(--radius-md)] bg-sky-soft p-3">
+                  <p className="text-xs font-semibold text-sky-strong mb-0.5">치료사 가입 링크</p>
                   <p className="text-xs text-ink font-mono break-all">
                     {typeof window !== "undefined" ? window.location.origin : ""}/therapist/join?code={c.inviteCode}
                   </p>
@@ -171,7 +191,8 @@ export default function AdminCentersPage() {
 
                 <div className="flex justify-end">
                   <button onClick={() => deleteCenter(c.id, c.name)}
-                    className="text-xs text-ink-subtle hover:text-red-400 font-semibold">
+                    className={`${SMALL_BUTTON_CLASS} text-danger hover:bg-danger-soft`}>
+                    <Trash2 className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                     센터 삭제
                   </button>
                 </div>

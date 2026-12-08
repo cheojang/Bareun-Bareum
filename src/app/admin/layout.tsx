@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { ShieldCheck } from "lucide-react";
 import { isAdmin } from "@/lib/admin-auth";
 import AdminNav from "./_components/AdminNav";
 
@@ -16,23 +17,13 @@ export default async function AdminLayout({
   }
 
   return (
-    <div
-      className="min-h-dvh"
-      style={{ backgroundColor: "var(--color-bg-primary)" }}
-    >
+    <div className="min-h-dvh bg-surface">
       {/* 관리자 상단 바 */}
-      <header
-        className="sticky top-0 z-40"
-        style={{
-          background: "rgba(253,250,245,0.95)",
-          backdropFilter: "blur(16px)",
-          borderBottom: "1.5px solid #F0E8E0",
-        }}
-      >
-        <div className="px-6 py-3 flex items-center gap-3">
-          <span className="text-lg">🛡️</span>
-          <p className="font-black text-ink">관리자 패널</p>
-          <span className="text-xs text-ink-subtle ml-auto">{session?.user?.email}</span>
+      <header className="sticky top-0 z-40 bg-surface">
+        <div className="px-6 py-3 flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-ink-muted" strokeWidth={1.75} aria-hidden />
+          <p className="font-bold text-ink">관리자 패널</p>
+          <span className="text-xs text-ink-muted ml-auto">{session?.user?.email}</span>
         </div>
         <AdminNav />
       </header>

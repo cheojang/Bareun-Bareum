@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import type { ReactNode } from "react";
+import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -78,18 +79,18 @@ export default async function AdminUsersPage({
 
   const planLabel = (u: (typeof users)[number]) => {
     if (u.subscription?.status === "active" && u.subscription.plan === "premium")
-      return { label: "프리미엄", color: "#0D9488", bg: "#F0FAF8" };
+      return { label: "프리미엄", color: "var(--leaf)", bg: "var(--leaf-soft)" };
     if (u.trialEndsAt && u.trialEndsAt.getTime() > nowMs)
-      return { label: "체험 중", color: "#8B7EFF", bg: "#F5F3FF" };
-    return { label: "무료", color: "#8B7E74", bg: "#F5F0EB" };
+      return { label: "체험 중", color: "var(--sky-strong)", bg: "var(--sky-soft)" };
+    return { label: "무료", color: "var(--ink-muted)", bg: "var(--surface-sunken)" };
   };
 
   return (
     <div className="px-4 pt-6 pb-16 max-w-5xl mx-auto space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-black text-ink">👥 회원 관리</h1>
-          <p className="text-xs text-ink-subtle mt-0.5">
+          <h1 className="text-[22px] leading-[30px] font-bold tracking-[-0.015em] text-ink">회원 관리</h1>
+          <p className="text-xs text-ink-muted mt-0.5">
             총 {total.toLocaleString()}명{q && ` · "${q}" 검색 결과`} · {page}/{totalPages}페이지
           </p>
         </div>
@@ -101,36 +102,34 @@ export default async function AdminUsersPage({
             name="q"
             defaultValue={q}
             placeholder="이메일 또는 이름 검색"
-            className="px-4 py-2 rounded-2xl border-2 border-line text-sm bg-white/85 focus:outline-none focus:border-apricot w-56"
+            className="w-56 h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-2xl text-sm font-bold bg-apricot text-on-apricot hover:bg-[#FF9A6C] transition-colors"
+            className="inline-flex items-center gap-1.5 h-[52px] px-5 rounded-[var(--radius-md)] text-base font-bold bg-apricot text-on-apricot hover:brightness-95 outline-none focus-visible:shadow-[var(--focus-ring)] transition-[filter]"
           >
+            <Search className="w-5 h-5" strokeWidth={1.75} aria-hidden />
             검색
           </button>
         </form>
       </div>
 
-      <div
-        className="rounded-3xl border-2 border-line overflow-x-auto"
-        style={{ background: "rgba(255,255,255,0.85)" }}
-      >
+      <div className="rounded-[var(--radius-lg)] border border-line bg-surface-raised overflow-x-auto">
         <table className="w-full text-sm min-w-[640px]">
           <thead>
             <tr className="border-b border-line">
-              <th className="text-left py-3 px-4 text-xs font-bold text-ink-muted">이메일</th>
-              <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">이름</th>
-              <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">플랜</th>
-              <th className="text-center py-3 px-2 text-xs font-bold text-ink-muted">아이</th>
-              <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">가입일</th>
-              <th className="text-left py-3 px-4 text-xs font-bold text-ink-muted">마지막 연습</th>
+              <th className="text-left py-3 px-4 text-xs font-semibold text-ink-muted">이메일</th>
+              <th className="text-left py-3 px-2 text-xs font-semibold text-ink-muted">이름</th>
+              <th className="text-left py-3 px-2 text-xs font-semibold text-ink-muted">플랜</th>
+              <th className="text-center py-3 px-2 text-xs font-semibold text-ink-muted">아이</th>
+              <th className="text-left py-3 px-2 text-xs font-semibold text-ink-muted">가입일</th>
+              <th className="text-left py-3 px-4 text-xs font-semibold text-ink-muted">마지막 연습</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-line">
             {users.length === 0 && (
               <tr>
-                <td colSpan={6} className="py-10 text-center text-xs text-ink-subtle">
+                <td colSpan={6} className="py-10 text-center text-xs text-ink-muted">
                   {q ? "검색 결과가 없어요" : "회원이 없어요"}
                 </td>
               </tr>
@@ -138,26 +137,26 @@ export default async function AdminUsersPage({
             {users.map((u) => {
               const plan = planLabel(u);
               return (
-                <tr key={u.id} className="border-b border-line hover:bg-[#FDFAF7]">
+                <tr key={u.id} className="hover:bg-surface-sunken">
                   <td className="py-2.5 px-4 font-semibold text-ink">
                     {u.email}
                     {u.email.endsWith("@test.com") && (
-                      <span className="ml-1.5 text-[10px] text-ink-subtle font-bold">DEV</span>
+                      <span className="ml-1.5 text-xs text-ink-muted font-semibold">DEV</span>
                     )}
                   </td>
                   <td className="py-2.5 px-2 text-ink-muted">{u.name ?? "—"}</td>
                   <td className="py-2.5 px-2">
                     <span
-                      className="text-[11px] font-bold px-2 py-0.5 rounded-full"
+                      className="inline-flex items-center h-6 px-2 rounded-full text-xs font-semibold"
                       style={{ color: plan.color, backgroundColor: plan.bg }}
                     >
                       {plan.label}
                     </span>
                     {u.role === "therapist" && (
-                      <span className="ml-1 text-[10px] text-sky-strong font-bold">치료사</span>
+                      <span className="ml-1 text-xs text-sky-strong font-semibold">치료사</span>
                     )}
                   </td>
-                  <td className="py-2.5 px-2 text-center text-ink font-bold">
+                  <td className="py-2.5 px-2 text-center text-ink font-semibold">
                     {u._count.children}
                   </td>
                   <td className="py-2.5 px-2 text-ink-muted">{fmtDate(u.createdAt)}</td>
@@ -174,9 +173,15 @@ export default async function AdminUsersPage({
       {/* 페이지네이션 */}
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-2 text-sm">
-          <PageLink page={page - 1} q={q} disabled={page <= 1}>← 이전</PageLink>
+          <PageLink page={page - 1} q={q} disabled={page <= 1}>
+            <ArrowLeft className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+            이전
+          </PageLink>
           <span className="text-ink-muted font-semibold px-2">{page} / {totalPages}</span>
-          <PageLink page={page + 1} q={q} disabled={page >= totalPages}>다음 →</PageLink>
+          <PageLink page={page + 1} q={q} disabled={page >= totalPages}>
+            다음
+            <ArrowRight className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+          </PageLink>
         </div>
       )}
 
@@ -184,33 +189,30 @@ export default async function AdminUsersPage({
           (이 기능 추가 이전에 탈퇴한 회원은 데이터가 남아있지 않아 조회 불가) */}
       {!q && (
         <div className="pt-2">
-          <h2 className="text-base font-black text-ink mb-1">🚪 탈퇴 회원</h2>
-          <p className="text-xs text-ink-subtle mb-3">
+          <h2 className="text-lg font-bold tracking-[-0.01em] text-ink mb-1">탈퇴 회원</h2>
+          <p className="text-xs text-ink-muted mb-3">
             총 {deletedTotal.toLocaleString()}명 · 최근 탈퇴순 최대 100명 표시 · 탈퇴 시 계정 정보는 삭제되며 아래는 탈퇴 시점 스냅샷입니다
           </p>
-          <div
-            className="rounded-3xl border-2 border-line overflow-x-auto"
-            style={{ background: "rgba(255,255,255,0.85)" }}
-          >
+          <div className="rounded-[var(--radius-lg)] border border-line bg-surface-raised overflow-x-auto">
             <table className="w-full text-sm min-w-[480px]">
               <thead>
                 <tr className="border-b border-line">
-                  <th className="text-left py-3 px-4 text-xs font-bold text-ink-muted">이메일</th>
-                  <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">이름</th>
-                  <th className="text-left py-3 px-2 text-xs font-bold text-ink-muted">가입일</th>
-                  <th className="text-left py-3 px-4 text-xs font-bold text-ink-muted">탈퇴일</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-ink-muted">이메일</th>
+                  <th className="text-left py-3 px-2 text-xs font-semibold text-ink-muted">이름</th>
+                  <th className="text-left py-3 px-2 text-xs font-semibold text-ink-muted">가입일</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-ink-muted">탈퇴일</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-line">
                 {deletedUsers.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="py-10 text-center text-xs text-ink-subtle">
+                    <td colSpan={4} className="py-10 text-center text-xs text-ink-muted">
                       탈퇴한 회원이 없어요
                     </td>
                   </tr>
                 )}
                 {deletedUsers.map((u) => (
-                  <tr key={u.id} className="border-b border-line hover:bg-[#FDFAF7]">
+                  <tr key={u.id} className="hover:bg-surface-sunken">
                     <td className="py-2.5 px-4 font-semibold text-ink">{u.email}</td>
                     <td className="py-2.5 px-2 text-ink-muted">{u.name ?? "—"}</td>
                     <td className="py-2.5 px-2 text-ink-muted">{fmtDate(u.createdAt)}</td>
@@ -239,7 +241,7 @@ function PageLink({
 }) {
   if (disabled) {
     return (
-      <span className="px-3 py-1.5 rounded-xl text-ink-subtle font-semibold cursor-not-allowed">
+      <span className="inline-flex items-center gap-1.5 h-11 px-3 rounded-[var(--radius-md)] text-ink-subtle font-semibold cursor-not-allowed">
         {children}
       </span>
     );
@@ -250,7 +252,7 @@ function PageLink({
   return (
     <a
       href={`/admin/users?${params.toString()}`}
-      className="px-3 py-1.5 rounded-xl text-ink font-semibold hover:bg-apricot-soft transition-colors"
+      className="inline-flex items-center gap-1.5 h-11 px-3 rounded-[var(--radius-md)] border border-line-strong bg-surface-raised text-ink font-semibold hover:bg-surface-sunken outline-none focus-visible:shadow-[var(--focus-ring)] transition-colors"
     >
       {children}
     </a>
