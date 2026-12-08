@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { isAdmin } from "@/lib/admin-auth";
 
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS ?? "")
-  .split(",")
-  .map((e) => e.trim().toLowerCase())
-  .filter(Boolean);
+// 관리자 판정은 공용 isAdmin으로 통일 — 예전엔 여기만 ADMIN_EMAILS(env)를 따로 봐서,
+// 관리자 화면에는 들어가지는 소유자 계정이 공지 목록·수정·삭제에서만 403을 받았다.
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -17,10 +16,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
   try {
     const { id } = await params;
     const session = await auth();
-    if (
-      !session?.user?.email ||
-      !ADMIN_EMAILS.includes(session.user.email.toLowerCase())
-    ) {
+    if (!isAdmin(session?.user?.email)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
@@ -52,10 +48,7 @@ export async function DELETE(_: NextRequest, { params }: Params) {
   try {
     const { id } = await params;
     const session = await auth();
-    if (
-      !session?.user?.email ||
-      !ADMIN_EMAILS.includes(session.user.email.toLowerCase())
-    ) {
+    if (!isAdmin(session?.user?.email)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
