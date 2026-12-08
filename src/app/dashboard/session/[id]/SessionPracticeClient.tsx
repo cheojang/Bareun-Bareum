@@ -560,9 +560,9 @@ export function SessionPracticeClient({
                 <p className="font-semibold text-ink mb-1 text-sm">AI 선생님 처방전</p>
                 {guidanceLoading ? (
                   <div className="space-y-2 mt-1">
-                    <div className="h-3 bg-sky-soft rounded-full animate-pulse w-full" />
-                    <div className="h-3 bg-sky-soft rounded-full animate-pulse w-4/5" />
-                    <div className="h-3 bg-sky-soft rounded-full animate-pulse w-3/5" />
+                    <div className="h-3 bg-sky/40 rounded-full animate-pulse w-full" />
+                    <div className="h-3 bg-sky/40 rounded-full animate-pulse w-4/5" />
+                    <div className="h-3 bg-sky/40 rounded-full animate-pulse w-3/5" />
                     <p className="text-xs text-ink-muted mt-1">처방전 작성 중...</p>
                   </div>
                 ) : (
@@ -631,9 +631,9 @@ export function SessionPracticeClient({
                 <p className="font-semibold text-ink mb-1 text-sm">AI 선생님 처방전</p>
                 {guidanceLoading ? (
                   <div className="space-y-2 mt-1">
-                    <div className="h-3 bg-sky-soft rounded-full animate-pulse w-full" />
-                    <div className="h-3 bg-sky-soft rounded-full animate-pulse w-4/5" />
-                    <div className="h-3 bg-sky-soft rounded-full animate-pulse w-3/5" />
+                    <div className="h-3 bg-sky/40 rounded-full animate-pulse w-full" />
+                    <div className="h-3 bg-sky/40 rounded-full animate-pulse w-4/5" />
+                    <div className="h-3 bg-sky/40 rounded-full animate-pulse w-3/5" />
                     <p className="text-xs text-ink-muted mt-1">처방전 작성 중...</p>
                   </div>
                 ) : (
