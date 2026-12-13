@@ -586,6 +586,13 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
 
       if (!res.ok) {
         const err = await res.json().catch(() => null);
+        // 비회원 월 한도 소진 — 서버가 분석 자체를 막는다
+        if (err?.isMonthlyLimitReached && err?.isGuest) {
+          setRemaining(0);
+          setError(`이번 달 비회원 분석 ${err.limit ?? guestLimit ?? 5}회를 모두 사용했어요.\n회원가입하면 매달 10회 무료로 이용할 수 있고, 분석 기록도 쌓을 수 있어요.`);
+          setLocalLoading(false);
+          return;
+        }
         // 완전히 다른 단어 입력 — 친절한 안내
         if (err?.tooDifferent) {
           setError(`${err.error}\n${err.hint ?? ""}`.trim());
@@ -644,9 +651,8 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
         return;
       }
 
+      // JSON 응답 = 글로벌 캐시 HIT, 스트림 = 신규 Gemini 호출 (비회원은 둘 다 서버에서 1회 차감)
       const contentType = geminiRes.headers.get("Content-Type") ?? "";
-      // JSON 응답 = 글로벌 캐시 HIT(게스트 할당량 미차감), 스트림 = 신규 Gemini 호출(차감)
-      const servedFromCache = contentType.includes("application/json");
       const stepBuffer: (string | undefined)[] = [undefined, undefined, undefined, undefined];
       let acc: GeminiResult = {
         rootCause: "",
@@ -746,10 +752,8 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
 
       // ── 게스트: 저장·누적 안 함. 남은 횟수만 차감하고 현재 결과 카드로 보여줌 ──────
       if (isGuest) {
-        // 캐시 HIT은 서버가 할당량을 차감하지 않으므로 카운터도 유지
-        if (!servedFromCache) {
-          setRemaining((r) => (typeof r === "number" ? Math.max(0, r - 1) : r));
-        }
+        // 서버는 결과를 줄 때마다(캐시 HIT 포함) 1회 차감한다 — 배너도 같이 줄인다
+        setRemaining((r) => (typeof r === "number" ? Math.max(0, r - 1) : r));
         setTargetWord("");
         setChildPronunciation("");
         return;
@@ -981,7 +985,7 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
             variant="peach"
             size="lg"
             onClick={handleAnalyze}
-            disabled={localLoading || !targetWord.trim() || !childPronunciation.trim()}
+            disabled={localLoading || !targetWord.trim() || !childPronunciation.trim() || (isGuest && remaining === 0)}
             className="w-full"
           >
             {localLoading ? (

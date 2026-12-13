@@ -4,6 +4,13 @@ import { prisma } from '@/lib/prisma';
 import { analyzeError } from '@/lib/jamo-analysis';
 import { auth } from '@/lib/auth';
 import {
+  FREE_AI_MONTHLY_LIMIT,
+  GUEST_AI_MONTHLY_LIMIT,
+  getClientIp,
+  getGuestMonthlyUsage,
+  hashGuestIp,
+} from '@/lib/usage-limit';
+import {
   validateKoreanWord,
   computePhonemeSimilarity,
   syllableLengthDiff,
@@ -100,6 +107,21 @@ export async function POST(request: NextRequest) {
     const session = await auth();
     if (!session?.user?.id) {
       return NextResponse.json({ error: "로그인이 필요합니다" }, { status: 401 });
+    }
+
+    // 비회원 월 한도를 다 쓴 경우 분석 자체를 막는다 (차감은 결과를 받을 때 gemini-feedback에서).
+    // 예전엔 로컬 분석이 무제한이라 한도를 넘겨도 오류 유형 카드는 계속 나왔다.
+    if (session.user.isGuest === true) {
+      const used = await getGuestMonthlyUsage(hashGuestIp(getClientIp(request))).catch(() => 0);
+      if (used >= GUEST_AI_MONTHLY_LIMIT) {
+        return NextResponse.json({
+          error: `비회원은 발음 분석을 월 ${GUEST_AI_MONTHLY_LIMIT}회까지 이용할 수 있어요. 회원가입하면 월 ${FREE_AI_MONTHLY_LIMIT}회 이용할 수 있어요.`,
+          isMonthlyLimitReached: true,
+          isGuest: true,
+          limit: GUEST_AI_MONTHLY_LIMIT,
+          used,
+        }, { status: 429 });
+      }
     }
 
     const body = await request.json();

@@ -180,6 +180,32 @@ export async function POST(request: NextRequest) {
       errorRecord = record;
     }
 
+    const {
+      FREE_AI_MONTHLY_LIMIT, GUEST_AI_MONTHLY_LIMIT, TRIAL_DAILY_LIMIT,
+      getAccessInfo, countMonthlyGeminiUsage, countDailyGeminiUsage,
+      hashGuestIp, getClientIp, getGuestMonthlyUsage, incrementGuestUsage,
+    } = await import("@/lib/usage-limit");
+
+    // ─── 비회원 월 한도: 캐시 HIT 여부와 무관하게 "결과를 받을 때마다 1회" ───────────
+    // 예전엔 AI를 새로 부를 때만 차감해서, 공용 캐시에 있는 흔한 단어는 무제한으로 통과했다
+    // (QA: 비회원 9회 연속 분석이 막히지 않음). 회원은 캐시 HIT도 기록이 남아 1회로 세므로 맞춘다.
+    if (isGuest) {
+      // IP 해시 기반 서버측 카운터 (쿠키 변조/삭제로 우회 불가)
+      const guestIpHash = hashGuestIp(getClientIp(request));
+      const used = await getGuestMonthlyUsage(guestIpHash);
+      if (used >= GUEST_AI_MONTHLY_LIMIT) {
+        return NextResponse.json({
+          error: `비회원은 AI 분석을 월 ${GUEST_AI_MONTHLY_LIMIT}회까지 이용할 수 있어요. 회원가입하면 월 ${FREE_AI_MONTHLY_LIMIT}회 이용할 수 있어요.`,
+          isMonthlyLimitReached: true,
+          isGuest: true,
+          limit: GUEST_AI_MONTHLY_LIMIT,
+          used,
+        }, { status: 429 });
+      }
+      // 사전 증가: 동시 요청 race condition 차단 (이후 AI 호출이 실패해도 되돌리지 않음 — 안전한 over-count)
+      await incrementGuestUsage(guestIpHash);
+    }
+
     // ─── 0순위: 글로벌 WordPairCache (DB) ───────────────────────────────────
     const globalCache = await prisma.wordPairCache.findUnique({
       where: {
@@ -275,31 +301,8 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // ─── 사용 제한 체크 (캐시 미스 경우에만 적용) ──────────────────────────────
-    const {
-      FREE_AI_MONTHLY_LIMIT, GUEST_AI_MONTHLY_LIMIT, TRIAL_DAILY_LIMIT,
-      getAccessInfo, countMonthlyGeminiUsage, countDailyGeminiUsage,
-      hashGuestIp, getClientIp, getGuestMonthlyUsage, incrementGuestUsage,
-    } = await import("@/lib/usage-limit");
-
-    let guestIpHash: string | null = null;
-
-    if (isGuest) {
-      // IP 해시 기반 서버측 카운터 (쿠키 변조/삭제로 우회 불가)
-      guestIpHash = hashGuestIp(getClientIp(request));
-      const used = await getGuestMonthlyUsage(guestIpHash);
-      if (used >= GUEST_AI_MONTHLY_LIMIT) {
-        return NextResponse.json({
-          error: `비회원은 AI 분석을 월 ${GUEST_AI_MONTHLY_LIMIT}회까지 이용할 수 있어요. 회원가입하면 월 ${FREE_AI_MONTHLY_LIMIT}회 이용할 수 있어요.`,
-          isMonthlyLimitReached: true,
-          isGuest: true,
-          limit: GUEST_AI_MONTHLY_LIMIT,
-          used,
-        }, { status: 429 });
-      }
-      // 사전 증가: 동시 요청 race condition 차단 (Gemini 호출 실패 시 차감하지 않음 — 안전한 over-count)
-      await incrementGuestUsage(guestIpHash);
-    } else {
+    // ─── 회원 사용 제한 체크 (캐시 미스 경우에만 — 비회원은 위에서 이미 처리) ─────────
+    if (!isGuest) {
       const access = await getAccessInfo(session.user.id);
       if (access.level === "trial") {
         // 체험 회원: 무제한이되 일일 상한으로 비용 폭주 방어
