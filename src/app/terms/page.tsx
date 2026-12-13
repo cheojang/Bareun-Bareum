@@ -5,11 +5,12 @@ export const metadata = {
   title: "이용약관 — 바른발음",
 };
 
-import { SERVICE_NAME, COMPANY_NAME } from "@/lib/business-info";
+import { SERVICE_NAME, COMPANY_NAME, CONTACT_EMAIL } from "@/lib/business-info";
 import { BusinessInfoLines } from "@/components/BusinessInfo";
 
-const EFFECTIVE_DATE = "2026년 5월 1일";
-const CONTACT_EMAIL = "support@sori-app.kr";
+const EFFECTIVE_DATE = "2026년 12월 20일";
+// 개정 이력 — 시행 7일 전 공지 약속에 따라 공지일과 이전 시행일을 함께 표시
+const REVISION_NOTE = "개정 공지 2026년 12월 13일 · 이전 시행일 2026년 5월 1일";
 
 export default function TermsPage() {
   return (
@@ -20,6 +21,7 @@ export default function TermsPage() {
         <Link href="/" className="text-sm text-apricot-strong hover:underline">← 홈으로</Link>
         <h1 className="text-2xl font-black mt-4 mb-1">이용약관</h1>
         <p className="text-sm text-ink-muted">시행일: {EFFECTIVE_DATE}</p>
+        <p className="text-xs text-ink-muted mt-0.5">{REVISION_NOTE}</p>
       </div>
 
       {/* 핵심 고지 박스 */}
@@ -102,9 +104,9 @@ export default function TermsPage() {
           <h2 className="font-bold text-base mb-2">제5조 (요금 및 결제)</h2>
           <ol className="list-decimal pl-5 space-y-2">
             <li>서비스는 무료 플랜과 유료 구독 플랜으로 구성됩니다. 구체적인 요금은 서비스 내 안내 페이지에서 확인하세요.</li>
-            <li>유료 구독은 월 단위 자동 결제이며, 결제 수단은 회사가 지정한 방법을 따릅니다.</li>
+            <li>유료 구독은 월 단위 자동 결제이며, 안드로이드 앱의 구글 플레이(Google Play) 인앱 결제로 이루어집니다. 결제·자동 갱신·환불 처리는 구글 플레이의 정책과 절차를 따릅니다.</li>
             <li>
-              구독 해지는 다음 결제일 전에 앱 내 설정에서 직접 진행할 수 있습니다.
+              구독 해지는 다음 결제일 전에 앱 내 설정 또는 플레이 스토어의 정기 결제 메뉴에서 직접 진행할 수 있습니다.
               이미 결제된 기간에 대한 환불은 관련 법령(전자상거래법 등)에 따릅니다.
             </li>
             <li>7일 이내 서비스를 전혀 이용하지 않은 경우 전액 환불을 요청할 수 있습니다.</li>

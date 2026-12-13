@@ -6,6 +6,7 @@ import {
   BIZ_ADDRESS,
   BIZ_PHONE,
   MAIL_ORDER_REG_NUMBER,
+  CONTACT_EMAIL,
 } from "@/lib/business-info";
 
 /**
@@ -31,6 +32,8 @@ export function BusinessInfoLines() {
           전화번호: {BIZ_PHONE}
         </>
       )}
+      <br />
+      이메일: {CONTACT_EMAIL}
       <br />
       주소: {BIZ_ADDRESS}
     </>

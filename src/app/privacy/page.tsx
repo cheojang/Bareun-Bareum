@@ -5,11 +5,12 @@ export const metadata = {
   title: "개인정보 처리방침 — 바른발음",
 };
 
-import { SERVICE_NAME, COMPANY_NAME, CEO_NAME } from "@/lib/business-info";
+import { SERVICE_NAME, COMPANY_NAME, CEO_NAME, CONTACT_EMAIL } from "@/lib/business-info";
 import { BusinessInfoLines } from "@/components/BusinessInfo";
 
-const EFFECTIVE_DATE = "2026년 5월 1일";
-const CONTACT_EMAIL = "privacy@sori-app.kr";
+const EFFECTIVE_DATE = "2026년 12월 20일";
+// 개정 이력 — 시행 7일 전 공지 약속에 따라 공지일과 이전 시행일을 함께 표시
+const REVISION_NOTE = "개정 공지 2026년 12월 13일 · 이전 시행일 2026년 5월 1일";
 
 export default function PrivacyPage() {
   return (
@@ -20,6 +21,7 @@ export default function PrivacyPage() {
         <Link href="/" className="text-sm text-apricot-strong hover:underline">← 홈으로</Link>
         <h1 className="text-2xl font-black mt-4 mb-1">개인정보 처리방침</h1>
         <p className="text-sm text-ink-muted">시행일: {EFFECTIVE_DATE}</p>
+        <p className="text-xs text-ink-muted mt-0.5">{REVISION_NOTE}</p>
       </div>
 
       {/* 요약 박스 */}
@@ -77,8 +79,8 @@ export default function PrivacyPage() {
             <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3">
               <p className="font-semibold mb-1">결제 정보 (유료 구독 시)</p>
               <ul className="list-disc pl-4 space-y-1 text-ink-muted">
-                <li>결제 수단 정보는 PG사(토스페이먼츠)가 직접 처리하며, 회사는 저장하지 않습니다.</li>
-                <li>회사는 구독 상태 및 결제 완료 여부만 저장합니다.</li>
+                <li>유료 구독은 구글 플레이(Google Play) 인앱 결제로 이루어지며, 카드번호 등 결제 수단 정보는 Google이 직접 처리하고 회사는 저장하지 않습니다.</li>
+                <li>회사는 구독 상태, 구독 만료일, 구글 플레이 구매 식별값(구매 확인용 토큰)만 저장합니다.</li>
               </ul>
             </div>
 
@@ -178,20 +180,28 @@ export default function PrivacyPage() {
               </thead>
               <tbody className="divide-y divide-line">
                 <tr>
-                  <td className="px-3 py-2">Google (Firebase Auth / OAuth)</td>
+                  <td className="px-3 py-2">Google (OAuth) · 카카오</td>
                   <td className="px-3 py-2">소셜 로그인 인증</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2">토스페이먼츠</td>
-                  <td className="px-3 py-2">결제 처리</td>
+                  <td className="px-3 py-2">Google (Google Play)</td>
+                  <td className="px-3 py-2">앱 내 구독 결제 처리</td>
                 </tr>
                 <tr>
                   <td className="px-3 py-2">Google (Gemini API)</td>
                   <td className="px-3 py-2">AI 발음 분석 (아래 국외 이전 항목 참조)</td>
                 </tr>
                 <tr>
-                  <td className="px-3 py-2">Vercel / 클라우드 인프라</td>
-                  <td className="px-3 py-2">서버 호스팅 및 데이터 저장</td>
+                  <td className="px-3 py-2">Vercel Inc.</td>
+                  <td className="px-3 py-2">웹 서버 호스팅 (아래 국외 이전 항목 참조)</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2">Supabase Inc.</td>
+                  <td className="px-3 py-2">데이터베이스 저장 (서울 리전)</td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-2">Resend Inc.</td>
+                  <td className="px-3 py-2">회원가입 인증 메일 발송 (아래 국외 이전 항목 참조)</td>
                 </tr>
               </tbody>
             </table>
@@ -199,9 +209,11 @@ export default function PrivacyPage() {
 
           <p className="font-semibold mt-4 mb-2">개인정보의 국외 이전</p>
           <p className="mb-2 text-ink-muted">
-            AI 발음 분석을 위해 아래와 같이 일부 데이터가 국외로 이전·처리됩니다.
+            서비스 제공을 위해 아래와 같이 일부 데이터가 국외로 이전·처리됩니다.
+            회원가입 시 이에 대한 동의를 별도로 받습니다.
           </p>
           <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-xs">
+            <p className="font-semibold text-ink">① AI 발음 분석</p>
             <p><span className="font-semibold text-ink">이전받는 자:</span> Google LLC (Gemini API)</p>
             <p><span className="font-semibold text-ink">이전 국가:</span> 미국</p>
             <p><span className="font-semibold text-ink">이전 항목:</span> 목표 단어, 보호자가 입력한 아이 발음 텍스트, 오류 유형, 아이 연령(생년월일에서 산출한 나이 — 생년월일 자체는 전송하지 않음)</p>
@@ -209,8 +221,21 @@ export default function PrivacyPage() {
             <p><span className="font-semibold text-ink">이용 목적:</span> 발음 오류 분석 및 맞춤 훈련법 생성</p>
             <p><span className="font-semibold text-ink">보유 기간:</span> Google은 API 정책상 분석 처리 목적 외 저장하지 않으며, 자세한 내용은 Google 개인정보처리방침을 따릅니다.</p>
           </div>
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-xs mt-2">
+            <p className="font-semibold text-ink">② 웹 서버 운영</p>
+            <p><span className="font-semibold text-ink">이전받는 자:</span> Vercel Inc. · <span className="font-semibold text-ink">이전 국가:</span> 미국</p>
+            <p><span className="font-semibold text-ink">이전 항목:</span> 서비스 이용 중 서버를 거치는 회원 정보·연습 기록·접속 로그</p>
+            <p><span className="font-semibold text-ink">이전 시기·방법:</span> 서비스 이용 시 암호화(TLS) 네트워크 전송 · <span className="font-semibold text-ink">목적:</span> 웹 서버 처리</p>
+            <p><span className="font-semibold text-ink">보유 기간:</span> 처리 후 저장하지 않으며, 접속 로그는 Vercel 정책에 따른 기간 동안 보관</p>
+          </div>
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-xs mt-2">
+            <p className="font-semibold text-ink">③ 회원가입 인증 메일</p>
+            <p><span className="font-semibold text-ink">이전받는 자:</span> Resend Inc. · <span className="font-semibold text-ink">이전 국가:</span> 미국</p>
+            <p><span className="font-semibold text-ink">이전 항목:</span> 이메일 주소 · <span className="font-semibold text-ink">목적:</span> 인증 메일 발송</p>
+            <p><span className="font-semibold text-ink">이전 시기·방법:</span> 이메일 가입 시 암호화(TLS) 네트워크 전송 · <span className="font-semibold text-ink">보유 기간:</span> 발송 기록은 Resend 정책에 따른 기간 동안 보관</p>
+          </div>
           <p className="mt-2 text-ink-muted">
-            이름·연락처·사진 등 직접 식별 정보는 국외로 전송되지 않습니다.
+            AI 분석(①)에는 이름·연락처·사진 등 직접 식별 정보를 보내지 않습니다.
             이용자는 국외 이전을 거부할 수 있으나, 이 경우 AI 분석 기능 이용이 제한됩니다.
           </p>
         </section>
