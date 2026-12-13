@@ -7,6 +7,7 @@ import { CircleAlert, Gift } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { SoriMascot } from "@/components/ui/SoriMascot";
+import { ConsentChecklist } from "@/components/auth/ConsentChecklist";
 
 type Step = "form" | "verify";
 
@@ -18,8 +19,7 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPw, setConfirmPw] = useState("");
-  const [terms, setTerms] = useState(false);
-  const [privacy, setPrivacy] = useState(false);
+  const [agreed, setAgreed] = useState(false);
 
   // 인증번호
   const [code, setCode] = useState(["", "", "", "", "", ""]);
@@ -36,7 +36,7 @@ export default function SignupPage() {
     return () => clearTimeout(t);
   }, [cooldown]);
 
-  const canSubmitForm = terms && privacy;
+  const canSubmitForm = agreed;
   const pwMatch = password === confirmPw;
   const pwLong = password.length >= 8 && /[a-zA-Z]/.test(password) && /[0-9]/.test(password);
   const fullCode = code.join("");
@@ -49,7 +49,7 @@ export default function SignupPage() {
     }
     if (!pwLong) { setError("비밀번호는 8자 이상, 영문과 숫자를 포함해야 해요."); return; }
     if (!pwMatch) { setError("비밀번호가 일치하지 않아요."); return; }
-    if (!canSubmitForm) { setError("약관에 동의해주세요."); return; }
+    if (!canSubmitForm) { setError("필수 항목에 모두 동의해 주세요."); return; }
 
     setLoading(true);
     try {
@@ -218,28 +218,9 @@ export default function SignupPage() {
               )}
             </div>
 
-            {/* 약관 동의 */}
-            <div className="pt-1 space-y-2">
-              <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:brightness-95 px-4 py-3 rounded-[var(--radius-md)] transition-colors">
-                <input
-                  type="checkbox" checked={canSubmitForm}
-                  onChange={(e) => { setTerms(e.target.checked); setPrivacy(e.target.checked); }}
-                  className="w-5 h-5 accent-apricot-strong flex-shrink-0"
-                />
-                <span className="text-sm font-bold text-ink">약관에 모두 동의합니다</span>
-              </label>
-              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-[var(--radius-md)] hover:bg-surface-sunken transition-colors">
-                <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)}
-                  className="w-4 h-4 accent-apricot-strong flex-shrink-0" />
-                <span className="text-xs text-ink flex-1">이용약관 동의 <span className="text-apricot-strong">*</span></span>
-                <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-xs text-apricot-strong hover:underline flex-shrink-0">보기</a>
-              </label>
-              <label className="flex items-center gap-3 cursor-pointer px-4 py-1.5 rounded-[var(--radius-md)] hover:bg-surface-sunken transition-colors">
-                <input type="checkbox" checked={privacy} onChange={(e) => setPrivacy(e.target.checked)}
-                  className="w-4 h-4 accent-apricot-strong flex-shrink-0" />
-                <span className="text-xs text-ink flex-1">개인정보 처리방침 동의 <span className="text-apricot-strong">*</span></span>
-                <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-xs text-apricot-strong hover:underline flex-shrink-0">보기</a>
-              </label>
+            {/* 필수 동의 (약관·처리방침·보호자 확인·국외 이전) */}
+            <div className="pt-1">
+              <ConsentChecklist onChange={setAgreed} />
             </div>
 
             {error && (

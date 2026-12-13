@@ -96,7 +96,7 @@ const devProvider = isProductionDeploy
                 ...subscriptionOps,
                 prisma.userConsent.upsert({
                   where: { userId: user.id },
-                  create: { userId: user.id, termsAgreedAt: now, privacyAgreedAt: now },
+                  create: { userId: user.id, termsAgreedAt: now, privacyAgreedAt: now, guardianConfirmedAt: now, overseasTransferAgreedAt: now },
                   update: {},
                 }),
               ]);

@@ -207,7 +207,7 @@ export default function PrivacyPage() {
             </table>
           </div>
 
-          <p className="font-semibold mt-4 mb-2">개인정보의 국외 이전</p>
+          <p id="overseas" className="font-semibold mt-4 mb-2 scroll-mt-4">개인정보의 국외 이전</p>
           <p className="mb-2 text-ink-muted">
             서비스 제공을 위해 아래와 같이 일부 데이터가 국외로 이전·처리됩니다.
             회원가입 시 이에 대한 동의를 별도로 받습니다.

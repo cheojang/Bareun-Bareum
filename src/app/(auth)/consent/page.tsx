@@ -4,18 +4,19 @@ import { useState } from "react";
 import { Info } from "lucide-react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
+import { ConsentChecklist } from "@/components/auth/ConsentChecklist";
 
 /**
  * 약관·개인정보 동의 페이지.
- * 첫 로그인(가입) 후 동의 기록이 없는 회원에게 1회만 표시됩니다.
+ * 첫 로그인(가입) 후, 또는 필수 동의 항목이 추가된 뒤 아직 동의하지 않은 회원에게 표시됩니다.
+ * (2026-12: 보호자 확인·국외 이전 동의 추가 → 기존 회원도 1회 다시 거침)
  * 동의 일시는 DB(UserConsent)에 저장되어 법적 입증 자료가 됩니다.
  */
 export default function ConsentPage() {
-  const [terms, setTerms] = useState(false);
-  const [privacy, setPrivacy] = useState(false);
+  const [agreed, setAgreed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const canSubmit = terms && privacy;
+  const canSubmit = agreed;
 
   async function handleSubmit() {
     if (!canSubmit || loading) return;
@@ -36,7 +37,7 @@ export default function ConsentPage() {
       <div className="text-center mb-8">
         <h1 className="text-2xl font-black text-ink">약관에 동의해주세요</h1>
         <p className="text-ink-muted mt-2 text-sm">
-          서비스 이용을 위해 한 번만 동의하면 돼요
+          서비스 이용에 필요한 동의예요. 한 번만 하면 돼요
         </p>
       </div>
 
@@ -52,40 +53,10 @@ export default function ConsentPage() {
           </p>
         </div>
 
-        {/* 전체 동의 */}
-        <label className="flex items-center gap-3 cursor-pointer bg-apricot-soft hover:brightness-95 px-4 py-3 rounded-[var(--radius-md)] mb-3 transition-colors">
-          <input
-            type="checkbox"
-            checked={canSubmit}
-            onChange={(e) => { setTerms(e.target.checked); setPrivacy(e.target.checked); }}
-            className="w-5 h-5 accent-apricot-strong flex-shrink-0"
-          />
-          <span className="text-sm font-bold text-ink">아래 약관에 모두 동의합니다</span>
-        </label>
-
-        {/* 이용약관 */}
-        <label className="flex items-center gap-3 cursor-pointer px-4 py-2 rounded-[var(--radius-md)] mb-2 hover:bg-surface-sunken transition-colors">
-          <input
-            type="checkbox"
-            checked={terms}
-            onChange={(e) => setTerms(e.target.checked)}
-            className="w-5 h-5 accent-apricot-strong flex-shrink-0"
-          />
-          <span className="text-sm text-ink flex-1">이용약관 동의 <span className="text-apricot-strong">*</span></span>
-          <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-xs text-apricot-strong hover:underline flex-shrink-0">보기</a>
-        </label>
-
-        {/* 개인정보 */}
-        <label className="flex items-center gap-3 cursor-pointer px-4 py-2 rounded-[var(--radius-md)] mb-5 hover:bg-surface-sunken transition-colors">
-          <input
-            type="checkbox"
-            checked={privacy}
-            onChange={(e) => setPrivacy(e.target.checked)}
-            className="w-5 h-5 accent-apricot-strong flex-shrink-0"
-          />
-          <span className="text-sm text-ink flex-1">개인정보 처리방침 동의 <span className="text-apricot-strong">*</span></span>
-          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-xs text-apricot-strong hover:underline flex-shrink-0">보기</a>
-        </label>
+        {/* 필수 동의 (약관·처리방침·보호자 확인·국외 이전) */}
+        <div className="mb-5">
+          <ConsentChecklist onChange={setAgreed} />
+        </div>
 
         {error && (
           <p className="text-xs text-danger font-semibold text-center mb-3">{error}</p>
@@ -102,7 +73,7 @@ export default function ConsentPage() {
         </BubbleButton>
 
         {!canSubmit && (
-          <p className="text-xs text-center text-ink-subtle mt-3">필수 약관에 동의하면 시작할 수 있어요</p>
+          <p className="text-xs text-center text-ink-subtle mt-3">필수 항목에 모두 동의하면 시작할 수 있어요</p>
         )}
       </BubbleCard>
     </main>
