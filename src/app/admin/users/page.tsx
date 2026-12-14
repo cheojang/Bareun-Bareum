@@ -1,4 +1,7 @@
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
+import { isAdmin } from "@/lib/admin-auth";
+import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
@@ -7,7 +10,8 @@ export const dynamic = "force-dynamic";
 
 /**
  * 관리자 회원 목록/검색 — 사용자 문의 대응용.
- * 접근 제어는 admin/layout.tsx의 isAdmin 게이트가 담당.
+ * 접근 제어: admin/layout.tsx의 isAdmin 게이트 + 개인정보(이메일)를 직접 조회하므로
+ * 레이아웃 우회(부분 렌더링)에 대비해 페이지에서도 한 번 더 확인한다.
  */
 const PAGE_SIZE = 50;
 
@@ -16,6 +20,9 @@ export default async function AdminUsersPage({
 }: {
   searchParams: Promise<{ q?: string; page?: string }>;
 }) {
+  const session = await auth();
+  if (!isAdmin(session?.user?.email)) redirect("/dashboard");
+
   const sp = await searchParams;
   const q = (sp.q ?? "").trim();
   const page = Math.max(1, Number(sp.page ?? "1") || 1);

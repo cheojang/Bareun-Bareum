@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getSelectedChildId } from "@/lib/child-cookie";
 import { getKSTStartOfWeek, getKSTDateString } from "@/lib/kst-utils";
+import { weekOfMonthLabel } from "./week-label";
 import { computeAdaptiveDifficulty, DIFFICULTY_LABEL } from "@/lib/adaptive-difficulty";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
@@ -110,7 +111,7 @@ export default async function WeeklyReportPage() {
 
   // 주차 라벨: "6월 2주차 (6/8 ~ 6/14)" — 주 시작일 기준 계산 (렌더 순수성)
   const kstNow = new Date(thisWeekStart.getTime() + 9 * 60 * 60 * 1000);
-  const weekOfMonth = Math.ceil(kstNow.getUTCDate() / 7);
+  const weekLabel = weekOfMonthLabel(kstNow);
   const fmt = (d: Date) => {
     const k = new Date(d.getTime() + 9 * 60 * 60 * 1000);
     return `${k.getUTCMonth() + 1}/${k.getUTCDate()}`;
@@ -129,7 +130,7 @@ export default async function WeeklyReportPage() {
       <div>
         <h2 className="text-[22px] leading-[30px] font-bold tracking-[-0.015em] text-ink">주간 리포트</h2>
         <p className="text-sm text-ink-muted mt-1">
-          {kstNow.getUTCMonth() + 1}월 {weekOfMonth}주차 · {fmt(thisWeekStart)} ~ {fmt(weekEnd)} · {child.name}
+          {weekLabel.month}월 {weekLabel.week}주차 · {fmt(thisWeekStart)} ~ {fmt(weekEnd)} · {child.name}
         </p>
       </div>
 

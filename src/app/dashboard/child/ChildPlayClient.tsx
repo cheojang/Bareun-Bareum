@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, House, Star } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, House, Star, Volume2 } from "lucide-react";
 import { ConfettiEffect } from "@/components/child/ConfettiEffect";
 import { MascotCharacter } from "@/components/child/MascotCharacter";
 import { WordImage } from "@/components/ui/WordImage";
 import { SoriMascot } from "@/components/ui/SoriMascot";
+import { useTTS } from "@/lib/useTTS";
 import Link from "next/link";
 
 interface PlayWord {
@@ -27,6 +28,30 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
   const [score, setScore] = useState(0);
 
   const currentWord = playWords[currentIndex];
+
+  // 단어 듣기 — 학부모 연습 화면과 같은 /api/tts 훅(useTTS) 재사용, 실패 시 브라우저 음성으로 폴백
+  const { play, stop } = useTTS();
+  const [speaking, setSpeaking] = useState(false);
+
+  const speakWord = useCallback(async () => {
+    const word = playWords[currentIndex]?.word;
+    if (!word) return;
+    setSpeaking(true);
+    try {
+      await play(word);
+    } catch {
+      /* 재생 실패는 조용히 무시 */
+    } finally {
+      setSpeaking(false);
+    }
+  }, [play, playWords, currentIndex]);
+
+  // 카드가 바뀌거나 화면을 떠나면 재생 중인 소리를 끊는다
+  useEffect(() => {
+    return () => {
+      stop();
+    };
+  }, [currentIndex, stop]);
 
   function handleCorrect() {
     setShowSuccess(true);
@@ -120,6 +145,7 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
           <div className="w-full max-w-xs">
             {/* Big word card */}
             <div className="bg-surface-raised border border-line rounded-[var(--radius-xl)] p-8 text-center mb-6">
+              <p className="text-lg font-bold text-ink-muted mb-4">소리새를 따라 말해 볼까요?</p>
               <div className="flex justify-center mb-4">
                 <WordImage word={currentWord.word} imageSlug={currentWord.imageSlug} size="xl" />
               </div>
@@ -129,6 +155,18 @@ export function ChildPlayClient({ childName, mascotLevel, playWords }: Props) {
               <p className="text-base text-ink-muted leading-relaxed">
                 {currentWord.sampleSentence}
               </p>
+              <button
+                onClick={speakWord}
+                aria-label={`${currentWord.word} 듣기`}
+                className={`bubble-btn mt-5 mx-auto w-20 h-20 rounded-full flex flex-col items-center justify-center gap-0.5 border font-bold ${
+                  speaking
+                    ? "bg-sky text-on-sky border-sky"
+                    : "bg-sky-soft text-sky-strong border-line"
+                }`}
+              >
+                <Volume2 className="w-7 h-7" strokeWidth={1.75} aria-hidden />
+                <span className="text-sm leading-none">듣기</span>
+              </button>
             </div>
 
             {/* Action buttons */}

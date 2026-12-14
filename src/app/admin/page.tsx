@@ -822,7 +822,7 @@ function BulkSeedPanel() {
     const ts = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
     if (data.message) {
-      setLog((prev) => [`[${ts}] 완료 — 전체 패턴 ${data.donePatterns}개, 단어쌍 ${data.totalWordPairs?.toLocaleString()}개`, ...prev]);
+      setLog((prev) => [`[${ts}] 완료 — 모든 패턴 처리됨, 단어쌍 ${data.totalWordPairs?.toLocaleString()}개`, ...prev]);
       await fetchStatus();
       return false; // 더 이상 할 것 없음
     }
@@ -833,7 +833,7 @@ function BulkSeedPanel() {
       ...prev,
     ].slice(0, 50));
     await fetchStatus();
-    return data.remainingPatterns > 0;
+    return Number(data.remainingPatterns) > 0;
   }, [fetchStatus]);
 
   const handleStart = useCallback(async () => {
@@ -856,11 +856,17 @@ function BulkSeedPanel() {
 
   if (!status) return null;
 
-  const patternPct = status.totalPatterns > 0
-    ? Math.round((status.donePatterns / status.totalPatterns) * 100) : 0;
+  // 서버의 donePatterns는 DB의 PhonemeTemplate 전체 행 수라 목록(PHONEME_COMBINATIONS)에 없는
+  // 템플릿(수동·구버전 생성분)까지 세어 total을 넘을 수 있다. remaining은 목록 기준이므로
+  // 완료 수 = total - remaining 으로 같은 기준에 맞추고, 0~total로 제한한다.
+  const totalPatterns = Math.max(0, status.totalPatterns);
+  const remainingPatterns = Math.min(totalPatterns, Math.max(0, status.remainingPatterns));
+  const donePatterns = Math.min(totalPatterns, Math.max(0, totalPatterns - remainingPatterns));
+  const patternPct = totalPatterns > 0
+    ? Math.min(100, Math.round((donePatterns / totalPatterns) * 100)) : 0;
   const pairPct = status.targetWordPairs > 0
-    ? Math.round((status.totalWordPairs / status.targetWordPairs) * 100) : 0;
-  const isDone = status.remainingPatterns === 0;
+    ? Math.min(100, Math.round((status.totalWordPairs / status.targetWordPairs) * 100)) : 0;
+  const isDone = remainingPatterns === 0;
 
   return (
     <Card>
@@ -883,13 +889,13 @@ function BulkSeedPanel() {
       <div className="grid grid-cols-2 gap-3 mb-4">
         <div className="border border-line rounded-[var(--radius-md)] p-4">
           <p className="text-2xl font-bold text-sky-strong">
-            {status.donePatterns} <span className="text-base font-semibold">/ {status.totalPatterns}</span>
+            {donePatterns} <span className="text-base font-semibold">/ {totalPatterns}</span>
           </p>
           <p className="text-xs text-ink-muted font-semibold mt-1">발음교정 패턴 완료</p>
           <div className="mt-2 h-2 bg-surface-sunken rounded-full overflow-hidden">
             <div className="h-full bg-sky-strong rounded-full transition-all" style={{ width: `${patternPct}%` }} />
           </div>
-          <p className="text-xs text-ink-muted mt-1">{patternPct}% · 남은 패턴 {status.remainingPatterns}개</p>
+          <p className="text-xs text-ink-muted mt-1">{patternPct}% · 남은 패턴 {remainingPatterns}개</p>
         </div>
         <div className="border border-line rounded-[var(--radius-md)] p-4">
           <p className="text-2xl font-bold text-leaf">
@@ -944,7 +950,7 @@ function BulkSeedPanel() {
               disabled={running}
               className="w-4 h-4 accent-apricot-strong"
             />
-            <span className="text-sm font-semibold text-ink">자동 반복 ({status.remainingPatterns}패턴 끝까지)</span>
+            <span className="text-sm font-semibold text-ink">자동 반복 ({remainingPatterns}패턴 끝까지)</span>
           </label>
           {running && (
             <div className="flex items-center gap-1.5 text-xs text-apricot-strong font-semibold">

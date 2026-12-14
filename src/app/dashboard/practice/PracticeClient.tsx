@@ -1,5 +1,6 @@
 "use client";
 
+import { josa } from "@/lib/josa";
 import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 import {
   ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, House, Info, Lightbulb, Mic, Play,
@@ -635,7 +636,8 @@ export function PracticeClient({
     }
   }, [playWord]);
 
-  const { recState, startRec, stopRec, playRec, resetRec } = useRecorder();
+  const { recState, elapsedSec, micError, startRec, stopRec, playRec, resetRec } = useRecorder();
+  const recTime = `${String(Math.floor(elapsedSec / 60)).padStart(2, "0")}:${String(elapsedSec % 60).padStart(2, "0")}`;
 
   useEffect(() => { resetRec(); }, [currentIndex, resetRec]);
 
@@ -674,7 +676,7 @@ export function PracticeClient({
         setDotSlots(Array.from({ length: s3Items.length }, () => Array(MAX_DOTS).fill(null)));
         setAllSentences(data.sentences as string[]);
       } catch {
-        const fallback: PracticeItem[] = allWords.slice(0, 5).map((w) => ({ text: `${w}을 말해봐요!`, kind: "sentence" }));
+        const fallback: PracticeItem[] = allWords.slice(0, 5).map((w) => ({ text: `${josa(w, "을/를")} 말해 봐요!`, kind: "sentence" }));
         setItems(fallback);
         setDotSlots(Array.from({ length: fallback.length }, () => Array(MAX_DOTS).fill(null)));
         setAllSentences(fallback.map((f) => f.text));
@@ -1003,24 +1005,29 @@ export function PracticeClient({
                 {!stage3Loading && (
                   <>
                     {recState === "idle" && (
-                      <button onClick={startRec} className="flex items-center gap-1 h-9 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] bg-surface-raised hover:bg-surface-sunken border-line-strong text-ink">
+                      <button onClick={startRec} className="flex items-center gap-1 h-11 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] bg-surface-raised hover:bg-surface-sunken border-line-strong text-ink">
                         <Mic className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                         <span className="text-xs font-bold leading-none">녹음</span>
                       </button>
                     )}
                     {recState === "recording" && (
-                      <button onClick={stopRec} className="flex items-center gap-1 h-9 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] animate-pulse bg-danger-soft border-danger text-danger">
+                      <button onClick={stopRec} aria-label="녹음 중지" className="flex items-center gap-2 h-11 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] bg-danger-soft border-danger text-danger">
+                        <span className="relative flex w-3 h-3" aria-hidden>
+                          <span className="absolute inset-0 rounded-full bg-danger opacity-60 animate-ping" />
+                          <span className="relative w-3 h-3 rounded-full bg-danger" />
+                        </span>
+                        <span className="text-sm font-bold leading-none tabular-nums" aria-live="off">{recTime}</span>
                         <Square className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                         <span className="text-xs font-bold leading-none">중지</span>
                       </button>
                     )}
                     {recState === "recorded" && (
                       <>
-                        <button onClick={playRec} className="flex items-center gap-1 h-9 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] bg-surface-raised hover:bg-surface-sunken border-line-strong text-ink">
+                        <button onClick={playRec} className="flex items-center gap-1 h-11 px-3 rounded-[var(--radius-md)] border transition-all active:scale-[0.98] bg-surface-raised hover:bg-surface-sunken border-line-strong text-ink">
                           <Play className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                           <span className="text-xs font-bold leading-none">듣기</span>
                         </button>
-                        <button onClick={resetRec} aria-label="다시 녹음" className="w-9 h-9 flex items-center justify-center rounded-[var(--radius-md)] bg-surface-raised border border-line-strong text-ink-muted transition-all active:scale-[0.98] hover:bg-surface-sunken" title="다시 녹음">
+                        <button onClick={resetRec} aria-label="다시 녹음" className="w-11 h-11 flex items-center justify-center rounded-[var(--radius-md)] bg-surface-raised border border-line-strong text-ink-muted transition-all active:scale-[0.98] hover:bg-surface-sunken" title="다시 녹음">
                           <RotateCcw className="w-5 h-5" strokeWidth={1.75} aria-hidden />
                         </button>
                       </>
@@ -1040,6 +1047,14 @@ export function PracticeClient({
                 )}
               </div>
             </div>
+            {!stage3Loading && recState === "recording" && (
+              <p className="flex items-center justify-end gap-1.5 px-1 -mt-1 mb-2.5 text-xs font-bold text-danger" role="status">
+                녹음 중이에요 · 중지하려면 한 번 더 누르세요
+              </p>
+            )}
+            {!stage3Loading && recState === "idle" && micError && (
+              <p className="px-1 -mt-1 mb-2.5 text-xs font-semibold text-danger text-right" role="alert">{micError}</p>
+            )}
 
             {/* 연습 카드 */}
             <div className="relative w-full bg-surface-raised rounded-[var(--radius-lg)] border border-line text-center">
@@ -1084,7 +1099,7 @@ export function PracticeClient({
                         <div className="flex items-center justify-center gap-2">
                           <div className="text-center min-w-0 flex-shrink-0">
                             <p className="text-xs text-ink-muted mb-0.5">아이 발음</p>
-                            <p className="font-bold text-danger whitespace-nowrap" style={{ fontSize: compareLeft }}>{childPron}</p>
+                            <p className="font-bold text-apricot-strong whitespace-nowrap" style={{ fontSize: compareLeft }}>{childPron}</p>
                           </div>
                           <span className="text-xl text-ink-subtle flex-shrink-0">→</span>
                           <div className="text-center min-w-0 flex-shrink-0">
