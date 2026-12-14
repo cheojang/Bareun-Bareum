@@ -43,7 +43,7 @@ function RecordDocument({ record, childName }: { record: RecordData; childName: 
       : [];
   } catch {}
 
-  const wordCards = recWords.filter((w) => WORD_IMAGE_SLUGS[w]).slice(0, 10);
+  const wordCards = recWords.filter((w) => WORD_IMAGE_SLUGS[w]).slice(0, 5);
   const steps = record.geminiFeedback
     ? [
         record.geminiFeedback.trainingStep1,

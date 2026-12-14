@@ -124,7 +124,7 @@ export function buildLocalGuide(targetWord: string, childWord: string): Training
   // ── 초성 탈락·첨가·모음·동화 등 자모를 하나 특정하기 어려운 경우 ──
   if (!tj || errorType === "모음 오류" || errorType === "동화" || errorType === "복합오류" || errorType === "초성첨가" || errorType === "음절첨가") {
     const what =
-      errorType === "모음 오류" ? "모음(입 모양)이 달라져" :
+      errorType === "모음 오류" ? (tj && cj ? `모음 '${tj}'가 '${cj}'처럼 입 모양이 달라져` : "모음(입 모양)이 달라져") :
       errorType === "동화" ? "받침 소리가 옆 소리의 영향을 받아 바뀌어" :
       errorType === "초성첨가" || errorType === "음절첨가" ? "없던 소리가 끼어들어" :
       "소리가 달라져";

@@ -80,7 +80,7 @@ export function PrintClient({ data }: { data: PrintData }) {
       : [];
   } catch {}
 
-  const wordCards = recWords.filter((w) => WORD_IMAGE_SLUGS[w]).slice(0, 10);
+  const wordCards = recWords.filter((w) => WORD_IMAGE_SLUGS[w]).slice(0, 5);
 
   const steps = data.geminiFeedback
     ? [

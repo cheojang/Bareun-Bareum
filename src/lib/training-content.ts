@@ -28,6 +28,23 @@ export interface FeedbackSource {
   geminiFeedback: FeedbackShape | null;
 }
 
+/** 비표준 의성어·같은 글자 반복("랄라", "룰루", "루루")은 연습 단어로 쓰지 않는다 */
+const NONWORD_BLOCKLIST = new Set(["랄라", "룰루", "루루", "라라", "리리", "롤로", "랄랄"]);
+export function cleanRecommendedWords(words: unknown): string[] {
+  if (!Array.isArray(words)) return [];
+  return words
+    .filter((w): w is string => typeof w === "string")
+    .map((w) => w.trim())
+    .filter((w) => w.length >= 1 && !NONWORD_BLOCKLIST.has(w) && !(w.length === 2 && w[0] === w[1]));
+}
+function cleanWordsJson(json: string): string {
+  try {
+    return JSON.stringify(cleanRecommendedWords(JSON.parse(json)));
+  } catch {
+    return json;
+  }
+}
+
 function usable(f: FeedbackShape | null | undefined): f is FeedbackShape {
   if (!f) return false;
   const steps = [f.trainingStep1, f.trainingStep2, f.trainingStep3, f.trainingStep4];
@@ -41,7 +58,7 @@ export async function resolveFeedback(records: FeedbackSource[]): Promise<Map<st
   const out = new Map<string, FeedbackShape>();
   const missing: FeedbackSource[] = [];
   for (const r of records) {
-    if (usable(r.geminiFeedback)) out.set(r.id, r.geminiFeedback);
+    if (usable(r.geminiFeedback)) out.set(r.id, { ...r.geminiFeedback, recommendedWords: cleanWordsJson(r.geminiFeedback.recommendedWords) });
     else missing.push(r);
   }
   if (missing.length === 0) return out;
@@ -65,7 +82,7 @@ export async function resolveFeedback(records: FeedbackSource[]): Promise<Map<st
   for (const r of missing) {
     const cached = byPair.get(`${r.targetWord}\u0000${r.childPronunciation}`);
     if (cached) {
-      out.set(r.id, cached);
+      out.set(r.id, { ...cached, recommendedWords: cleanWordsJson(cached.recommendedWords) });
       continue;
     }
     // ③ 로컬 훈련 가이드 — 단어쌍만으로 즉시 생성

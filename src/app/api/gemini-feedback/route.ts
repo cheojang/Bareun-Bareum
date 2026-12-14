@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from '@/lib/prisma';
 import { getGeminiFeedbackStream } from '@/lib/gemini-client';
+import { cleanRecommendedWords } from "@/lib/training-content";
 import { auth } from '@/lib/auth';
 
 // ── 스트리밍 중 완성된 문자열 필드 추출 (안전하게 닫힌 것만) ──────────────
@@ -218,7 +219,7 @@ export async function POST(request: NextRequest) {
     if (globalCache) {
       console.log("[Cache-DB] 글로벌 HIT:", errorRecord.targetWord, `(총 ${globalCache.hitCount + 1}회)`);
       let recWords: string[] = [];
-      try { recWords = JSON.parse(globalCache.recommendedWords); } catch {}
+      try { recWords = cleanRecommendedWords(JSON.parse(globalCache.recommendedWords)); } catch {}
 
       // 회원 기록이면 글로벌 캐시 내용을 개인 GeminiFeedback으로도 저장
       // → 분석기록(분석 후 펼침)에 처방전이 정상 표시됨 (이전엔 캐시 HIT 시 저장 누락)
@@ -285,7 +286,7 @@ export async function POST(request: NextRequest) {
     if (cachedFeedback) {
       const cached = cachedFeedback;
       let recWords: string[] = [];
-      try { recWords = JSON.parse(cached.recommendedWords); } catch {}
+      try { recWords = cleanRecommendedWords(JSON.parse(cached.recommendedWords)); } catch {}
 
       return NextResponse.json({
         patternName:      errorRecord.errorPattern,
