@@ -6,8 +6,8 @@ import { SoriMascot, SoriLogo } from "@/components/ui/SoriMascot";
 import { LandingPrice } from "@/components/billing/LandingPrice";
 import { BusinessInfoLines } from "@/components/BusinessInfo";
 
-// 앱 버전 — 배포 전 수동으로 갱신
-const APP_VERSION = "v1.3.0";
+// 앱 버전 — 앱 내부(설정·사이드바)와 같은 NEXT_PUBLIC_APP_VERSION 사용. 미설정이면 표시하지 않음.
+const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION;
 // 빌드(배포) 시점이 KST로 자동 기록됨. 정적 렌더 시 빌드 타임에 1회 평가.
 const BUILD_TIME = new Intl.DateTimeFormat("ko-KR", {
   timeZone: "Asia/Seoul",
@@ -30,12 +30,12 @@ export default function LandingPage() {
             <SoriLogo size={36} />
             <div>
               <span className="text-lg font-black text-ink leading-none block">바른발음</span>
-              <span className="text-xs text-ink-muted font-semibold tracking-wide">AI 발음 홈케어</span>
+              <span className="text-sm text-ink-muted font-semibold tracking-wide">AI 발음 홈케어</span>
             </div>
           </div>
           <Link
             href="/login"
-            className="text-sm font-bold text-ink-muted hover:text-apricot-strong transition-colors px-2 py-1"
+            className="inline-flex min-h-11 items-center text-sm font-bold text-ink-muted hover:text-apricot-strong transition-colors px-2"
           >
             로그인
           </Link>
@@ -64,8 +64,8 @@ export default function LandingPage() {
               시작하기
             </BubbleButton>
           </Link>
-          <p className="text-xs text-ink-muted mt-3">가입 30초 · 카카오/구글 로그인</p>
-          <Link href="/login?guest=1" className="block mt-3 text-xs text-ink-muted hover:text-ink-muted transition-colors">
+          <p className="text-sm text-ink-muted mt-3">가입 30초 · 카카오/구글 로그인</p>
+          <Link href="/login?guest=1" className="inline-flex min-h-11 items-center mt-1 text-sm text-ink-muted hover:text-ink transition-colors">
             가입 없이 체험하기 →
           </Link>
         </div>
@@ -159,7 +159,7 @@ export default function LandingPage() {
             <BubbleCard className="text-center">
               <p className="text-sm text-ink-muted mb-2">일반 언어치료센터</p>
               <p className="text-3xl font-black text-ink">60,000원</p>
-              <p className="text-xs text-ink-muted mt-1">1회 방문 평균 비용</p>
+              <p className="text-sm text-ink-muted mt-1">1회 방문 평균 비용</p>
               <div className="h-px bg-line my-4" />
               <div className="space-y-2 text-left">
                 <CompareItem text="주 1~2회 방문" muted />
@@ -172,7 +172,7 @@ export default function LandingPage() {
             {/* 바른발음 */}
             <BubbleCard color="peach" className="text-center relative">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                <span className="bg-apricot text-on-apricot text-xs font-bold px-3 py-1 rounded-full">
+                <span className="bg-apricot text-on-apricot text-sm font-bold px-3 py-1 rounded-full">
                   추천
                 </span>
               </div>
@@ -198,7 +198,7 @@ export default function LandingPage() {
             전문 상담과 병행하면<br />
             꾸준한 연습에 <span className="text-leaf">큰 도움</span>이 돼요
           </h2>
-          <p className="text-sm text-ink-muted mb-10 max-w-md mx-auto leading-relaxed">
+          <p className="text-base text-ink-muted mb-10 max-w-md mx-auto leading-relaxed">
             바른발음은 전문 치료를 대체하는 것이 아니라,<br />
             센터 상담 사이의 공백을 메워 효과를 높여줘요.
           </p>
@@ -210,7 +210,7 @@ export default function LandingPage() {
               </div>
               <div className="text-left">
                 <p className="font-bold text-ink text-sm">센터 상담 (주 1~2회)</p>
-                <p className="text-xs text-ink-muted">전문가 진단 · 치료 방향 설정</p>
+                <p className="text-sm text-ink-muted">전문가 진단 · 치료 방향 설정</p>
               </div>
             </div>
             <div className="flex justify-center my-2">
@@ -222,7 +222,7 @@ export default function LandingPage() {
               </div>
               <div className="text-left">
                 <p className="font-bold text-ink text-sm">바른발음 홈케어 (매일)</p>
-                <p className="text-xs text-ink-muted">배운 내용 복습 · 새 오류 즉시 교정</p>
+                <p className="text-sm text-ink-muted">배운 내용 복습 · 새 오류 즉시 교정</p>
               </div>
             </div>
             <div className="h-px bg-line my-4" />
@@ -232,7 +232,7 @@ export default function LandingPage() {
               </div>
               <div className="text-left">
                 <p className="font-bold text-apricot-strong text-sm">꾸준한 연습 습관</p>
-                <p className="text-xs text-ink-muted">매일 연습으로 배운 내용을 잊지 않게 도와줘요</p>
+                <p className="text-sm text-ink-muted">매일 연습으로 배운 내용을 잊지 않게 도와줘요</p>
               </div>
             </div>
           </div>
@@ -263,7 +263,7 @@ export default function LandingPage() {
           <h2 className="text-2xl md:text-3xl font-black text-ink mb-4">
             오늘 시작하면<br />내일부터 달라져요
           </h2>
-          <p className="text-sm text-ink-muted leading-relaxed">
+          <p className="text-base text-ink-muted leading-relaxed">
             가입 즉시 무료로 사용할 수 있어요.<br />
             우리 아이 발음, 오늘 확인해보세요.
           </p>
@@ -275,9 +275,9 @@ export default function LandingPage() {
         <p className="text-xs text-ink-muted mb-3 leading-relaxed">
           바른발음은 학습 보조 도구이며 의료기기가 아닙니다.
         </p>
-        <div className="flex justify-center gap-4 text-xs text-ink-muted">
-          <Link href="/terms" className="hover:underline">이용약관</Link>
-          <Link href="/privacy" className="hover:underline">개인정보 처리방침</Link>
+        <div className="flex justify-center gap-4 text-sm text-ink-muted">
+          <Link href="/terms" className="inline-flex min-h-11 items-center hover:underline">이용약관</Link>
+          <Link href="/privacy" className="inline-flex min-h-11 items-center hover:underline">개인정보 처리방침</Link>
         </div>
         {/* 사업자 정보 (전자상거래법 제10조 필수 표시 사항 — PG 가맹점 심사 확인 대상) */}
         <p className="text-xs text-ink-muted mt-4 leading-relaxed">
@@ -286,7 +286,7 @@ export default function LandingPage() {
 
         <p className="text-xs text-ink-muted mt-3">© 2026 바른발음</p>
         <p className="text-xs text-ink-muted mt-1.5">
-          {APP_VERSION} · {BUILD_TIME} 배포
+          {APP_VERSION ? `v${APP_VERSION} · ` : ""}{BUILD_TIME} 배포
         </p>
       </footer>
     </main>
@@ -298,7 +298,7 @@ export default function LandingPage() {
 function PainCard({ text }: { text: string }) {
   return (
     <BubbleCard>
-      <p className="text-sm text-ink leading-relaxed">{text}</p>
+      <p className="text-base text-ink leading-relaxed">{text}</p>
     </BubbleCard>
   );
 }
@@ -310,7 +310,7 @@ function StepCard({ step, title, desc }: { step: number; title: string; desc: st
         {step}
       </div>
       <h3 className="font-black text-ink mb-2">{title}</h3>
-      <p className="text-sm text-ink-muted leading-relaxed">{desc}</p>
+      <p className="text-base text-ink-muted leading-relaxed">{desc}</p>
     </div>
   );
 }
@@ -319,7 +319,7 @@ function TimelineItem({ title, desc }: { title: string; desc: string }) {
   return (
     <div>
       <p className="font-bold text-ink text-sm mb-0.5">{title}</p>
-      <p className="text-xs text-ink-muted leading-relaxed">{desc}</p>
+      <p className="text-base text-ink-muted leading-relaxed">{desc}</p>
     </div>
   );
 }
@@ -332,7 +332,7 @@ function CompareItem({ text, muted }: { text: string; muted?: boolean }) {
       ) : (
         <Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />
       )}
-      <p className={`text-xs leading-relaxed ${muted ? "text-ink-muted" : "font-bold text-ink"}`}>{text}</p>
+      <p className={`text-sm leading-relaxed ${muted ? "text-ink-muted" : "font-bold text-ink"}`}>{text}</p>
     </div>
   );
 }
@@ -342,7 +342,7 @@ function FeatureCard({ icon: Icon, title, desc }: { icon: LucideIcon; title: str
     <BubbleCard padding="sm">
       <Icon className="w-6 h-6 text-apricot-strong mb-2" strokeWidth={1.75} aria-hidden />
       <h3 className="font-bold text-ink text-sm mb-1">{title}</h3>
-      <p className="text-xs text-ink-muted leading-relaxed">{desc}</p>
+      <p className="text-sm text-ink-muted leading-relaxed">{desc}</p>
     </BubbleCard>
   );
 }

@@ -18,7 +18,7 @@ export default function PrivacyPage() {
 
       {/* 헤더 */}
       <div className="mb-8">
-        <Link href="/" className="text-sm text-apricot-strong hover:underline">← 홈으로</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-apricot-strong hover:underline">← 홈으로</Link>
         <h1 className="text-2xl font-black mt-4 mb-1">개인정보 처리방침</h1>
         <p className="text-sm text-ink-muted">시행일: {EFFECTIVE_DATE}</p>
         <p className="text-xs text-ink-muted mt-0.5">{REVISION_NOTE}</p>
@@ -26,8 +26,8 @@ export default function PrivacyPage() {
 
       {/* 요약 박스 */}
       <div className="bg-sky-soft rounded-[var(--radius-lg)] px-5 py-4 mb-8">
-        <p className="font-bold text-sm mb-2">개인정보 처리 요약</p>
-        <ul className="text-sm text-ink-muted space-y-1">
+        <p className="font-bold text-base mb-2">개인정보 처리 요약</p>
+        <ul className="text-base text-ink-muted space-y-1">
           <li className="flex gap-2"><Check className="w-5 h-5 mt-px text-sky-strong flex-shrink-0" strokeWidth={1.75} aria-hidden /><span>수집 정보: 이메일, 아이 닉네임·생년월일(선택)·사진(선택), 발음 연습 기록</span></li>
           <li className="flex gap-2"><Check className="w-5 h-5 mt-px text-sky-strong flex-shrink-0" strokeWidth={1.75} aria-hidden /><span>제3자 제공: 없음 / AI 분석을 위해 Google(미국)에 일부 데이터 처리 위탁 (제6조)</span></li>
           <li className="flex gap-2"><Check className="w-5 h-5 mt-px text-sky-strong flex-shrink-0" strokeWidth={1.75} aria-hidden /><span>보유 기간: 회원 탈퇴 후 30일 이내 삭제</span></li>
@@ -35,7 +35,7 @@ export default function PrivacyPage() {
         </ul>
       </div>
 
-      <div className="space-y-8 text-sm leading-relaxed">
+      <div className="space-y-8 text-base leading-relaxed">
 
         {/* 제1조 */}
         <section>
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-bold text-base mb-2">제4조 (개인정보의 보유 및 이용 기간)</h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs border-collapse">
+            <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="bg-surface-sunken">
                   <th className="text-left px-3 py-2 rounded-tl-lg">항목</th>
@@ -171,7 +171,7 @@ export default function PrivacyPage() {
           <h2 className="font-bold text-base mb-2">제6조 (개인정보 처리 위탁)</h2>
           <p className="mb-2">회사는 서비스 운영을 위해 아래와 같이 개인정보 처리를 위탁합니다.</p>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs border-collapse">
+            <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="bg-surface-sunken">
                   <th className="text-left px-3 py-2 rounded-tl-lg">수탁자</th>
@@ -212,7 +212,7 @@ export default function PrivacyPage() {
             서비스 제공을 위해 아래와 같이 일부 데이터가 국외로 이전·처리됩니다.
             회원가입 시 이에 대한 동의를 별도로 받습니다.
           </p>
-          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-xs">
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-sm">
             <p className="font-semibold text-ink">① AI 발음 분석</p>
             <p><span className="font-semibold text-ink">이전받는 자:</span> Google LLC (Gemini API)</p>
             <p><span className="font-semibold text-ink">이전 국가:</span> 미국</p>
@@ -221,14 +221,14 @@ export default function PrivacyPage() {
             <p><span className="font-semibold text-ink">이용 목적:</span> 발음 오류 분석 및 맞춤 훈련법 생성</p>
             <p><span className="font-semibold text-ink">보유 기간:</span> Google은 API 정책상 분석 처리 목적 외 저장하지 않으며, 자세한 내용은 Google 개인정보처리방침을 따릅니다.</p>
           </div>
-          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-xs mt-2">
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-sm mt-2">
             <p className="font-semibold text-ink">② 웹 서버 운영</p>
             <p><span className="font-semibold text-ink">이전받는 자:</span> Vercel Inc. · <span className="font-semibold text-ink">이전 국가:</span> 미국</p>
             <p><span className="font-semibold text-ink">이전 항목:</span> 서비스 이용 중 서버를 거치는 회원 정보·연습 기록·접속 로그</p>
             <p><span className="font-semibold text-ink">이전 시기·방법:</span> 서비스 이용 시 암호화(TLS) 네트워크 전송 · <span className="font-semibold text-ink">목적:</span> 웹 서버 처리</p>
             <p><span className="font-semibold text-ink">보유 기간:</span> 처리 후 저장하지 않으며, 접속 로그는 Vercel 정책에 따른 기간 동안 보관</p>
           </div>
-          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-xs mt-2">
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-ink-muted space-y-1 text-sm mt-2">
             <p className="font-semibold text-ink">③ 회원가입 인증 메일</p>
             <p><span className="font-semibold text-ink">이전받는 자:</span> Resend Inc. · <span className="font-semibold text-ink">이전 국가:</span> 미국</p>
             <p><span className="font-semibold text-ink">이전 항목:</span> 이메일 주소 · <span className="font-semibold text-ink">목적:</span> 인증 메일 발송</p>
@@ -284,7 +284,7 @@ export default function PrivacyPage() {
             <p><span className="font-semibold text-ink">이메일:</span>{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a>
             </p>
-            <p className="mt-1 text-xs">
+            <p className="mt-1 text-sm">
               개인정보 침해 관련 신고는 개인정보보호위원회(privacy.go.kr) 또는
               한국인터넷진흥원(118)에 문의하실 수 있습니다.
             </p>
@@ -294,7 +294,7 @@ export default function PrivacyPage() {
         {/* 사업자 정보 (전자상거래법 제10조 필수 표시 사항) */}
         <section>
           <h2 className="font-bold text-base mb-2">사업자 정보</h2>
-          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-xs text-ink-muted leading-relaxed">
+          <div className="bg-surface-sunken rounded-[var(--radius-md)] px-4 py-3 text-sm text-ink-muted leading-relaxed">
             <p><BusinessInfoLines /></p>
           </div>
         </section>
@@ -312,8 +312,8 @@ export default function PrivacyPage() {
 
       {/* 하단 링크 */}
       <div className="mt-10 pt-6 border-t border-line flex gap-4 text-xs text-ink-muted">
-        <Link href="/terms" className="hover:underline">이용약관</Link>
-        <Link href="/" className="hover:underline">홈으로</Link>
+        <Link href="/terms" className="inline-flex min-h-11 items-center hover:underline">이용약관</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center hover:underline">홈으로</Link>
       </div>
     </div>
   );

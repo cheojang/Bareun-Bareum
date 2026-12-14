@@ -64,6 +64,7 @@ export default function OnboardingPage() {
   async function handlePhotoFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    setError("");
     if (!file.type.startsWith("image/")) { setError("이미지 파일만 선택해주세요."); return; }
     try {
       const compressed = await compressToSquare(file);
@@ -106,6 +107,7 @@ export default function OnboardingPage() {
         <button
           type="button"
           onClick={() => setShowAvatarPicker(true)}
+          aria-label="캐릭터 또는 사진 선택"
           className="relative inline-block mb-4 group"
         >
           <div className="w-24 h-24 rounded-full overflow-hidden flex items-center justify-center bg-apricot-soft transition-transform group-hover:scale-105">
@@ -133,6 +135,7 @@ export default function OnboardingPage() {
         ref={fileInputRef}
         type="file"
         accept="image/*"
+        aria-label="아이 사진 업로드"
         className="hidden"
         onChange={handlePhotoFile}
       />
@@ -140,13 +143,15 @@ export default function OnboardingPage() {
       <BubbleCard className="w-full max-w-sm">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
-            <label className="block text-sm font-semibold text-ink mb-2">
+            <label htmlFor="child-name" className="block text-sm font-semibold text-ink mb-2">
               아이 이름 또는 별명 <span className="text-apricot-strong">*</span>
             </label>
             <input
+              id="child-name"
               type="text"
+              aria-label="아이 이름 또는 별명"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => { setName(e.target.value); setError(""); }}
               placeholder="별명이나 이름을 등록해주세요"
               className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
               maxLength={20}
@@ -162,7 +167,8 @@ export default function OnboardingPage() {
                 <button
                   key={g}
                   type="button"
-                  onClick={() => setGender(gender === g ? "" : g)}
+                  onClick={() => { setGender(gender === g ? "" : g); setError(""); }}
+                  aria-pressed={gender === g}
                   className={`flex-1 h-11 rounded-[var(--radius-md)] border font-bold text-sm transition-colors ${
                     gender === g
                       ? "bg-apricot-soft border-apricot-strong text-apricot-strong"
@@ -176,13 +182,15 @@ export default function OnboardingPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-ink mb-2">
+            <label htmlFor="child-birthdate" className="block text-sm font-semibold text-ink mb-2">
               생년월일 <span className="text-ink-subtle font-normal">(선택)</span>
             </label>
             <input
+              id="child-birthdate"
               type="date"
+              aria-label="아이 생년월일"
               value={birthDate}
-              onChange={(e) => setBirthDate(e.target.value)}
+              onChange={(e) => { setBirthDate(e.target.value); setError(""); }}
               max={today}
               className="w-full h-[52px] px-4 text-[17px] text-ink border border-line-strong rounded-[var(--radius-md)] bg-surface-raised placeholder:text-ink-subtle outline-none focus:border-apricot-strong focus:shadow-[var(--focus-ring)] transition-colors"
             />
@@ -223,7 +231,7 @@ export default function OnboardingPage() {
                 <button
                   key={p.path}
                   type="button"
-                  onClick={() => { setSelectedAvatar(p.path); setPhotoPreview(null); setShowAvatarPicker(false); }}
+                  onClick={() => { setSelectedAvatar(p.path); setPhotoPreview(null); setShowAvatarPicker(false); setError(""); }}
                   className="flex flex-col items-center gap-1 group"
                 >
                   <div className={`w-14 h-14 rounded-full overflow-hidden ring-2 transition-all ${

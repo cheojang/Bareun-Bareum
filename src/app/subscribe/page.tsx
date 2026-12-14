@@ -6,7 +6,7 @@ import { GooglePlayBillingButton } from "@/components/billing/GooglePlayBillingB
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { PREMIUM_MONTHLY_PRICE_LABEL } from "@/lib/billing";
 import Link from "next/link";
-import { Check, CircleAlert, Gift, X } from "lucide-react";
+import { Check, CircleAlert, Gift } from "lucide-react";
 
 interface Props {
   searchParams: Promise<{ failed?: string }>;
@@ -113,15 +113,22 @@ export default async function SubscribePage({ searchParams }: Props) {
               <p className="font-black text-ink text-lg">무료 플랜</p>
               <p className="text-ink-muted text-sm">기본 기능 이용</p>
             </div>
-            {!isPremiumActive && !isCancelledButActive && (
+            {!isGuest && !!userId && !isPremiumActive && !isCancelledButActive && (
               <PastelBadge color="yellow">현재 이용 중</PastelBadge>
+            )}
+            {(isGuest || !userId) && (
+              <Link
+                href="/login"
+                className="inline-flex min-h-11 items-center text-sm font-bold text-apricot-strong hover:underline"
+              >
+                로그인하고 시작하기
+              </Link>
             )}
           </div>
           <ul className="space-y-1 text-sm text-ink-muted">
             <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />AI 조음 분석 (월 10회)</li>
             <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />단계별 반복 연습</li>
             <li className="flex items-center gap-2"><Check className="w-5 h-5 text-leaf flex-shrink-0" strokeWidth={1.75} aria-hidden />종합 진단 보고서</li>
-            <li className="flex items-center gap-2"><X className="w-5 h-5 text-ink-subtle flex-shrink-0" strokeWidth={1.75} aria-hidden />AI 분석 무제한</li>
           </ul>
         </BubbleCard>
 

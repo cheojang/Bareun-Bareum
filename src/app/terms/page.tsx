@@ -18,7 +18,7 @@ export default function TermsPage() {
 
       {/* 헤더 */}
       <div className="mb-8">
-        <Link href="/" className="text-sm text-apricot-strong hover:underline">← 홈으로</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-apricot-strong hover:underline">← 홈으로</Link>
         <h1 className="text-2xl font-black mt-4 mb-1">이용약관</h1>
         <p className="text-sm text-ink-muted">시행일: {EFFECTIVE_DATE}</p>
         <p className="text-xs text-ink-muted mt-0.5">{REVISION_NOTE}</p>
@@ -26,11 +26,11 @@ export default function TermsPage() {
 
       {/* 핵심 고지 박스 */}
       <div className="bg-surface-sunken rounded-[var(--radius-lg)] px-5 py-4 mb-8">
-        <p className="flex items-center gap-1.5 font-bold text-sm text-ink mb-1">
+        <p className="flex items-center gap-1.5 font-bold text-base text-ink mb-1">
           <Info className="w-5 h-5 text-ink-muted flex-shrink-0" strokeWidth={1.75} aria-hidden />
           중요 안내 — 반드시 읽어주세요
         </p>
-        <p className="text-sm text-ink-muted leading-relaxed">
+        <p className="text-base text-ink-muted leading-relaxed">
           {SERVICE_NAME}은 <strong>가정에서의 언어 발달 보조 학습 도구</strong>입니다.
           의료기기·의료 서비스·언어재활 치료가 아니며, 전문 언어재활사의 진단·처방·치료를
           대체할 수 없습니다. 아이의 발음 또는 언어 발달에 우려가 있으시면 반드시
@@ -38,7 +38,7 @@ export default function TermsPage() {
         </p>
       </div>
 
-      <div className="space-y-8 text-sm leading-relaxed">
+      <div className="space-y-8 text-base leading-relaxed">
 
         {/* 제1조 */}
         <section>
@@ -174,7 +174,7 @@ export default function TermsPage() {
 
         {/* 문의 */}
         <section className="bg-surface-sunken rounded-[var(--radius-lg)] px-5 py-4">
-          <p className="font-bold text-sm mb-1">문의</p>
+          <p className="font-bold text-base mb-1">문의</p>
           <p className="text-ink-muted">이메일: <a href={`mailto:${CONTACT_EMAIL}`} className="underline">{CONTACT_EMAIL}</a></p>
         </section>
 
@@ -188,8 +188,8 @@ export default function TermsPage() {
 
       {/* 하단 링크 */}
       <div className="mt-10 pt-6 border-t border-line flex gap-4 text-xs text-ink-muted">
-        <Link href="/privacy" className="hover:underline">개인정보 처리방침</Link>
-        <Link href="/" className="hover:underline">홈으로</Link>
+        <Link href="/privacy" className="inline-flex min-h-11 items-center hover:underline">개인정보 처리방침</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center hover:underline">홈으로</Link>
       </div>
     </div>
   );

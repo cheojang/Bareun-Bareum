@@ -214,6 +214,14 @@ function LoginContent() {
             >
               {emailLoading ? "로그인 중..." : "로그인"}
             </BubbleButton>
+            <div className="text-center">
+              <Link
+                href="/forgot-password"
+                className="inline-flex min-h-11 items-center text-sm text-ink-muted hover:text-apricot-strong underline-offset-2 hover:underline transition-colors"
+              >
+                비밀번호를 잊으셨나요?
+              </Link>
+            </div>
           </form>
         )}
 

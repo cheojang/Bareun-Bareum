@@ -117,3 +117,21 @@ export const playVerifyLimiter = new RateLimiter({
   capacity: 20,
   refillPerSecond: 20 / 3600,
 });
+
+/** 비밀번호 재설정 메일 요청 (IP 기준): 분당 3건 */
+export const passwordResetIpLimiter = new RateLimiter({
+  capacity: 3,
+  refillPerSecond: 3 / 60,
+});
+
+/** 비밀번호 재설정 메일 요청 (이메일 기준): 시간당 3건 */
+export const passwordResetEmailLimiter = new RateLimiter({
+  capacity: 3,
+  refillPerSecond: 3 / 3600,
+});
+
+/** 비밀번호 재설정 실행 (IP 기준): 분당 10건 — 토큰 추측 방어 */
+export const passwordResetConfirmLimiter = new RateLimiter({
+  capacity: 10,
+  refillPerSecond: 10 / 60,
+});
