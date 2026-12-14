@@ -1,5 +1,6 @@
 "use client";
 
+import { josa } from "@/lib/josa";
 import { useState } from "react";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
@@ -25,6 +26,8 @@ interface ReviewItem {
 interface ReviewSectionProps {
   initialItems: ReviewItem[];
   childName: string;
+  /** 오늘 복습할 단어쌍 전체 수(중복 제거) — 한 번에 보여주는 카드 수보다 클 수 있다 */
+  totalDue?: number;
 }
 
 const STEP_LABELS = ["1단계", "2단계", "3단계", "4단계"];
@@ -35,9 +38,6 @@ const STEP_COLORS = [
   "text-apricot-strong",
 ];
 
-function truncate(text: string, max = 40) {
-  return text.length > max ? text.slice(0, max) + "…" : text;
-}
 
 // 일반화 프로브(졸업 시험) 진행 상태 — scheduleId별
 interface ProbeState {
@@ -46,11 +46,13 @@ interface ProbeState {
   results: (boolean | null)[]; // 각 새 단어를 아이가 잘했는지
 }
 
-export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
+export function ReviewSection({ initialItems, childName, totalDue }: ReviewSectionProps) {
   const [items, setItems] = useState<ReviewItem[]>(initialItems);
   const [done, setDone] = useState<Record<string, { quality: number; message: string }>>({});
   const [loading, setLoading] = useState<string | null>(null);
   const [probes, setProbes] = useState<Record<string, ProbeState>>({});
+  // 훈련 가이드는 기본 2줄만 보이고, 누르면 전체가 펼쳐진다 (예전엔 50자에서 잘려 전문을 볼 수 없었음)
+  const [openGuide, setOpenGuide] = useState<Record<string, boolean>>({});
 
   async function handleReview(id: string, quality: number) {
     setLoading(id);
@@ -133,10 +135,10 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
       {/* 섹션 헤더 */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <p className="text-sm font-bold text-ink">오늘 복습할 단어</p>
+          <p className="text-base font-bold text-ink">오늘 복습할 단어 {totalDue ?? items.length}개</p>
           {doneCount < items.length && (
             <span className="text-xs font-bold px-2 py-0.5 bg-apricot-soft text-apricot-strong rounded-full">
-              {items.length - doneCount}개 남음
+              지금 {items.length - doneCount}개 남음
             </span>
           )}
         </div>
@@ -150,7 +152,7 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
             <SoriMascot size={96} />
           </div>
           <p className="text-sm font-bold text-ink">오늘 복습 완료!</p>
-          <p className="text-xs text-ink-muted mt-0.5">{childName}이(가) 열심히 했어요</p>
+          <p className="text-xs text-ink-muted mt-0.5">{josa(childName, "이/가")} 열심히 했어요</p>
         </BubbleCard>
       ) : (
         <div className="space-y-2">
@@ -253,19 +255,27 @@ export function ReviewSection({ initialItems, childName }: ReviewSectionProps) {
                     {/* 4단계 훈련법 요약 */}
                     {hasSteps && (
                       <div className="bg-surface-sunken rounded-[var(--radius-md)] px-3 py-2 space-y-1">
-                        <p className="text-xs font-bold text-ink-muted mb-1">훈련 가이드</p>
+                        <p className="text-sm font-bold text-ink-muted mb-1">훈련 가이드</p>
                         {steps.map((step, i) =>
                           step ? (
-                            <div key={i} className="flex gap-1.5 items-start">
-                              <span className={`text-xs font-bold flex-shrink-0 ${STEP_COLORS[i]}`}>
+                            <div key={i} className="flex gap-2 items-start">
+                              <span className={`text-sm font-bold flex-shrink-0 ${STEP_COLORS[i]}`}>
                                 {STEP_LABELS[i]}
                               </span>
-                              <p className="text-xs text-ink-muted leading-snug">
-                                {truncate(step.replace(/^【[^】]*】\s*/, ""), 50)}
+                              <p className={`text-base text-ink-muted leading-snug ${openGuide[item.id] ? "" : "line-clamp-2"}`}>
+                                {step.replace(/^【[^】]*】\s*/, "").replace(/^\d단계[^:：]*[:：]\s*/, "")}
                               </p>
                             </div>
                           ) : null
                         )}
+                        <button
+                          type="button"
+                          onClick={() => setOpenGuide((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
+                          aria-expanded={!!openGuide[item.id]}
+                          className="min-h-11 -mb-1 text-sm font-bold text-apricot-strong"
+                        >
+                          {openGuide[item.id] ? "접기" : "전체 보기"}
+                        </button>
                       </div>
                     )}
 

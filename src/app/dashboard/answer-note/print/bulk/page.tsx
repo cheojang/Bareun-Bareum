@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { notFound, redirect } from "next/navigation";
 import { BulkPrintClient } from "./BulkPrintClient";
+import { displayPattern, resolveFeedback } from "@/lib/training-content";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +44,8 @@ export default async function BulkPrintPage({
   if (records.length === 0) notFound();
 
   const childName = records[0].child.name;
+  // 처방전이 없는 기록도 빈 훈련지가 되지 않도록 공용 캐시 → 로컬 가이드로 채운다
+  const feedback = await resolveFeedback(records);
 
   return (
     <BulkPrintClient
@@ -51,10 +54,10 @@ export default async function BulkPrintPage({
         id: r.id,
         targetWord: r.targetWord,
         childPronunciation: r.childPronunciation,
-        errorPattern: r.errorPattern,
+        errorPattern: displayPattern(r.targetWord, r.childPronunciation, r.errorPattern),
         errorCategory: r.errorCategory,
         createdAt: r.createdAt.toISOString(),
-        geminiFeedback: r.geminiFeedback,
+        geminiFeedback: feedback.get(r.id) ?? null,
       }))}
     />
   );

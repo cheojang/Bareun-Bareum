@@ -60,7 +60,7 @@ export function PrintClient({ data }: { data: PrintData }) {
       const finalW = (imgW / 3.7795) * ratio;
       const finalH = (imgH / 3.7795) * ratio;
       const offsetX = (pageW - finalW) / 2;
-      const offsetY = (pageH - finalH) / 2;
+      const offsetY = 0;
 
       pdf.addImage(imgData, "JPEG", offsetX, offsetY, finalW, finalH);
       pdf.save(`${data.childName}_발음훈련지.pdf`);
@@ -176,7 +176,7 @@ function DocumentContent({
   wordCards: string[];
 }) {
   return (
-    <>
+    <div style={{ minHeight: "297mm", display: "flex", flexDirection: "column" }}>
       {/* 헤더 */}
       <div style={{ background: "#ffffff", padding: "18px 24px 14px", borderBottom: "1px solid var(--line)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -195,7 +195,7 @@ function DocumentContent({
         </div>
       </div>
 
-      <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: "16px", flex: 1 }}>
 
         {/* 발음 분석 */}
         <section>
@@ -275,6 +275,13 @@ function DocumentContent({
             </div>
           </section>
         )}
+
+        {/* 의료 고지 — 인쇄물에도 반드시 표시 */}
+        <section>
+          <div style={{ border: "1px solid var(--line-strong)", borderRadius: "10px", padding: "10px 14px", fontSize: "10.5px", color: "var(--ink)", lineHeight: 1.6 }}>
+            <b>안내</b> 이 훈련지는 가정 학습을 돕는 참고 자료이며 의료 서비스가 아닙니다. 아이의 발음이나 언어 발달에 우려가 있으면 언어재활사 등 전문가와 상담하세요.
+          </div>
+        </section>
       </div>
 
       {/* 푸터 */}
@@ -282,6 +289,6 @@ function DocumentContent({
         <span style={{ fontSize: "10px", color: "var(--ink-subtle)" }}>바른발음 — AI 아동 조음 홈케어</span>
         <span style={{ fontSize: "10px", color: "var(--ink-subtle)" }}>© 2026 바른발음</span>
       </div>
-    </>
+    </div>
   );
 }

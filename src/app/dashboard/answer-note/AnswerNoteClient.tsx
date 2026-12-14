@@ -91,6 +91,10 @@ interface Props {
   guestLimit?: number;
   /** 회원 전용: 프리미엄 체험 남은 일수 (체험 중일 때만 전달) */
   trialDaysLeft?: number;
+  /** 회원 전용: 이 아이의 실제 분석 기록 총 개수 (목록은 pageLimit건까지만 불러온다) */
+  totalRecords?: number;
+  /** 회원 전용: 현재 불러온 최대 건수 — "더 보기"가 이 값을 50씩 늘린다 */
+  pageLimit?: number;
 }
 
 // ─── 카테고리 칩 스타일 ────────────────────────────────────────────────────────
@@ -157,6 +161,19 @@ function parsePartialJson(jsonString: string): any {
 }
 
 // ─── 누적 기록 행 컴포넌트 (체크박스 + 클릭 펼침) ─────────────────────────────
+
+/** 분석 결과 하단 고지 — 결과 화면에는 항상 표시 (의료 서비스가 아님) */
+function MedicalNotice() {
+  return (
+    <p className="flex items-start gap-2 rounded-[var(--radius-md)] bg-surface-sunken px-4 py-3 text-sm text-ink-muted leading-relaxed">
+      <Info className="w-5 h-5 mt-0.5 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden />
+      <span>
+        이 분석은 가정 학습을 돕는 참고 정보이며 <b className="text-ink">의료 서비스가 아니에요</b>.
+        발음이 걱정되면 언어재활사 등 전문가와 상담해 주세요.
+      </span>
+    </p>
+  );
+}
 
 function RecordRow({
   record,
@@ -260,6 +277,7 @@ function RecordRow({
                   </div>
                 </div>
               )}
+              <MedicalNotice />
             </>
           ) : (
             <p className="text-xs text-ink-muted">AI 처방전이 저장되지 않았어요. 위 입력창에 같은 단어를 다시 입력하면 분석됩니다.</p>
@@ -501,13 +519,15 @@ function CurrentAnalysisCard({
           <ArrowRight className="w-5 h-5" strokeWidth={1.75} aria-hidden />
         </BubbleButton>
       )}
+
+      <MedicalNotice />
     </div>
   );
 }
 
 // ─── 메인 컴포넌트 ─────────────────────────────────────────────────────────────
 
-export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, guestRemaining, guestLimit, trialDaysLeft }: Props) {
+export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, guestRemaining, guestLimit, trialDaysLeft, totalRecords, pageLimit }: Props) {
   // 누적 기록 상태 (새 분석 완료 시 맨 앞에 추가)
   const [records, setRecords] = useState<PastRecord[]>(pastRecords);
 
@@ -1030,7 +1050,7 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
           <div className="flex items-center gap-2 flex-wrap">
             <h2 className="text-lg leading-[26px] font-bold tracking-[-0.01em] text-ink">분석 기록</h2>
             <span className="inline-flex items-center h-7 px-3 text-xs font-semibold text-ink-muted bg-surface-sunken rounded-full">
-              총 {records.length}개
+              총 {Math.max(totalRecords ?? 0, records.length)}개
             </span>
             {selectedIds.size > 0 && (
               <span className="inline-flex items-center h-7 px-3 text-xs font-semibold text-apricot-strong bg-apricot-soft rounded-full">
@@ -1109,6 +1129,18 @@ export function AnswerNoteClient({ childId, childName, pastRecords, isGuest, gue
               );
             })}
           </BubbleCard>
+
+          {typeof totalRecords === "number" && typeof pageLimit === "number" && totalRecords > records.length && (
+            <div className="text-center">
+              <Link
+                href={`/dashboard/answer-note?limit=${pageLimit + 50}`}
+                scroll={false}
+                className="inline-flex items-center justify-center min-h-11 px-5 rounded-[var(--radius-md)] border border-line-strong text-sm font-bold text-ink hover:bg-surface-sunken"
+              >
+                이전 기록 더 보기 ({totalRecords - records.length}개 남음)
+              </Link>
+            </div>
+          )}
         </div>
       )}
 

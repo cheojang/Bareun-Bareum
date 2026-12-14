@@ -103,7 +103,8 @@ export async function GET(_: NextRequest) {
 
   return NextResponse.json({
     totalPatterns: PHONEME_COMBINATIONS.length,
-    donePatterns: doneTemplates.length,
+    // 완료 = 정의된 조합 중 이미 만든 것 (AI가 만든 추가 템플릿까지 센 전체 행 수가 아니다 → 332/297 같은 초과 방지)
+    donePatterns: PHONEME_COMBINATIONS.length - pending.length,
     remainingPatterns: pending.length,
     totalWordPairs,
     targetWordPairs: PHONEME_COMBINATIONS.length * PAIRS_PER_PATTERN,
@@ -149,7 +150,7 @@ export async function POST(request: NextRequest) {
     const totalWordPairs = await prisma.wordPairCache.count();
     return NextResponse.json({
       message: "모든 패턴이 완료됐습니다",
-      donePatterns: doneTemplates.length,
+      donePatterns: PHONEME_COMBINATIONS.length,
       totalWordPairs,
     });
   }
@@ -275,7 +276,7 @@ export async function POST(request: NextRequest) {
     wordPairsCreated: results.wordPairsCreated,
     errors: results.errors,
     totalDonePatterns: totalDoneTemplates,
-    remainingPatterns: PHONEME_COMBINATIONS.length - totalDoneTemplates,
+    remainingPatterns: Math.max(0, PHONEME_COMBINATIONS.length - totalDoneTemplates),
     totalWordPairs,
     targetWordPairs: PHONEME_COMBINATIONS.length * PAIRS_PER_PATTERN,
   });

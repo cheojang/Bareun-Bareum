@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { notFound, redirect } from "next/navigation";
 import { PrintClient } from "./PrintClient";
+import { displayPattern, resolveFeedback } from "@/lib/training-content";
 
 export const dynamic = "force-dynamic";
 
@@ -35,16 +36,19 @@ export default async function PrintPage({
 
   if (!record || record.child.userId !== session.user.id) notFound();
 
+  // 처방전이 없는 기록도 빈 훈련지가 되지 않도록 공용 캐시 → 로컬 가이드로 채운다
+  const feedback = (await resolveFeedback([record])).get(record.id) ?? null;
+
   return (
     <PrintClient
       data={{
         childName: record.child.name,
         targetWord: record.targetWord,
         childPronunciation: record.childPronunciation,
-        errorPattern: record.errorPattern,
+        errorPattern: displayPattern(record.targetWord, record.childPronunciation, record.errorPattern),
         errorCategory: record.errorCategory,
         createdAt: record.createdAt.toISOString(),
-        geminiFeedback: record.geminiFeedback,
+        geminiFeedback: feedback,
       }}
     />
   );

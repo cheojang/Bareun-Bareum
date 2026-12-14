@@ -613,18 +613,28 @@ export function analyzeSubstitutionError(targetWord: string, childWord: string) 
         };
       }
 
-      // 3순위: 미등록 패턴 → Gemini 위임
+      // 3순위: 표에 없는 조합 — "패턴미인식"으로 비워 두지 않고, 바뀐 자리·방법·세기를 그대로 서술한다.
+      // (예: ㄱ→ㅂ 위치가 바뀜, ㅅ→ㄴ 방법이 바뀜) 사용자에게는 "(미등록 패턴)" 같은 내부 표현을 보이지 않는다.
+      const ti = CONSONANT_INFO[tCho];
+      const ci = CONSONANT_INFO[cCho];
+      let genericName = '자음 바뀜';
+      if (ti && ci) {
+        if (ti.place !== ci.place && ti.manner !== ci.manner) genericName = '소리 내는 자리·방법 바뀜';
+        else if (ti.place !== ci.place) genericName = '소리 내는 자리 바뀜';
+        else if (ti.manner !== ci.manner) genericName = '소리 내는 방법 바뀜';
+        else if (ti.tense !== ci.tense || ti.aspirated !== ci.aspirated) genericName = '소리 세기 바뀜';
+      }
       return {
-        errorType: '패턴미인식',
-        errorCategory: '미판정' as const,
-        errorPattern: `${tCho}→${cCho} (미등록 패턴)`,
+        errorType: genericName,
+        errorCategory: '대치' as const,
+        errorPattern: withJamoLabel(genericName, tCho, cCho),
         affectedSyllable: i,
         targetJamo: tCho,
         childJamo: cCho,
-        confidence: 30,
+        confidence: 60,
         requiresGemini: true,
-        isUnknownPattern: true,
-        note: `[${tCho}→${cCho}] 패턴이 데이터베이스에 없습니다. AI 분석을 시도합니다.`
+        parentHint: `${tCho} 소리가 ${cCho} 소리로 바뀌어 들려요.`,
+        description: `${tCho} 소리가 ${cCho} 소리로 바뀌어 들려요.`
       };
     }
 

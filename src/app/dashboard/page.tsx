@@ -1,4 +1,5 @@
 import { auth } from "@/lib/auth";
+import { countDueReviewPairs } from "@/lib/review-due";
 import { prisma } from "@/lib/prisma";
 import { getSelectedChildId } from "@/lib/child-cookie";
 import Link from "next/link";
@@ -69,16 +70,12 @@ export default async function DashboardHome() {
   const child = children.find((c) => c.id === savedId) ?? children[0];
 
   // 3개 독립 쿼리 병렬 실행
-  const todayEnd = new Date();
-  todayEnd.setHours(23, 59, 59, 999);
   const calendarStart = new Date();
   calendarStart.setDate(calendarStart.getDate() - 14);
 
   const [reviewDueCount, recentSessions, calendarRecords] = await Promise.all([
     // ── 오늘 복습 개수 (SM-2)
-    prisma.reviewSchedule.count({
-      where: { childId: child.id, isLearned: false, nextReviewAt: { lte: todayEnd } },
-    }),
+    countDueReviewPairs(child.id),
     // ── 최근 연습 기록 (5개)
     prisma.practiceSession.findMany({
       where: { userId, childId: child.id },

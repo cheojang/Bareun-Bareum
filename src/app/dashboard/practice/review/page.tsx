@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getSelectedChildId } from "@/lib/child-cookie";
-import { getKSTEndOfDay } from "@/lib/kst-utils";
+import { getDueReviewItems } from "@/lib/review-due";
 import { ReviewSection } from "@/app/dashboard/bookmarks/ReviewSection";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { SoriMascot } from "@/components/ui/SoriMascot";
@@ -29,40 +29,8 @@ export default async function ReviewPage() {
   const savedId = await getSelectedChildId();
   const child = children.find((c) => c.id === savedId) ?? children[0];
 
-  // 오늘 복습할(졸업 안 한 + 예정일 도래) 스케줄 + 훈련 가이드 로드
-  const due = await prisma.reviewSchedule.findMany({
-    where: {
-      childId: child.id,
-      isLearned: false,
-      nextReviewAt: { lte: getKSTEndOfDay() },
-    },
-    orderBy: { nextReviewAt: "asc" },
-    take: 20,
-    include: {
-      errorRecord: {
-        select: {
-          geminiFeedback: {
-            select: { trainingStep1: true, trainingStep2: true, trainingStep3: true, trainingStep4: true },
-          },
-        },
-      },
-    },
-  });
-
-  const items = due.map((s) => ({
-    id: s.id,
-    targetWord: s.targetWord,
-    childPronunciation: s.childPronunciation,
-    phoneme: s.phoneme === "미분류" ? "전체" : s.phoneme,
-    errorPattern: s.errorPattern,
-    reviewCount: s.reviewCount,
-    interval: s.interval,
-    nextReviewAt: s.nextReviewAt.toISOString(),
-    trainingStep1: s.errorRecord?.geminiFeedback?.trainingStep1 ?? null,
-    trainingStep2: s.errorRecord?.geminiFeedback?.trainingStep2 ?? null,
-    trainingStep3: s.errorRecord?.geminiFeedback?.trainingStep3 ?? null,
-    trainingStep4: s.errorRecord?.geminiFeedback?.trainingStep4 ?? null,
-  }));
+  // 오늘 복습할 단어쌍(중복 제거) + 훈련 가이드 — 홈·저장 단어와 같은 기준(lib/review-due)
+  const { items, total } = await getDueReviewItems(child.id);
 
   return (
     <div className="px-5 pt-6 md:px-8 md:pt-8 max-w-lg md:max-w-2xl mx-auto space-y-5 pb-8">
@@ -88,7 +56,7 @@ export default async function ReviewPage() {
           </Link>
         </BubbleCard>
       ) : (
-        <ReviewSection initialItems={items} childName={child.name} />
+        <ReviewSection initialItems={items} childName={child.name} totalDue={total} />
       )}
     </div>
   );

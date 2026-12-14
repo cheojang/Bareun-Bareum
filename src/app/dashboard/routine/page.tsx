@@ -1,9 +1,9 @@
 import { auth } from "@/lib/auth";
+import { countDueReviewPairs } from "@/lib/review-due";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getSelectedChildId } from "@/lib/child-cookie";
-import { getKSTEndOfDay } from "@/lib/kst-utils";
 import { BubbleCard } from "@/components/ui/BubbleCard";
 import { BubbleButton } from "@/components/ui/BubbleButton";
 import { SoriMascot } from "@/components/ui/SoriMascot";
@@ -35,9 +35,7 @@ export default async function RoutinePage() {
   const child = children.find((c) => c.id === savedId) ?? children[0];
 
   const [reviewDueCount, errorRecordCount] = await Promise.all([
-    prisma.reviewSchedule.count({
-      where: { childId: child.id, isLearned: false, nextReviewAt: { lte: getKSTEndOfDay() } },
-    }),
+    countDueReviewPairs(child.id),
     prisma.errorRecord.count({ where: { childId: child.id } }),
   ]);
 

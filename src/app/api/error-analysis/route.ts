@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { prisma } from '@/lib/prisma';
 import { analyzeError } from '@/lib/jamo-analysis';
 import { auth } from '@/lib/auth';
+import { hasOpenSchedule } from '@/lib/review-due';
 import {
   FREE_AI_MONTHLY_LIMIT,
   GUEST_AI_MONTHLY_LIMIT,
@@ -79,7 +80,9 @@ async function recalculateWeakPhonemes(
     if (!targetJamo && record.id === records[0].id && latestTargetJamo) {
       targetJamo = latestTargetJamo;
     }
-    if (targetJamo && targetJamo !== "(없음)") {
+    // 약점 소리는 "자음"만 집계한다. 모음 오류(ㅖ 등)·소리 없는 초성 ㅇ·잘못 입력된 자모가
+    // 약점 목록에 별도 항목으로 끼어 설명도 습득 시기도 없는 "유령 자모"가 되던 문제.
+    if (targetJamo && /^[ㄱ-ㅎ]$/.test(targetJamo) && targetJamo !== "ㅇ") {
       phonemeCounts[targetJamo] = (phonemeCounts[targetJamo] ?? 0) + 1;
     }
   }
@@ -218,17 +221,22 @@ export async function POST(request: NextRequest) {
     after(async () => {
       const results = await Promise.allSettled([
         recalculateWeakPhonemes(childId, ageMonths, targetPhoneme ?? undefined),
-        prisma.reviewSchedule.create({
-          data: {
-            childId,
-            errorRecordId: errorRecord.id,
-            targetWord,
-            childPronunciation,
-            phoneme,
-            errorPattern: errorRecord.errorPattern,
-            nextReviewAt: new Date(),
-          },
-        }),
+        // 같은 단어쌍의 복습 일정이 이미 있으면 새로 만들지 않는다 (같은 카드가 반복 노출되던 문제)
+        hasOpenSchedule(childId, targetWord, childPronunciation).then((exists) =>
+          exists
+            ? null
+            : prisma.reviewSchedule.create({
+                data: {
+                  childId,
+                  errorRecordId: errorRecord.id,
+                  targetWord,
+                  childPronunciation,
+                  phoneme,
+                  errorPattern: errorRecord.errorPattern,
+                  nextReviewAt: new Date(),
+                },
+              }),
+        ),
       ]);
       for (const r of results) {
         if (r.status === "rejected") console.error("[error-analysis bg]", r.reason);

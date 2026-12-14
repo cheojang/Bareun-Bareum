@@ -39,6 +39,13 @@ const CATEGORY_META: Record<string, {
     tip: "앞뒤 소리가 서로 영향을 주어 같은 소리가 반복돼요. 말의 흐름을 조절하는 과정이에요.",
     barColor: "var(--apricot)",
   },
+  기타: {
+    label: "아직 분류 중이에요",
+    parentLabel: "분류 중",
+    example: "예: 여러 소리가 한꺼번에 달라진 단어",
+    tip: "한 가지 유형으로 나누기 어려운 기록이에요. 분석 기록에서 단어별 설명을 확인해 주세요.",
+    barColor: "var(--ink-subtle)",
+  },
   첨가: {
     label: "없는 소리를 끼워요",
     parentLabel: "소리 추가",
@@ -168,11 +175,10 @@ export default async function ComprehensivePage({
   if (!child || child.userId !== session.user.id) redirect("/dashboard/answer-note");
 
   // ── 병렬 DB 조회 ──────────────────────────────────────────────────────────────
-  const [weakPhonemes, totalCount, daechi, tallak, donghwa, cheomga, practiceStats] = await Promise.all([
+  const [weakPhonemesRaw, totalCount, daechi, tallak, donghwa, cheomga, practiceStats] = await Promise.all([
     prisma.weakPhoneme.findMany({
       where: { childId },
       orderBy: { errorRate: "desc" },
-      take: 10,
     }),
     prisma.errorRecord.count({ where: { childId } }),
     prisma.errorRecord.count({ where: { childId, errorCategory: "대치" } }),
@@ -181,6 +187,9 @@ export default async function ComprehensivePage({
     prisma.errorRecord.count({ where: { childId, errorCategory: "첨가" } }),
     getPhonemePracticeStats(childId), // §6-2: 진짜 성공률(성공÷전체시도)
   ]);
+
+  // 설명·습득 시기가 있는 자음만 표시 — 과거 데이터에 남은 모음·ㅇ·잘못된 자모 행("유령 자모")은 숨긴다
+  const weakPhonemes = weakPhonemesRaw.filter((w) => w.phoneme in PHONEME_HOW);
 
   // ── 데이터 부족 처리 ──────────────────────────────────────────────────────────
   if (totalCount < 10) {
@@ -215,11 +224,22 @@ export default async function ComprehensivePage({
     { key: "동화", count: donghwa },
     { key: "첨가", count: cheomga },
   ];
-  const categoryStats = rawCategories
-    .map((c) => ({
+  // 4개 유형에 들지 않는 기록(미판정·패턴미인식 등)도 "아직 분류 중"으로 함께 보여 합계가 항상 100%가 되게 한다.
+  const classified = rawCategories.reduce((s, c) => s + c.count, 0);
+  const unclassified = Math.max(0, totalCount - classified);
+  const withOther = unclassified > 0 ? [...rawCategories, { key: "기타", count: unclassified }] : rawCategories;
+  // 최대잔여법: 반올림 오차로 합이 99·101%가 되지 않도록 소수 부분이 큰 항목부터 1%씩 배분
+  const exact = withOther.map((c) => (totalCount > 0 ? (c.count / totalCount) * 100 : 0));
+  const floors = exact.map(Math.floor);
+  let spare = totalCount > 0 ? 100 - floors.reduce((s, n) => s + n, 0) : 0;
+  [...exact.keys()]
+    .sort((a, b) => (exact[b] - floors[b]) - (exact[a] - floors[a]))
+    .forEach((i) => { if (spare > 0 && withOther[i].count > 0) { floors[i] += 1; spare -= 1; } });
+  const categoryStats = withOther
+    .map((c, i) => ({
       ...c,
-      ...CATEGORY_META[c.key],
-      pct: totalCount > 0 ? Math.round((c.count / totalCount) * 100) : 0,
+      ...(CATEGORY_META[c.key] ?? CATEGORY_META["기타"]),
+      pct: floors[i],
     }))
     .filter((c) => c.count > 0)
     .sort((a, b) => b.count - a.count);
@@ -283,9 +303,9 @@ export default async function ComprehensivePage({
             <p className="text-xs text-ink-muted">종류</p>
           </div>
           <div className="bg-danger-soft rounded-[var(--radius-md)] p-3 text-center">
-            <p className="text-2xl font-bold text-danger">{grouped["집중교정필요"].length}</p>
-            <p className="text-xs font-semibold text-ink mt-1">집중 연습</p>
-            <p className="text-xs text-ink-muted">필요한 소리</p>
+            <p className="text-2xl font-bold text-danger">{grouped["집중교정필요"].length + grouped["꾸준한연습필요"].length}</p>
+            <p className="text-xs font-semibold text-ink mt-1">연습이 필요한</p>
+            <p className="text-xs text-ink-muted">소리</p>
           </div>
           <div className="bg-leaf-soft rounded-[var(--radius-md)] p-3 text-center">
             <p className="text-2xl font-bold text-leaf">{grouped["관찰중"].length + grouped["정상범위"].length}</p>
@@ -293,7 +313,9 @@ export default async function ComprehensivePage({
             <p className="text-xs text-ink-muted">소리</p>
           </div>
         </div>
-        <p className="text-xs text-ink-muted mt-3 text-center">총 {totalCount}개 기록 기준</p>
+        <p className="text-xs text-ink-muted mt-3 text-center">
+          분석한 소리 {weakPhonemes.length}종 = 연습이 필요한 {grouped["집중교정필요"].length + grouped["꾸준한연습필요"].length}종 + 잘 따라오는 {grouped["관찰중"].length + grouped["정상범위"].length}종 · 총 {totalCount}개 기록 기준
+        </p>
       </BubbleCard>
 
       {/* ── 섹션 2: 오류 유형 분석 ── */}

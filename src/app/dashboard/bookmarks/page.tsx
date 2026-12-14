@@ -6,7 +6,7 @@ import { Bell } from "lucide-react";
 import { getSelectedChildId } from "@/lib/child-cookie";
 import Link from "next/link";
 import { SavedWordsList } from "./SavedWordsList";
-import { getKSTEndOfDay } from "@/lib/kst-utils";
+import { countDueReviewPairs } from "@/lib/review-due";
 
 export default async function BookmarksPage() {
   const session = await auth();
@@ -31,12 +31,8 @@ export default async function BookmarksPage() {
 
   const child = children.find((c) => c.id === savedId) ?? children[0];
 
-  const kstEndOfDay = getKSTEndOfDay();
-
   const [reviewCount, savedWords] = await Promise.all([
-    prisma.reviewSchedule.count({
-      where: { childId: child.id, isLearned: false, nextReviewAt: { lte: kstEndOfDay } },
-    }),
+    countDueReviewPairs(child.id),
     prisma.savedWord.findMany({
       where: { childId: child.id },
       orderBy: { savedAt: "desc" },
